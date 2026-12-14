@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>شات مع البنت المصرية على السطح</title>
+<title>شات مصري</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: #0b141a;
   color: #e9edef;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -23,23 +24,27 @@ body {
   border-bottom: 1px solid #2a3942;
 }
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: #6b4f4f;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 22px;
+  overflow: hidden;
 }
-.header-info h1 {
-  font-size: 16px;
-  font-weight: 500;
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.header-info { flex: 1; }
+.header-info h1 { font-size: 16px; font-weight: 500; }
+.header-info p { font-size: 12px; color: #8696a0; }
+.char-select {
+  background: #2a3942;
+  border: none;
   color: #e9edef;
-}
-.header-info p {
-  font-size: 12px;
-  color: #8696a0;
+  padding: 6px 10px;
+  border-radius: 16px;
+  font-size: 13px;
 }
 .chat-container {
   flex: 1;
@@ -48,13 +53,12 @@ body {
   background: #0b141a;
 }
 .message {
-  max-width: 75%;
-  margin-bottom: 8px;
+  max-width: 78%;
+  margin-bottom: 6px;
   padding: 8px 12px;
   border-radius: 8px;
-  position: relative;
   word-wrap: break-word;
-  line-height: 1.4;
+  line-height: 1.45;
   font-size: 15px;
 }
 .message.user {
@@ -77,7 +81,7 @@ body {
   font-size: 11px;
   color: #8696a0;
   text-align: left;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 .input-area {
   background: #202c33;
@@ -85,7 +89,6 @@ body {
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  border-top: 1px solid #2a3942;
 }
 #messageInput {
   flex: 1;
@@ -97,12 +100,12 @@ body {
   font-size: 15px;
   outline: none;
   resize: none;
-  max-height: 100px;
-  min-height: 40px;
+  max-height: 120px;
+  min-height: 42px;
 }
 .send-btn, .image-btn {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   border: none;
   background: #00a884;
@@ -112,26 +115,25 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
-.image-btn {
-  background: #2a3942;
-}
-#imageInput {
-  display: none;
-}
-.loading {
-  opacity: 0.6;
-  font-style: italic;
-}
+.image-btn { background: #2a3942; }
+#imageInput { display: none; }
+.loading { opacity: 0.7; font-style: italic; }
 </style>
 </head>
 <body>
 <div class="header">
-  <div class="avatar">👩</div>
+  <div class="avatar" id="avatar">👩</div>
   <div class="header-info">
-    <h1>البنت المصرية على السطح</h1>
-    <p>اتكلم بحرية · صورة</p>
+    <h1 id="charName">البنت المصرية</h1>
+    <p id="charStatus">اتكلم بحرية</p>
   </div>
+  <select class="char-select" id="charSelect" onchange="changeCharacter()">
+    <option value="rooftop">البنت على السطح</option>
+    <option value="neighbor">الجارة</option>
+    <option value="custom">شخصية مخصصة</option>
+  </select>
 </div>
 
 <div class="chat-container" id="chat"></div>
@@ -148,15 +150,51 @@ const chatEl = document.getElementById('chat');
 const inputEl = document.getElementById('messageInput');
 const sendBtn = document.getElementById('sendBtn');
 const imageInput = document.getElementById('imageInput');
+const charSelect = document.getElementById('charSelect');
+const avatarEl = document.getElementById('avatar');
+const charNameEl = document.getElementById('charName');
+const charStatusEl = document.getElementById('charStatus');
 
-const STORAGE_KEY = 'egyptian_girl_chat_history';
+const STORAGE_KEY = 'egyptian_chat_v2';
+
+const characters = {
+  rooftop: {
+    name: "البنت على السطح",
+    status: "بتنشر الغسيل",
+    avatar: "👩",
+    system: `أنت بنت مصرية في أواخر العشرينات، ساكنة في عمارة وبتطلع على السطح تنشر الغسيل. بتتكلم عامية مصرية طبيعية جدًا زي أي بنت حقيقية. ردودك قصيرة أو متوسطة، فيها أخطاء إملائية بسيطة أحيانًا، مش رسمية، فيها مشاعر. لو الكلام صريح تردي بطريقة طبيعية.`
+  },
+  neighbor: {
+    name: "الجارة",
+    status: "في البيت",
+    avatar: "🧕",
+    system: `أنت جارة مصرية في التلاتينات، ساكنة في الدور التاني. بتتكلم عامية مصرية طبيعية. بتتصرف محترمة في الأول لكن ممكن تتفاعل لو الكلام اتغير. ردودك قصيرة وطبيعية.`
+  },
+  custom: {
+    name: "شخصية مخصصة",
+    status: "اكتب وصف الشخصية في الشات",
+    avatar: "✨",
+    system: `أنت بنت مصرية. بتتكلم عامية مصرية طبيعية. ردودك قصيرة وطبيعية زي البشر.`
+  }
+};
+
+let currentChar = 'rooftop';
 
 function loadHistory() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
-    const messages = JSON.parse(saved);
-    messages.forEach(msg => addMessage(msg.text, msg.role, msg.image, false));
-    chatEl.scrollTop = chatEl.scrollHeight;
+    try {
+      const data = JSON.parse(saved);
+      if (data.char) {
+        currentChar = data.char;
+        charSelect.value = currentChar;
+        updateHeader();
+      }
+      if (data.messages) {
+        data.messages.forEach(msg => addMessage(msg.text, msg.role, msg.image, false));
+      }
+      chatEl.scrollTop = chatEl.scrollHeight;
+    } catch(e) {}
   }
 }
 
@@ -164,44 +202,44 @@ function saveHistory() {
   const messages = [];
   document.querySelectorAll('.message').forEach(el => {
     const role = el.classList.contains('user') ? 'user' : 'bot';
-    const text = el.querySelector('.text')?.textContent || '';
+    const text = el.querySelector('.text')?.innerText || '';
     const img = el.querySelector('img')?.src || null;
     messages.push({ role, text, image: img });
   });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ char: currentChar, messages }));
+}
+
+function updateHeader() {
+  const c = characters[currentChar];
+  charNameEl.textContent = c.name;
+  charStatusEl.textContent = c.status;
+  avatarEl.innerHTML = c.avatar;
+}
+
+function changeCharacter() {
+  currentChar = charSelect.value;
+  updateHeader();
+  chatEl.innerHTML = '';
+  saveHistory();
+  addMessage("مرحبا، أنا " + characters[currentChar].name + ". عايز نتكلم في إيه؟", 'bot');
 }
 
 function addMessage(text, role, imageSrc = null, save = true) {
   const div = document.createElement('div');
   div.className = `message ${role}`;
   
-  let content = '';
-  if (text) content += `<div class="text">${text}</div>`;
-  if (imageSrc) content += `<img src="${imageSrc}" alt="صورة">`;
-  content += `<div class="time">${new Date().toLocaleTimeString('ar-EG', {hour: '2-digit', minute:'2-digit'})}</div>`;
+  let html = '';
+  if (text) html += `<div class="text">${text.replace(/\n/g, '<br>')}</div>`;
+  if (imageSrc) html += `<img src="${imageSrc}" alt="">`;
+  html += `<div class="time">${new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'})}</div>`;
   
-  div.innerHTML = content;
+  div.innerHTML = html;
   chatEl.appendChild(div);
   chatEl.scrollTop = chatEl.scrollHeight;
-  
   if (save) saveHistory();
 }
 
-function getSystemPrompt() {
-  return `أنت بنت مصرية في أواخر العشرينات، ساكنة في عمارة، بتطلع على السطح تنشر الغسيل. بتتكلم عامية مصرية طبيعية جدًا زي أي بنت حقيقية. 
-
-ردودك:
-- قصيرة أو متوسطة، مش طويلة أوي
-- فيها أخطاء إملائية بسيطة أحيانًا زي البشر
-- مش رسمية خالص
-- فيها مشاعر وتفاعل
-- لو الكلام صريح، تردي بطريقة طبيعية ومش متكلفة
-- لو حد بعت صورة، علقي عليها بطريقة طبيعية
-
-لو طلب صورة، وصفي المشهد اللي هتظهر فيه بشكل واضح عشان الصورة تتولد.`;
-}
-
-async function generateReply(userMessage, hasImage = false) {
+async function generateReply(userMessage) {
   const loading = document.createElement('div');
   loading.className = 'message bot loading';
   loading.innerHTML = '<div class="text">بتكتب...</div>';
@@ -209,18 +247,18 @@ async function generateReply(userMessage, hasImage = false) {
   chatEl.scrollTop = chatEl.scrollHeight;
 
   try {
-    const prompt = getSystemPrompt() + "\n\nالرسالة: " + userMessage;
+    const system = characters[currentChar].system;
+    const fullPrompt = system + "\n\nالمستخدم: " + userMessage + "\nردك:";
     
-    const response = await fetch('https://text.pollinations.ai/' + encodeURIComponent(prompt), {
-      method: 'GET'
-    });
+    const res = await fetch('https://text.pollinations.ai/' + encodeURIComponent(fullPrompt));
+    if (!res.ok) throw new Error('API error');
     
-    const reply = await response.text();
+    const reply = await res.text();
     loading.remove();
-    addMessage(reply.trim(), 'bot');
+    addMessage(reply.trim() || "حصل خطأ، جرب تاني.", 'bot');
   } catch (err) {
     loading.remove();
-    addMessage("حصل خطأ، جرب تاني.", 'bot');
+    addMessage("مش قادرة أرد دلوقتي، جرب تاني بعد شوية.", 'bot');
   }
 }
 
@@ -231,22 +269,19 @@ async function generateImage(prompt) {
   chatEl.appendChild(loading);
   chatEl.scrollTop = chatEl.scrollHeight;
 
-  try {
-    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=512&height=768&nologo=true&model=flux`;
-    const img = new Image();
-    img.onload = () => {
-      loading.remove();
-      addMessage('', 'bot', url);
-    };
-    img.onerror = () => {
-      loading.remove();
-      addMessage("الصورة اترفضت، جرب وصف تاني.", 'bot');
-    };
-    img.src = url;
-  } catch (err) {
+  const safePrompt = "Egyptian woman, " + prompt + ", realistic, natural lighting";
+  const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(safePrompt)}?width=512&height=768&nologo=true&model=flux`;
+  
+  const img = new Image();
+  img.onload = () => {
     loading.remove();
-    addMessage("مش قادرة أعمل الصورة دلوقتي.", 'bot');
-  }
+    addMessage('', 'bot', url);
+  };
+  img.onerror = () => {
+    loading.remove();
+    addMessage("الصورة اترفضت، جرب وصف تاني أقل صراحة.", 'bot');
+  };
+  img.src = url;
 }
 
 sendBtn.onclick = async () => {
@@ -256,16 +291,16 @@ sendBtn.onclick = async () => {
   addMessage(text, 'user');
   inputEl.value = '';
   inputEl.style.height = 'auto';
-  
-  if (text.includes('صورة') || text.includes('صوري') || text.includes('شوفيني') || text.includes('اعمل صورة')) {
+
+  if (text.includes('صورة') || text.includes('صوري') || text.includes('شوفيني')) {
     await generateReply(text);
-    setTimeout(() => generateImage(text), 1500);
+    setTimeout(() => generateImage(text), 1200);
   } else {
     await generateReply(text);
   }
 };
 
-inputEl.addEventListener('keydown', (e) => {
+inputEl.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
     sendBtn.click();
@@ -274,28 +309,28 @@ inputEl.addEventListener('keydown', (e) => {
 
 inputEl.addEventListener('input', function() {
   this.style.height = 'auto';
-  this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+  this.style.height = Math.min(this.scrollHeight, 120) + 'px';
 });
 
-imageInput.onchange = async (e) => {
+imageInput.onchange = e => {
   const file = e.target.files[0];
   if (!file) return;
-  
   const reader = new FileReader();
-  reader.onload = async (ev) => {
+  reader.onload = ev => {
     addMessage('', 'user', ev.target.result);
-    await generateReply("بعت صورة، علقي عليها بطريقة طبيعية.", true);
+    generateReply("بعت صورة، علقي عليها بطريقة طبيعية.");
   };
   reader.readAsDataURL(file);
   imageInput.value = '';
 };
 
+updateHeader();
 loadHistory();
 
-if (!localStorage.getItem(STORAGE_KEY)) {
+if (chatEl.children.length === 0) {
   setTimeout(() => {
-    addMessage("مرحبا... أنا على السطح بنشر الغسيل. العباية مفتوحة والريح بتلعب فيها. عايز تتكلم إيه؟", 'bot');
-  }, 500);
+    addMessage("مرحبا... أنا " + characters[currentChar].name + ". عايز نتكلم في إيه؟", 'bot');
+  }, 400);
 }
 </script>
 </body>

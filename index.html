@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>شات مع البنت المصرية</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { 
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+    background: #0f0f0f; 
+    color: #eee; 
+    height: 100vh; 
+    height: 100dvh; 
+    display: flex; 
+    flex-direction: column; 
+    -webkit-tap-highlight-color: transparent;
+  }
+  header { background: #1a1a1a; padding: 12px 10px; text-align: center; border-bottom: 1px solid #333; }
+  header h1 { font-size: 16px; color: #e07a5f; }
+  header p { font-size: 11px; color: #aaa; margin-top: 3px; }
+  #chat { 
+    flex: 1; 
+    overflow-y: auto; 
+    padding: 10px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    -webkit-overflow-scrolling: touch;
+  }
+  .msg { max-width: 85%; padding: 10px 12px; border-radius: 16px; line-height: 1.45; font-size: 15px; word-wrap: break-word; }
+  .user { background: #e07a5f; color: #111; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .bot { background: #222; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .img-container { align-self: flex-start; max-width: 85%; }
+  .img-container img { width: 100%; border-radius: 12px; border: 1px solid #333; }
+  #input-area { 
+    background: #1a1a1a; 
+    padding: 8px 10px; 
+    display: flex; 
+    gap: 6px; 
+    border-top: 1px solid #333; 
+    align-items: center;
+  }
+  #input { 
+    flex: 1; 
+    padding: 12px 14px; 
+    border: none; 
+    border-radius: 22px; 
+    background: #2a2a2a; 
+    color: #fff; 
+    font-size: 16px; 
+  }
+  #input:focus { outline: none; }
+  button { 
+    padding: 12px 14px; 
+    border: none; 
+    border-radius: 22px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    font-size: 14px; 
+    min-height: 44px;
+    min-width: 60px;
+  }
+  #send { background: #e07a5f; color: #111; }
+  #gen-img { background: #444; color: #fff; }
+  button:active { opacity: 0.8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>شات مع البنت المصرية على السطح</h1>
+  <p>اتكلم بحرية · صورة</p>
+</header>
+
+<div id="chat">
+  <div class="msg bot">مرحبا... أنا على السطح بنشر الغسيل. العباية مفتوحة والريح بتلعب فيها. عايز تتكلم إيه؟</div>
+</div>
+
+<div id="input-area">
+  <input id="input" type="text" placeholder="اكتب رسالتك هنا..." autofocus>
+  <button id="gen-img">صورة</button>
+  <button id="send">إرسال</button>
+</div>
+
+<script>
+const chat = document.getElementById('chat');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+const genImgBtn = document.getElementById('gen-img');
+
+function addMsg(text, cls) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + cls;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function addImage(url) {
+  const container = document.createElement('div');
+  container.className = 'img-container';
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = "scene";
+  container.appendChild(img);
+  chat.appendChild(container);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+const replies = [
+  "الريح رفعت العباية دلوقتي والسلب باين... كسي مشعر زي ما تحب.",
+  "بقلع البنطلون ببطء وهو لازق في كسي وخرمي من الرطوبة.",
+  "صدري برا وبيتحرك مع كل حركة... عايز تشوف أكتر؟",
+  "الكاميرا من ورا بتركز علي خرمى. فيه شعر خفيف حواليه.",
+  "العباية مفتوحة والريح بتلعب في كل حاجة. اقرب.",
+  "أنا واقفة كده والسلب الرفيع مش بيغطي حاجة تقريباً.",
+  "بلف وركي عشان العباية ترفع أكتر.",
+  "الريح بترفع العباية وأنا بلف وركي ببطء...",
+  "خرمي باين من ورا وفيه شعر خفيف حواليه.",
+  "صدري عاري وبيتحرك مع كل حركة."
+];
+let replyIndex = 0;
+
+function getReply(userText) {
+  const t = (userText || "").toLowerCase();
+  if (t.includes("بنطلون") || t.includes("قلع")) return "بقلع البنطلون دلوقتي وهو لازق في كسي وخرمي...";
+  if (t.includes("ورا") || t.includes("خرم")) return "من ورا خرمى باين وفيه شعر خفيف حواليه.";
+  if (t.includes("صدر") || t.includes("ثدي")) return "صدري برا وبيتحرك مع الريح... عايز تلمسه؟";
+  if (t.includes("كس") || t.includes("شعر")) return "كسي مشعر والريح بتلعب فيه...";
+  return replies[replyIndex++ % replies.length];
+}
+
+function send() {
+  const text = input.value.trim();
+  if (!text) return;
+  addMsg(text, "user");
+  input.value = "";
+  setTimeout(() => {
+    addMsg(getReply(text), "bot");
+  }, 400);
+}
+
+function generateImage() {
+  const prompt = encodeURIComponent("photorealistic Egyptian young woman on rooftop hanging laundry, loose black abaya open by wind, extremely thin micro thong, bare bouncing breasts, hairy pussy, rear view focusing on ass, daylight, high detail");
+  const url = `https://image.pollinations.ai/prompt/${prompt}?width=512&height=768&nologo=true&seed=${Date.now()}`;
+  addMsg("جاري توليد الصورة...", "bot");
+  setTimeout(() => {
+    if (chat.lastChild && chat.lastChild.textContent.includes("جاري")) {
+      chat.lastChild.remove();
+    }
+    addImage(url);
+  }, 800);
+}
+
+sendBtn.onclick = send;
+genImgBtn.onclick = generateImage;
+input.onkeydown = (e) => { if (e.key === "Enter") send(); };
+
+// تأكيد إن الأزرار شغالة
+sendBtn.addEventListener("touchend", function(e) {
+  e.preventDefault();
+  send();
+}, { passive: false });
+</script>
+</body>
+</html>

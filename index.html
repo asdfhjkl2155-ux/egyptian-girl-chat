@@ -7,7 +7,7 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, sans-serif;
       background: #0f0f0f;
       color: #eee;
       height: 100dvh;
@@ -21,6 +21,21 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #333;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #2b5cff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
     }
     #header h1 { font-size: 18px; font-weight: 500; }
     #settingsBtn {
@@ -127,7 +142,10 @@
 </head>
 <body>
   <div id="header">
-    <h1>شات DeepSeek</h1>
+    <div class="header-left">
+      <div class="avatar">👩</div>
+      <h1>شات DeepSeek</h1>
+    </div>
     <button id="settingsBtn">⚙️</button>
   </div>
 

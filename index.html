@@ -248,6 +248,9 @@ body {
     <label>مفتاح DeepSeek API</label>
     <input type="password" id="apiKey" placeholder="sk-...">
     
+    <label>رابط الـ Proxy (Cloudflare Worker)</label>
+    <input type="text" id="proxyUrl" placeholder="https://xxxx.workers.dev">
+    
     <label>الموديل</label>
     <select id="modelSelect">
       <option value="deepseek-chat">deepseek-chat</option>
@@ -433,8 +436,14 @@ async function generateReply() {
   const chat = getCurrentChat();
   if (!chat) return;
   const apiKey = settings.apiKey;
+  const proxyUrl = settings.proxyUrl;
+
   if (!apiKey) {
     addMessage("حط مفتاح DeepSeek في الإعدادات الأول.", 'bot');
+    return;
+  }
+  if (!proxyUrl) {
+    addMessage("حط رابط الـ Proxy (Cloudflare Worker) في الإعدادات.", 'bot');
     return;
   }
 
@@ -452,7 +461,7 @@ async function generateReply() {
   ];
 
   try {
-    const res = await fetch('https://api.deepseek.com/v1/chat/completions', {
+    const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -470,11 +479,11 @@ async function generateReply() {
     if (data.choices && data.choices[0]) {
       addMessage(data.choices[0].message.content.trim(), 'bot');
     } else {
-      addMessage("حصل خطأ. تأكد من المفتاح.", 'bot');
+      addMessage("حصل خطأ: " + (data.error?.message || JSON.stringify(data)), 'bot');
     }
   } catch (err) {
     loading.remove();
-    addMessage("مش قادر أوصل للـ API.", 'bot');
+    addMessage("خطأ في الاتصال: " + err.message, 'bot');
   }
 }
 
@@ -487,93 +496,3 @@ sendBtn.onclick = () => {
   inputEl.style.height = 'auto';
   generateReply();
 };
-
-inputEl.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    sendBtn.click();
-  }
-});
-
-inputEl.addEventListener('input', function() {
-  this.style.height = 'auto';
-  this.style.height = Math.min(this.scrollHeight, 120) + 'px';
-});
-
-function openSettings() {
-  document.getElementById('apiKey').value = settings.apiKey || '';
-  document.getElementById('modelSelect').value = settings.model || 'deepseek-chat';
-  document.getElementById('charSelect').value = settings.char || 'rooftop';
-  document.getElementById('customPrompt').value = settings.customPrompt || '';
-  document.getElementById('heatSlider').value = settings.heat || 80;
-  document.getElementById('heatValue').textContent = (settings.heat || 80) + '%';
-  document.getElementById('bodyDesc').value = settings.bodyDesc || '';
-  document.getElementById('movementDesc').value = settings.movementDesc || '';
-  document.getElementById('voiceDesc').value = settings.voiceDesc || '';
-  document.getElementById('customPrompt').style.display = (settings.char === 'custom') ? 'block' : 'none';
-  document.getElementById('settingsModal').classList.add('show');
-}
-function closeSettings() {
-  document.getElementById('settingsModal').classList.remove('show');
-}
-function saveSettings() {
-  settings.apiKey = document.getElementById('apiKey').value.trim();
-  settings.model = document.getElementById('modelSelect').value;
-  settings.char = document.getElementById('charSelect').value;
-  settings.customPrompt = document.getElementById('customPrompt').value.trim();
-  settings.heat = parseInt(document.getElementById('heatSlider').value);
-  settings.bodyDesc = document.getElementById('bodyDesc').value.trim();
-  settings.movementDesc = document.getElementById('movementDesc').value.trim();
-  settings.voiceDesc = document.getElementById('voiceDesc').value.trim();
-  saveAll();
-  const chat = getCurrentChat();
-  if (chat) chat.char = settings.char;
-  updateHeader();
-  closeSettings();
-}
-
-document.getElementById('charSelect').onchange = function() {
-  document.getElementById('customPrompt').style.display = this.value === 'custom' ? 'block' : 'none';
-};
-
-document.getElementById('heatSlider').oninput = function() {
-  document.getElementById('heatValue').textContent = this.value + '%';
-};
-
-function exportChat() {
-  const chat = getCurrentChat();
-  if (!chat) return;
-  const text = chat.messages.map(m => (m.role === 'user' ? 'أنت: ' : 'البنت: ') + m.content).join('\n\n');
-  const blob = new Blob([text], { type: 'text/plain' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'chat.txt';
-  a.click();
-}
-
-function printChat() {
-  const chat = getCurrentChat();
-  if (!chat) return;
-  const win = window.open('', '', 'width=800,height=600');
-  win.document.write('<html dir="rtl"><body style="font-family:sans-serif;padding:20px;">');
-  chat.messages.forEach(m => {
-    win.document.write(`<p><strong>${m.role === 'user' ? 'أنت' : 'البنت'}:</strong> ${m.content}</p>`);
-  });
-  win.document.write('</body></html>');
-  win.print();
-}
-
-function toggleSidebar() {
-  sidebar.classList.toggle('hidden');
-}
-
-if (chats.length === 0) newChat();
-else {
-  if (!currentChatId || !chats.find(c => c.id === currentChatId)) currentChatId = chats[0].id;
-  renderChatList();
-  renderMessages();
-  updateHeader();
-}
-</script>
-</body>
-</html>

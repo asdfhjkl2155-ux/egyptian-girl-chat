@@ -7,7 +7,7 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: system-ui, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: #0f0f0f;
       color: #eee;
       height: 100dvh;
@@ -15,35 +15,41 @@
       flex-direction: column;
     }
     #header {
-      padding: 12px 16px;
+      padding: 10px 16px;
       background: #1a1a1a;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #333;
+      border-bottom: 1px solid #2a2a2a;
     }
-    .header-left {
+    .header-info {
       display: flex;
       align-items: center;
       gap: 12px;
     }
     .avatar {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: #2b5cff;
+      background: linear-gradient(135deg, #2b5cff, #6b4cff);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 22px;
     }
-    #header h1 { font-size: 18px; font-weight: 500; }
+    .title {
+      display: flex;
+      flex-direction: column;
+    }
+    .title h1 { font-size: 17px; font-weight: 600; }
+    .title span { font-size: 12px; color: #888; }
     #settingsBtn {
       background: none;
       border: none;
       color: #aaa;
       font-size: 22px;
       cursor: pointer;
+      padding: 6px;
     }
     #chat {
       flex: 1;
@@ -51,38 +57,39 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
     .message {
-      max-width: 85%;
+      max-width: 82%;
       padding: 10px 14px;
       border-radius: 18px;
-      line-height: 1.5;
+      line-height: 1.55;
       white-space: pre-wrap;
       word-wrap: break-word;
+      font-size: 15.5px;
     }
     .user {
       background: #2b5cff;
       align-self: flex-end;
-      border-bottom-right-radius: 4px;
+      border-bottom-right-radius: 5px;
     }
     .bot {
-      background: #2a2a2a;
+      background: #252525;
       align-self: flex-start;
-      border-bottom-left-radius: 4px;
+      border-bottom-left-radius: 5px;
     }
     #inputArea {
-      padding: 12px;
+      padding: 10px 12px 14px;
       background: #1a1a1a;
       display: flex;
       gap: 8px;
-      border-top: 1px solid #333;
+      border-top: 1px solid #2a2a2a;
     }
     #userInput {
       flex: 1;
       background: #2a2a2a;
       border: none;
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 12px 16px;
       color: white;
       font-size: 16px;
@@ -92,8 +99,8 @@
       background: #2b5cff;
       border: none;
       color: white;
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       font-size: 20px;
       cursor: pointer;
@@ -102,7 +109,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.7);
+      background: rgba(0,0,0,0.75);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -112,22 +119,22 @@
       background: #1e1e1e;
       padding: 20px;
       border-radius: 16px;
-      width: 90%;
-      max-width: 400px;
+      width: 92%;
+      max-width: 420px;
     }
-    .modalContent h2 { margin-bottom: 16px; }
-    .modalContent label { display: block; margin: 12px 0 4px; font-size: 14px; color: #aaa; }
-    .modalContent input, .modalContent textarea, .modalContent select {
+    .modalContent h2 { margin-bottom: 14px; font-size: 18px; }
+    .modalContent label { display: block; margin: 12px 0 4px; font-size: 13px; color: #aaa; }
+    .modalContent input, .modalContent textarea {
       width: 100%;
-      padding: 10px;
+      padding: 10px 12px;
       background: #2a2a2a;
       border: 1px solid #444;
       border-radius: 8px;
       color: white;
       font-size: 15px;
     }
-    .modalContent textarea { height: 80px; resize: vertical; }
-    .modalButtons { display: flex; gap: 8px; margin-top: 16px; }
+    .modalContent textarea { height: 90px; resize: vertical; }
+    .modalButtons { display: flex; gap: 8px; margin-top: 18px; }
     .modalButtons button {
       flex: 1;
       padding: 12px;
@@ -142,9 +149,12 @@
 </head>
 <body>
   <div id="header">
-    <div class="header-left">
+    <div class="header-info">
       <div class="avatar">👩</div>
-      <h1>شات DeepSeek</h1>
+      <div class="title">
+        <h1>شات DeepSeek</h1>
+        <span>متصل</span>
+      </div>
     </div>
     <button id="settingsBtn">⚙️</button>
   </div>
@@ -162,13 +172,13 @@
       <label>مفتاح DeepSeek API</label>
       <input type="password" id="apiKey" placeholder="sk-...">
       
-      <label>رابط الـ Proxy (Cloudflare)</label>
-      <input type="text" id="proxyUrl" placeholder="https://your-worker.workers.dev">
+      <label>رابط الـ Proxy</label>
+      <input type="text" id="proxyUrl" placeholder="https://xxxx.workers.dev">
       
-      <label>تعليمات النظام (System Prompt)</label>
+      <label>System Prompt</label>
       <textarea id="systemPrompt" placeholder="أنت مساعد مفيد..."></textarea>
       
-      <label>درجة الحرارة (Temperature)</label>
+      <label>Temperature</label>
       <input type="number" id="temperature" min="0" max="2" step="0.1" value="0.7">
       
       <div class="modalButtons">
@@ -220,7 +230,7 @@
       const text = userInput.value.trim();
       if (!text) return;
       if (!settings.apiKey || !settings.proxyUrl) {
-        alert('من فضلك حط مفتاح الـ API ورابط الـ Proxy في الإعدادات');
+        alert('حط مفتاح الـ API ورابط الـ Proxy في الإعدادات أولاً');
         return;
       }
 
@@ -260,7 +270,7 @@
           messages.push({ role: 'assistant', content: reply });
           addMessage('bot', reply);
         } else {
-          addMessage('bot', 'حصل خطأ: ' + (data.error?.message || 'رد غير متوقع'));
+          addMessage('bot', 'حصل خطأ: ' + (data.error?.message || JSON.stringify(data)));
         }
       } catch (err) {
         loading.remove();
@@ -269,7 +279,7 @@
     }
 
     sendBtn.onclick = sendMessage;
-    userInput.onkeydown = (e) => { if (e.key === 'Enter') sendMessage(); };
+    userInput.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) sendMessage(); };
     settingsBtn.onclick = () => { loadSettings(); settingsModal.classList.add('show'); };
     saveSettings.onclick = saveSettingsFunc;
     closeSettings.onclick = () => settingsModal.classList.remove('show');

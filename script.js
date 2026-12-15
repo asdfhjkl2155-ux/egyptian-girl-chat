@@ -202,8 +202,7 @@ async function generateImageWithXAI(description) {
   const apiKey = settings.imageApiKey || settings.apiKey;
   const imageUrl = settings.imageApiUrl || 'https://api.x.ai/v1/images/generations';
   if (!apiKey) {
-    console.warn("No image API key set");
-    return null;
+    return { error: "مفيش مفتاح API للصور" };
   }
 
   try {
@@ -222,15 +221,17 @@ async function generateImageWithXAI(description) {
     });
     const data = await res.json();
     console.log("Image API response:", data);
+    
     if (data.data && data.data[0] && data.data[0].url) {
-      return data.data[0].url;
+      return { url: data.data[0].url };
     } else {
-      console.warn("Image gen failed:", data);
+      const errMsg = data.error?.message || data.message || JSON.stringify(data).slice(0, 150);
+      return { error: errMsg };
     }
   } catch (e) {
     console.error('Image gen error:', e);
+    return { error: e.message };
   }
-  return null;
 }
 
 async function processMessageContent(text, contentDiv = null) {
@@ -245,12 +246,13 @@ async function processMessageContent(text, contentDiv = null) {
       contentDiv.innerHTML = result.replace(match[0], placeholder).replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>').replace(/\n/g, '<br>');
     }
 
-    const url = await generateImageWithXAI(desc);
+    const imgResult = await generateImageWithXAI(desc);
     
-    if (url) {
-      result = result.replace(match[0], `<br><img src="${url}" alt="${desc}" style="max-width:100%;border-radius:12px;margin-top:8px;cursor:pointer;" loading="lazy" onclick="openLightbox(this.src)">`);
+    if (imgResult && imgResult.url) {
+      result = result.replace(match[0], `<br><img src="${imgResult.url}" alt="${desc}" style="max-width:100%;border-radius:12px;margin-top:8px;cursor:pointer;" loading="lazy" onclick="openLightbox(this.src)">`);
     } else {
-      result = result.replace(match[0], `<br><div style="color:#c66;font-size:13px;padding:8px;">فشل توليد الصورة</div>`);
+      const err = (imgResult && imgResult.error) ? imgResult.error : "فشل غير معروف";
+      result = result.replace(match[0], `<br><div style="color:#e66;font-size:12px;padding:6px;background:#2a1a1a;border-radius:6px;">فشل توليد الصورة: ${err}</div>`);
     }
   }
 

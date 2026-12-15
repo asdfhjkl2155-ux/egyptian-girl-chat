@@ -253,17 +253,32 @@ async function processMessageContent(text) {
 async function addMessage(text, role, save = true, index = -1) {
   const div = document.createElement('div');
   div.className = `message ${role}`;
-  const processed = await processMessageContent(text);
+  div.dataset.raw = text;
+
+  // Show text immediately (without waiting for images)
+  const quickText = text
+    .replace(/\[GENIMG:[^\]]+\]/g, '')
+    .replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>')
+    .replace(/\n/g, '<br>');
+
   div.innerHTML = `
     <div class="message-actions">
       <button onclick="copyMessage(this)">📋</button>
       ${index >= 0 ? `<button onclick="deleteMessage(${index})">🗑️</button>` : ''}
     </div>
-    <div>${processed}</div>
+    <div class="msg-content">${quickText}</div>
     <div class="time">${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>
   `;
   chatEl.appendChild(div);
   chatEl.scrollTop = chatEl.scrollHeight;
+
+  // Then load images in background and update
+  processMessageContent(text).then(processed => {
+    const contentDiv = div.querySelector('.msg-content');
+    if (contentDiv) contentDiv.innerHTML = processed;
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }).catch(() => {});
+
   if (save) {
     const chat = getCurrentChat();
     if (chat) {
@@ -359,8 +374,8 @@ async function generateReply(regenerate = false) {
   }
 
   const loading = document.createElement('div');
-  loading.className = 'message bot';
-  loading.innerHTML = '<div>بتكتب...</div>';
+  loading.className = 'message bot typing';
+  loading.innerHTML = '<div style="opacity:0.7;font-style:italic;">بتكتب...</div>';
   chatEl.appendChild(loading);
   chatEl.scrollTop = chatEl.scrollHeight;
 

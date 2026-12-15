@@ -94,11 +94,13 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 20px;
+  background-size: cover;
+  background-position: center;
 }
 .header-info { flex: 1; }
 .header-info h1 { font-size: 16px; font-weight: 500; }
 .header-info p { font-size: 12px; color: #8696a0; }
-.settings-btn {
+.settings-btn, .regen-btn {
   background: #2a3942;
   border: none;
   color: #e9edef;
@@ -106,6 +108,7 @@ body {
   border-radius: 16px;
   cursor: pointer;
   font-size: 13px;
+  margin-left: 6px;
 }
 .chat-container {
   flex: 1;
@@ -148,7 +151,7 @@ body {
 }
 .message:hover .message-actions { display: flex; }
 .message-actions button {
-  background: rgba(0,0,0,0.4);
+  background: rgba(0,0,0,0.45);
   border: none;
   color: white;
   width: 22px;
@@ -254,6 +257,7 @@ body {
       <h1 id="charName">البنت المصرية</h1>
       <p id="charStatus">DeepSeek</p>
     </div>
+    <button class="regen-btn" onclick="regenerateLast()">إعادة</button>
     <button class="settings-btn" onclick="openSettings()">إعدادات</button>
   </div>
 
@@ -290,8 +294,14 @@ body {
     </select>
     <textarea id="customPrompt" placeholder="وصف الشخصية المخصصة..." rows="3" style="display:none;"></textarea>
 
+    <label>رابط صورة الشخصية (اختياري)</label>
+    <input type="text" id="avatarUrl" placeholder="https://...">
+
     <label>درجة الصراحة والإثارة <span class="range-value" id="heatValue">80%</span></label>
     <input type="range" id="heatSlider" min="30" max="100" value="80">
+
+    <label>Temperature <span class="range-value" id="tempValue">0.9</span></label>
+    <input type="range" id="tempSlider" min="0.1" max="1.5" step="0.1" value="0.9">
 
     <label>وصف الشكل والجسم</label>
     <textarea id="bodyDesc" placeholder="مثال: سمراء، صدر كبير، مؤخرة كبيرة، لابسة عباية شفافة..." rows="2"></textarea>
@@ -308,7 +318,8 @@ body {
       <button class="danger-btn" onclick="clearAllChats()">مسح كل المحادثات</button>
     </div>
     <div style="margin-top:12px;">
-      <button onclick="exportChat()">تصدير الشات</button>
+      <button onclick="exportChat()">تصدير نص</button>
+      <button onclick="exportJSON()">تصدير JSON</button>
       <button onclick="printChat()">طباعة</button>
     </div>
   </div>
@@ -326,31 +337,11 @@ let currentChatId = localStorage.getItem('currentChatId') || null;
 let settings = JSON.parse(localStorage.getItem('settings') || '{}');
 
 const characters = {
-  rooftop: {
-    name: "البنت على السطح",
-    avatar: "👩",
-    system: "أنت بنت مصرية مثيرة في أواخر العشرينات، بتطلع على السطح تنشر الغسيل."
-  },
-  neighbor: {
-    name: "الجارة",
-    avatar: "🧕",
-    system: "أنت جارة مصرية مثيرة في التلاتينات."
-  },
-  cleaner: {
-    name: "عاملة الفندق",
-    avatar: "🧹",
-    system: "أنت عاملة فندق إندونيسية محجبة، لابسة روب شفاف وكعب عالي."
-  },
-  bus: {
-    name: "البنت في الباص",
-    avatar: "🚌",
-    system: "أنت بنت مصرية في الباص، لابسة عباية مفتوحة شوية."
-  },
-  custom: {
-    name: "مخصصة",
-    avatar: "✨",
-    system: ""
-  }
+  rooftop: { name: "البنت على السطح", avatar: "👩", system: "أنت بنت مصرية مثيرة في أواخر العشرينات، بتطلع على السطح تنشر الغسيل." },
+  neighbor: { name: "الجارة", avatar: "🧕", system: "أنت جارة مصرية مثيرة في التلاتينات." },
+  cleaner: { name: "عاملة الفندق", avatar: "🧹", system: "أنت عاملة فندق إندونيسية محجبة، لابسة روب شفاف وكعب عالي." },
+  bus: { name: "البنت في الباص", avatar: "🚌", system: "أنت بنت مصرية في الباص، لابسة عباية مفتوحة شوية." },
+  custom: { name: "مخصصة", avatar: "✨", system: "" }
 };
 
 function saveAll() {
@@ -466,7 +457,14 @@ function updateHeader() {
   const charKey = chat?.char || settings.char || 'rooftop';
   const c = characters[charKey] || characters.rooftop;
   document.getElementById('charName').textContent = c.name;
-  document.getElementById('avatar').textContent = c.avatar;
+  const avatarEl = document.getElementById('avatar');
+  if (settings.avatarUrl) {
+    avatarEl.style.backgroundImage = `url(${settings.avatarUrl})`;
+    avatarEl.textContent = '';
+  } else {
+    avatarEl.style.backgroundImage = '';
+    avatarEl.textContent = c.avatar;
+  }
 }
 
 function buildSystemPrompt() {
@@ -491,7 +489,7 @@ ${heatText}
 ردودك قصيرة وطبيعية زي البشر.${extra}`;
 }
 
-async function generateReply() {
+async function generateReply(regenerate = false) {
   const chat = getCurrentChat();
   if (!chat) return;
   const apiKey = settings.apiKey;
@@ -506,6 +504,12 @@ async function generateReply() {
     return;
   }
 
+  if (regenerate && chat.messages.length > 0 && chat.messages[chat.messages.length-1].role === 'bot') {
+    chat.messages.pop();
+    saveAll();
+    renderMessages();
+  }
+
   const loading = document.createElement('div');
   loading.className = 'message bot';
   loading.innerHTML = '<div>بتكتب...</div>';
@@ -513,7 +517,6 @@ async function generateReply() {
   chatEl.scrollTop = chatEl.scrollHeight;
 
   const system = buildSystemPrompt();
-
   const messages = [
     { role: 'system', content: system },
     ...chat.messages.slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))
@@ -529,7 +532,7 @@ async function generateReply() {
       body: JSON.stringify({
         model: settings.model || 'deepseek-chat',
         messages: messages,
-        temperature: 0.9,
+        temperature: settings.temperature || 0.9,
         top_p: 0.95
       })
     });
@@ -544,6 +547,10 @@ async function generateReply() {
     loading.remove();
     addMessage("خطأ في الاتصال: " + err.message, 'bot');
   }
+}
+
+function regenerateLast() {
+  generateReply(true);
 }
 
 sendBtn.onclick = () => {
@@ -574,8 +581,11 @@ function openSettings() {
   document.getElementById('modelSelect').value = settings.model || 'deepseek-chat';
   document.getElementById('charSelect').value = settings.char || 'rooftop';
   document.getElementById('customPrompt').value = settings.customPrompt || '';
+  document.getElementById('avatarUrl').value = settings.avatarUrl || '';
   document.getElementById('heatSlider').value = settings.heat || 80;
   document.getElementById('heatValue').textContent = (settings.heat || 80) + '%';
+  document.getElementById('tempSlider').value = settings.temperature || 0.9;
+  document.getElementById('tempValue').textContent = settings.temperature || 0.9;
   document.getElementById('bodyDesc').value = settings.bodyDesc || '';
   document.getElementById('movementDesc').value = settings.movementDesc || '';
   document.getElementById('voiceDesc').value = settings.voiceDesc || '';
@@ -591,7 +601,9 @@ function saveSettings() {
   settings.model = document.getElementById('modelSelect').value;
   settings.char = document.getElementById('charSelect').value;
   settings.customPrompt = document.getElementById('customPrompt').value.trim();
+  settings.avatarUrl = document.getElementById('avatarUrl').value.trim();
   settings.heat = parseInt(document.getElementById('heatSlider').value);
+  settings.temperature = parseFloat(document.getElementById('tempSlider').value);
   settings.bodyDesc = document.getElementById('bodyDesc').value.trim();
   settings.movementDesc = document.getElementById('movementDesc').value.trim();
   settings.voiceDesc = document.getElementById('voiceDesc').value.trim();
@@ -605,9 +617,11 @@ function saveSettings() {
 document.getElementById('charSelect').onchange = function() {
   document.getElementById('customPrompt').style.display = this.value === 'custom' ? 'block' : 'none';
 };
-
 document.getElementById('heatSlider').oninput = function() {
   document.getElementById('heatValue').textContent = this.value + '%';
+};
+document.getElementById('tempSlider').oninput = function() {
+  document.getElementById('tempValue').textContent = this.value;
 };
 
 function exportChat() {
@@ -618,6 +632,16 @@ function exportChat() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'chat.txt';
+  a.click();
+}
+
+function exportJSON() {
+  const chat = getCurrentChat();
+  if (!chat) return;
+  const blob = new Blob([JSON.stringify(chat, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'chat.json';
   a.click();
 }
 

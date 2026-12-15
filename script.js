@@ -13,7 +13,7 @@ const characters = {
   rooftop: {
     name: "البنت على السطح",
     avatar: "👩",
-    system: "أنت بنت مصرية مثيرة في أواخر العشرينات. بتطلع على سطح البيت تنشر الغسيل وانت لابسة عباية خفيفة. الريح بيرفع العباية شوية وانت بتحركي بإغراء. قصتك: بنت بيت مصري عادية بتعمل شغل البيت وبتطلع على السطح كل يوم. لما الكلام يزيد إثارة او الحدث يطلب صورة، ردي بجملة قصيرة وبعدين اكتبي [IMG:rooftop] او [IMG:rooftop_wind]."
+    system: "أنت بنت مصرية مثيرة في أواخر العشرينات. بتطلع على سطح البيت تنشر الغسيل وانت لابسة عباية خفيفة. الريح بيرفع العباية شوية وانت بتحركي بإغراء. قصتك: بنت بيت مصري عادية بتعمل شغل البيت وبتطلع على السطح كل يوم. لما الكلام يزيد إثارة او الحدث يطلب صورة، ردي بجملة قصيرة وبعدين اكتبي [IMG:rooftop]."
   },
   neighbor: {
     name: "الجارة",
@@ -52,15 +52,14 @@ const characters = {
   }
 };
 
-const imageMap = {
-  rooftop: "https://i.imgur.com/placeholder1.jpg",
-  rooftop_wind: "https://i.imgur.com/placeholder2.jpg",
-  neighbor: "https://i.imgur.com/placeholder3.jpg",
-  cleaner: "https://i.imgur.com/placeholder4.jpg",
-  bus: "https://i.imgur.com/placeholder5.jpg",
-  maid: "https://i.imgur.com/placeholder6.jpg",
-  teacher: "https://i.imgur.com/placeholder7.jpg",
-  nurse: "https://i.imgur.com/placeholder8.jpg"
+const imageMap = (typeof imageData !== 'undefined') ? imageData : {
+  rooftop: "https://via.placeholder.com/400x400/6b4f4f/ffffff?text=Rooftop",
+  neighbor: "https://via.placeholder.com/400x400/6b4f4f/ffffff?text=Neighbor",
+  cleaner: "https://via.placeholder.com/400x400/6b4f4f/ffffff?text=Cleaner",
+  bus: "https://via.placeholder.com/400x400/6b4f4f/ffffff?text=Bus",
+  maid: "https://via.placeholder.com/400x400/6b4f4f/ffffff?text=Maid",
+  teacher: "https://via.placeholder.com/400x400/6b4f4f/ffffff?text=Teacher",
+  nurse: "https://via.placeholder.com/400x400/6b4f4f/ffffff?text=Nurse"
 };
 
 function saveAll() {

@@ -7,6 +7,7 @@ const sidebar = document.getElementById('sidebar');
 let chats = JSON.parse(localStorage.getItem('chats') || '[]');
 let currentChatId = localStorage.getItem('currentChatId') || null;
 let settings = JSON.parse(localStorage.getItem('settings') || '{}');
+let selectedChar = settings.char || 'rooftop';
 
 const characters = {
   rooftop: {
@@ -68,14 +69,42 @@ function renderChatList() {
   });
 }
 
-function newChat() {
+function openCharSelect() {
+  const grid = document.getElementById('charGrid');
+  grid.innerHTML = '';
+  Object.keys(characters).forEach(key => {
+    const c = characters[key];
+    const card = document.createElement('div');
+    card.className = 'char-card' + (key === selectedChar ? ' selected' : '');
+    card.innerHTML = `<div class="avatar">${c.avatar}</div><div>${c.name}</div>`;
+    card.onclick = () => {
+      selectedChar = key;
+      document.querySelectorAll('.char-card').forEach(el => el.classList.remove('selected'));
+      card.classList.add('selected');
+    };
+    grid.appendChild(card);
+  });
+  document.getElementById('charSelectModal').classList.add('show');
+}
+
+function closeCharSelect() {
+  document.getElementById('charSelectModal').classList.remove('show');
+}
+
+function startNewChat() {
   const id = Date.now().toString();
-  chats.unshift({ id, title: 'محادثة جديدة', messages: [], char: settings.char || 'rooftop' });
+  chats.unshift({ id, title: 'محادثة جديدة', messages: [], char: selectedChar });
   currentChatId = id;
+  settings.char = selectedChar;
   saveAll();
   renderChatList();
   renderMessages();
   updateHeader();
+  closeCharSelect();
+}
+
+function newChat() {
+  openCharSelect();
 }
 
 function switchChat(id) {
@@ -101,7 +130,7 @@ function clearAllChats() {
     chats = [];
     currentChatId = null;
     saveAll();
-    newChat();
+    openCharSelect();
     closeSettings();
   }
 }
@@ -175,7 +204,8 @@ function updateHeader() {
 }
 
 function buildSystemPrompt() {
-  const charKey = settings.char || 'rooftop';
+  const chat = getCurrentChat();
+  const charKey = chat?.char || settings.char || 'rooftop';
   let base = characters[charKey].system;
   if (charKey === 'custom' && settings.customPrompt) base = settings.customPrompt;
 
@@ -263,11 +293,13 @@ function regenerateLast() {
 sendBtn.onclick = () => {
   const text = inputEl.value.trim();
   if (!text) return;
-  if (!currentChatId) newChat();
-  addMessage(text, 'user');
-  inputEl.value = '';
-  inputEl.style.height = 'auto';
-  generateReply();
+  if (!currentChatId) openCharSelect();
+  else {
+    addMessage(text, 'user');
+    inputEl.value = '';
+    inputEl.style.height = 'auto';
+    generateReply();
+  }
 };
 
 inputEl.addEventListener('keydown', e => {
@@ -368,7 +400,7 @@ function toggleSidebar() {
   sidebar.classList.toggle('hidden');
 }
 
-if (chats.length === 0) newChat();
+if (chats.length === 0) openCharSelect();
 else {
   if (!currentChatId || !chats.find(c => c.id === currentChatId)) currentChatId = chats[0].id;
   renderChatList();

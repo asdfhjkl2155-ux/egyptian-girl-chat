@@ -127,7 +127,7 @@ function switchChat(id) {
   renderChatList();
   renderMessages();
   updateHeader();
-  if (window.innerWidth <= 768) sidebar.classList.add('hidden');
+  if (window.innerWidth <= 768) sidebar.classList.remove('show');
 }
 
 function deleteChat(id, e) {
@@ -426,7 +426,7 @@ function printChat() {
 }
 
 function toggleSidebar() {
-  sidebar.classList.toggle('hidden');
+  sidebar.classList.toggle('show');
 }
 
 if (chats.length === 0) openCharSelect();

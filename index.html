@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>👩 نور</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -49,14 +49,17 @@
   <div class="modal" id="settingsModal">
     <div class="modal-content">
       <h2>الإعدادات</h2>
-      <label>مفتاح DeepSeek API</label>
+      <label>مفتاح API</label>
       <input type="password" id="apiKey" placeholder="sk-...">
       
-      <label>رابط الـ Proxy (Cloudflare Worker)</label>
-      <input type="text" id="proxyUrl" placeholder="https://xxxx.workers.dev">
+      <label>رابط الـ API</label>
+      <input type="text" id="proxyUrl" placeholder="https://api.x.ai/v1/chat/completions">
       
       <label>الموديل</label>
       <select id="modelSelect">
+        <option value="grok-4">grok-4 (xAI)</option>
+        <option value="grok-3">grok-3 (xAI)</option>
+        <option value="grok-2">grok-2 (xAI)</option>
         <option value="deepseek-chat">deepseek-chat</option>
         <option value="deepseek-reasoner">deepseek-reasoner</option>
       </select>
@@ -105,7 +108,7 @@
     </div>
   </div>
 
-  <script src="images.js?v=5"></script>
-  <script src="script.js?v=5"></script>
+  <script src="images.js?v=6"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

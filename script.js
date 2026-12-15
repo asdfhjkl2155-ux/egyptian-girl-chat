@@ -262,11 +262,11 @@ async function generateReply(regenerate = false) {
   const proxyUrl = settings.proxyUrl;
 
   if (!apiKey) {
-    addMessage("حط مفتاح DeepSeek في الإعدادات الأول.", 'bot');
+    addMessage("حط مفتاح API في الإعدادات الأول.", 'bot');
     return;
   }
   if (!proxyUrl) {
-    addMessage("حط رابط الـ Proxy (Cloudflare Worker) في الإعدادات.", 'bot');
+    addMessage("حط رابط الـ API في الإعدادات.", 'bot');
     return;
   }
 
@@ -296,7 +296,7 @@ async function generateReply(regenerate = false) {
         'Authorization': 'Bearer ' + apiKey
       },
       body: JSON.stringify({
-        model: settings.model || 'deepseek-chat',
+        model: settings.model || 'grok-4',
         messages: messages,
         temperature: settings.temperature || 0.9,
         top_p: 0.95
@@ -346,7 +346,7 @@ inputEl.addEventListener('input', function() {
 function openSettings() {
   document.getElementById('apiKey').value = settings.apiKey || '';
   document.getElementById('proxyUrl').value = settings.proxyUrl || '';
-  document.getElementById('modelSelect').value = settings.model || 'deepseek-chat';
+  document.getElementById('modelSelect').value = settings.model || 'grok-4';
   document.getElementById('charSelect').value = settings.char || 'rooftop';
   document.getElementById('customPrompt').value = settings.customPrompt || '';
   document.getElementById('avatarUrl').value = settings.avatarUrl || '';

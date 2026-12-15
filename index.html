@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>👩 نور</title>
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="app-title">👩 نور</div>
+      <button class="new-chat-btn" onclick="openCharSelect()">+ محادثة جديدة</button>
+    </div>
+    <div class="chat-list" id="chatList"></div>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="avatar" id="avatar">👩</div>
+      <div class="header-info">
+        <h1 id="charName">اختر شخصية</h1>
+        <p id="charStatus">متصل</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="regenerateLast()" title="إعادة">↻</button>
+        <button class="icon-btn" onclick="openSettings()" title="إعدادات">⚙</button>
+      </div>
+    </div>
+
+    <div class="chat-container" id="chat"></div>
+
+    <div class="input-area">
+      <textarea id="messageInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
+      <button class="send-btn" id="sendBtn">➤</button>
+    </div>
+  </div>
+
+  <div class="modal" id="charSelectModal">
+    <div class="modal-content">
+      <h2>اختر الشخصية</h2>
+      <div id="charGrid" class="char-grid"></div>
+      <button onclick="startNewChat()">ابدأ الشات</button>
+      <button class="close-btn" onclick="closeCharSelect()">إلغاء</button>
+    </div>
+  </div>
+
+  <div class="modal" id="settingsModal">
+    <div class="modal-content">
+      <h2>الإعدادات</h2>
+      <label>مفتاح API</label>
+      <input type="password" id="apiKey" placeholder="sk-...">
+      
+      <label>رابط الـ API</label>
+      <input type="text" id="proxyUrl" placeholder="https://api.x.ai/v1/chat/completions">
+      
+      <label>الموديل</label>
+      <select id="modelSelect">
+        <option value="grok-4">grok-4 (xAI)</option>
+        <option value="grok-3">grok-3 (xAI)</option>
+        <option value="grok-2">grok-2 (xAI)</option>
+        <option value="deepseek-chat">deepseek-chat</option>
+        <option value="deepseek-reasoner">deepseek-reasoner</option>
+      </select>
+
+      <label>الشخصية</label>
+      <select id="charSelect">
+        <option value="rooftop">البنت على السطح</option>
+        <option value="neighbor">الجارة</option>
+        <option value="cleaner">عاملة الفندق</option>
+        <option value="bus">البنت في الباص</option>
+        <option value="maid">الخدامة</option>
+        <option value="teacher">المدرسة</option>
+        <option value="nurse">الممرضة</option>
+        <option value="custom">مخصصة</option>
+      </select>
+      <textarea id="customPrompt" placeholder="وصف الشخصية المخصصة..." rows="3" style="display:none;"></textarea>
+
+      <label>رابط صورة الشخصية (اختياري)</label>
+      <input type="text" id="avatarUrl" placeholder="https://...">
+
+      <label>درجة الصراحة والإثارة <span class="range-value" id="heatValue">80%</span></label>
+      <input type="range" id="heatSlider" min="30" max="100" value="80">
+
+      <label>Temperature <span class="range-value" id="tempValue">0.9</span></label>
+      <input type="range" id="tempSlider" min="0.1" max="1.5" step="0.1" value="0.9">
+
+      <label>وصف الشكل والجسم</label>
+      <textarea id="bodyDesc" placeholder="مثال: سمراء، صدر كبير..." rows="2"></textarea>
+
+      <label>طريقة الحركة</label>
+      <textarea id="movementDesc" placeholder="مثال: بتمشي بإغراء..." rows="2"></textarea>
+
+      <label>الصوت والنبرة</label>
+      <textarea id="voiceDesc" placeholder="مثال: صوتها هادي ومثير..." rows="2"></textarea>
+
+      <div style="margin-top:16px;">
+        <button onclick="saveSettings()">حفظ</button>
+        <button class="close-btn" onclick="closeSettings()">إغلاق</button>
+        <button class="danger-btn" onclick="clearAllChats()">مسح كل المحادثات</button>
+      </div>
+      <div style="margin-top:12px;">
+        <button onclick="exportChat()">تصدير نص</button>
+        <button onclick="exportJSON()">تصدير JSON</button>
+        <button onclick="printChat()">طباعة</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="images.js?v=8"></script>
+  <script src="script.js?v=8"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>👩 نور</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -49,11 +49,17 @@
   <div class="modal" id="settingsModal">
     <div class="modal-content">
       <h2>الإعدادات</h2>
-      <label>مفتاح API</label>
+      <label>مفتاح API (للردود)</label>
       <input type="password" id="apiKey" placeholder="sk-...">
       
-      <label>رابط الـ API</label>
+      <label>رابط الـ API (للردود)</label>
       <input type="text" id="proxyUrl" placeholder="https://api.x.ai/v1/chat/completions">
+
+      <label style="margin-top:12px;">مفتاح API للصور (اختياري)</label>
+      <input type="password" id="imageApiKey" placeholder="لو فاضي هيستخدم مفتاح الردود">
+
+      <label>رابط API للصور (اختياري)</label>
+      <input type="text" id="imageApiUrl" placeholder="https://api.x.ai/v1/images/generations">
       
       <label>الموديل</label>
       <select id="modelSelect">
@@ -108,7 +114,7 @@
     </div>
   </div>
 
-  <script src="images.js?v=11"></script>
-  <script src="script.js?v=11"></script>
+  <script src="images.js?v=12"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

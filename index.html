@@ -9,8 +9,8 @@
 <body>
   <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
-      <h3>المحادثات</h3>
-      <button class="new-chat-btn" onclick="newChat()">+ جديد</button>
+      <div class="app-title">شات مصري</div>
+      <button class="new-chat-btn" onclick="newChat()">+ محادثة جديدة</button>
     </div>
     <div class="chat-list" id="chatList"></div>
   </div>
@@ -21,10 +21,12 @@
       <div class="avatar" id="avatar">👩</div>
       <div class="header-info">
         <h1 id="charName">اختر شخصية</h1>
-        <p id="charStatus">DeepSeek</p>
+        <p id="charStatus">متصل</p>
       </div>
-      <button class="regen-btn" onclick="regenerateLast()">إعادة</button>
-      <button class="settings-btn" onclick="openSettings()">إعدادات</button>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="regenerateLast()" title="إعادة">↻</button>
+        <button class="icon-btn" onclick="openSettings()" title="إعدادات">⚙</button>
+      </div>
     </div>
 
     <div class="chat-container" id="chat"></div>

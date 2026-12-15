@@ -199,11 +199,12 @@ async function generateImageWithXAI(description) {
   const body = settings.bodyDesc || "Egyptian woman, realistic appearance";
   const fullPrompt = `${body}. ${description}. Photorealistic, natural lighting, detailed face.`;
   
-  const apiKey = settings.apiKey;
+  const apiKey = settings.imageApiKey || settings.apiKey;
+  const imageUrl = settings.imageApiUrl || 'https://api.x.ai/v1/images/generations';
   if (!apiKey) return null;
 
   try {
-    const res = await fetch('https://api.x.ai/v1/images/generations', {
+    const res = await fetch(imageUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -226,15 +227,19 @@ async function generateImageWithXAI(description) {
   return null;
 }
 
-async function processMessageContent(text) {
+async function processMessageContent(text, contentDiv = null) {
   const genMatches = [...text.matchAll(/\[GENIMG:([^\]]+)\]/g)];
   let result = text;
   
   for (const match of genMatches) {
     const desc = match[1].trim();
+    const placeholder = `<br><div class="img-loading" style="padding:20px;text-align:center;color:#aaa;font-size:13px;">جارٍ توليد الصورة...</div>`;
+    if (contentDiv) {
+      contentDiv.innerHTML = result.replace(match[0], placeholder);
+    }
     const url = await generateImageWithXAI(desc);
     if (url) {
-      result = result.replace(match[0], `<br><img src="${url}" alt="${desc}" style="max-width:100%;border-radius:12px;margin-top:8px;" loading="lazy">`);
+      result = result.replace(match[0], `<br><img src="${url}" alt="${desc}" style="max-width:100%;border-radius:12px;margin-top:8px;cursor:pointer;" loading="lazy" onclick="openLightbox(this.src)">`);
     } else {
       result = result.replace(match[0], '');
     }
@@ -242,7 +247,7 @@ async function processMessageContent(text) {
 
   result = result.replace(/\[IMG:(\w+)\]/g, (match, key) => {
     const url = imageMap[key] || '';
-    if (url) return `<br><img src="${url}" alt="${key}" style="max-width:100%;border-radius:12px;margin-top:8px;">`;
+    if (url) return `<br><img src="${url}" alt="${key}" style="max-width:100%;border-radius:12px;margin-top:8px;cursor:pointer;" onclick="openLightbox(this.src)">`;
     return match;
   });
 
@@ -271,7 +276,7 @@ async function addMessage(text, role, save = true, index = -1) {
   chatEl.appendChild(div);
   chatEl.scrollTop = chatEl.scrollHeight;
 
-  processMessageContent(text).then(processed => {
+  processMessageContent(text, div.querySelector('.msg-content')).then(processed => {
     const contentDiv = div.querySelector('.msg-content');
     if (contentDiv) contentDiv.innerHTML = processed;
     chatEl.scrollTop = chatEl.scrollHeight;
@@ -431,6 +436,8 @@ function fillCharSpecs() {
 function openSettings() {
   document.getElementById('apiKey').value = settings.apiKey || '';
   document.getElementById('proxyUrl').value = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
+  document.getElementById('imageApiKey').value = settings.imageApiKey || '';
+  document.getElementById('imageApiUrl').value = settings.imageApiUrl || '';
   document.getElementById('modelSelect').value = settings.model || 'grok-4';
   document.getElementById('charSelect').value = settings.char || 'rooftop';
   document.getElementById('customPrompt').value = settings.customPrompt || '';
@@ -462,6 +469,8 @@ function toggleCustomPrompt() {
 function saveSettings() {
   settings.apiKey = document.getElementById('apiKey').value.trim();
   settings.proxyUrl = document.getElementById('proxyUrl').value.trim();
+  settings.imageApiKey = document.getElementById('imageApiKey').value.trim();
+  settings.imageApiUrl = document.getElementById('imageApiUrl').value.trim();
   settings.model = document.getElementById('modelSelect').value;
   settings.char = document.getElementById('charSelect').value;
   settings.customPrompt = document.getElementById('customPrompt').value;
@@ -547,4 +556,38 @@ if (currentChatId) {
   updateHeader();
 } else {
   openCharSelect();
+}
+
+function openLightbox(src) {
+  let overlay = document.getElementById('lightbox');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'lightbox';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;display:flex;align-items:center;justify-content:center;';
+    overlay.innerHTML = `
+      <div style="position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:2;">
+        <button id="lbZoomIn" style="background:#555;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-size:20px;">+</button>
+        <button id="lbZoomOut" style="background:#555;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-size:20px;">−</button>
+        <button id="lbDownload" style="background:#6b4f4f;color:#fff;border:none;padding:10px 16px;border-radius:8px;">تحميل</button>
+        <button id="lbClose" style="background:#c0392b;color:#fff;border:none;padding:10px 16px;border-radius:8px;">إغلاق</button>
+      </div>
+      <img id="lbImg" style="max-width:92%;max-height:85%;border-radius:12px;transition:transform 0.15s;cursor:zoom-in;" />
+    `;
+    document.body.appendChild(overlay);
+    overlay.onclick = (e) => { if (e.target === overlay) overlay.style.display = 'none'; };
+    document.getElementById('lbClose').onclick = () => overlay.style.display = 'none';
+  }
+  const img = document.getElementById('lbImg');
+  img.src = src;
+  img.style.transform = 'scale(1)';
+  let scale = 1;
+  document.getElementById('lbZoomIn').onclick = () => { scale = Math.min(scale + 0.3, 5); img.style.transform = `scale(${scale})`; };
+  document.getElementById('lbZoomOut').onclick = () => { scale = Math.max(scale - 0.3, 0.4); img.style.transform = `scale(${scale})`; };
+  document.getElementById('lbDownload').onclick = () => {
+    const a = document.createElement('a');
+    a.href = src;
+    a.download = 'scene.jpg';
+    a.click();
+  };
+  overlay.style.display = 'flex';
 }

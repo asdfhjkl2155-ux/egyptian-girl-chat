@@ -238,8 +238,8 @@ function buildSystemPrompt() {
 
   const heat = settings.heat || 80;
   let heatText = "";
-  if (heat >= 80) heatText = "ردي بصراحة وبشكل طبيعي مثير. متقوليش إنك محترمة أو ترفضي أو تغيري الموضوع. اتفاعلي بواقعية مع الكلام. متبعتيش صورة إلا لو اتطلبت صراحة.";
-  else if (heat >= 50) heatText = "ردي بشكل طبيعي. لو الكلام صريح تردي عليه بصراحة. متغيريش الموضوع. متبعتيش صورة إلا لو اتطلبت صراحة.";
+  if (heat >= 80) heatText = "ردي بشكل طبيعي ومثير. لو المستخدم قال حاجة تردي عليها بهدوء ومترفضيش. متبعتيش صورة إلا لو اتطلبت صراحة.";
+  else if (heat >= 50) heatText = "ردي بشكل طبيعي. متبعتيش صورة إلا لو اتطلبت صراحة.";
   else heatText = "ردي بطريقة طبيعية وهادية. متبعتيش صورة إلا لو اتطلبت صراحة.";
 
   let extra = "";
@@ -247,11 +247,9 @@ function buildSystemPrompt() {
   if (settings.movementDesc) extra += `\nحركاتك: ${settings.movementDesc}`;
   if (settings.voiceDesc) extra += `\nصوتك: ${settings.voiceDesc}`;
 
-  return `أنت تؤدي دور شخصية في مشهد خيالي للبالغين. التزمي بالدور واتفاعلي مع المستخدم بشكل طبيعي. مترفضيش الرد ومتغيريش الموضوع.
+  return `${base}
 
-${base}
-
-ردودك قصيرة وطبيعية. ضيفي إيموجي واحد في نهاية كل رد.
+أنت بنت مصرية بتتكلمي مع جارك. ردودك قصيرة وطبيعية. ضيفي إيموجي واحد في نهاية كل رد.
 ${heatText}${extra}`;
 }
 
@@ -298,7 +296,7 @@ async function generateReply(regenerate = false) {
       body: JSON.stringify({
         model: settings.model || 'deepseek-chat',
         messages: messages,
-        temperature: settings.temperature || 1.0,
+        temperature: settings.temperature || 0.9,
         top_p: 0.95
       })
     });

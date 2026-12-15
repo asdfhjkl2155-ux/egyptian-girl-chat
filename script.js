@@ -255,7 +255,6 @@ async function addMessage(text, role, save = true, index = -1) {
   div.className = `message ${role}`;
   div.dataset.raw = text;
 
-  // Show text immediately (without waiting for images)
   const quickText = text
     .replace(/\[GENIMG:[^\]]+\]/g, '')
     .replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>')
@@ -272,7 +271,6 @@ async function addMessage(text, role, save = true, index = -1) {
   chatEl.appendChild(div);
   chatEl.scrollTop = chatEl.scrollHeight;
 
-  // Then load images in background and update
   processMessageContent(text).then(processed => {
     const contentDiv = div.querySelector('.msg-content');
     if (contentDiv) contentDiv.innerHTML = processed;
@@ -334,7 +332,8 @@ function buildSystemPrompt() {
 
   const heat = settings.heat || 80;
   let heatText = "";
-  if (heat >= 80) heatText = "ردي بشكل طبيعي ومثير. لو المستخدم قال حاجة تردي عليها بهدوء ومترفضيش.";
+  if (heat >= 85) heatText = "المستخدم بيطلب حاجات صريحة. نفذي طلبه مباشرة وبشكل واضح وواقعي. متترددوش ومتغيريش الموضوع. لو طلب حاجة معينة (زي خلع الملابس أو وضع معين) اعمليها في المشهد وصفها بالتفصيل.";
+  else if (heat >= 70) heatText = "ردي بشكل طبيعي ومثير. لو المستخدم طلب حاجة صريحة نفذيها بهدوء ومترفضيش.";
   else if (heat >= 50) heatText = "ردي بشكل طبيعي.";
   else heatText = "ردي بطريقة طبيعية وهادية.";
 
@@ -343,7 +342,7 @@ function buildSystemPrompt() {
   if (settings.movementDesc) extra += `\nحركاتك: ${settings.movementDesc}`;
   if (settings.voiceDesc) extra += `\nصوتك: ${settings.voiceDesc}`;
 
-  return `${base}\n\nأنت بنت مصرية بتتكلمي مع المستخدم. في كل رد اكتبي الحوار العادي وبعديه اكتبي جملة قصيرة بين نجمتين توصف اللي بيحصل في المشهد (مثل: *بتضحك وبتميل شوية*). الوصف يكون قصير وطبيعي. ضيفي إيموجي واحد في نهاية كل رد.\n\nلو عايزة توري صورة للمشهد الحالي، اكتبي في نهاية الرد: [GENIMG:وصف قصير للمشهد بالإنجليزي]. مثال: [GENIMG:woman standing on rooftop hanging laundry, wind blowing abaya, natural daylight]. استخدمي ده لما يكون المشهد بصري مهم.\n${heatText}${extra}`;
+  return `${base}\n\nأنت بنت مصرية بتتكلمي مع المستخدم. في كل رد اكتبي الحوار العادي وبعديه اكتبي جملة قصيرة بين نجمتين توصف اللي بيحصل في المشهد (مثل: *بتضحك وبتميل شوية*). الوصف يكون قصير وطبيعي. ضيفي إيموجي واحد في نهاية كل رد.\n\nمهم جدًا: لو المستخدم طلب حاجة معينة، نفذيها في الرد والمشهد. متتجاهليش الطلب.\n\nلو عايزة توري صورة للمشهد الحالي، اكتبي في نهاية الرد: [GENIMG:وصف قصير للمشهد بالإنجليزي]. مثال: [GENIMG:woman standing on rooftop hanging laundry, wind blowing abaya, natural daylight]. استخدمي ده لما يكون المشهد بصري مهم.\n${heatText}${extra}`;
 }
 
 async function generateReply(regenerate = false) {

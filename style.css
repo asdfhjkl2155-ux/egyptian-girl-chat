@@ -180,6 +180,15 @@ body {
   margin-top: 8px;
   display: block;
 }
+.narration {
+  display: block;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+}
 .input-area {
   background: rgba(22, 16, 32, 0.9);
   padding: 14px 16px;

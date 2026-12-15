@@ -162,11 +162,13 @@ function renderMessages() {
 }
 
 function processMessageContent(text) {
-  return text.replace(/\[IMG:(\w+)\]/g, (match, key) => {
+  let result = text.replace(/\[IMG:(\w+)\]/g, (match, key) => {
     const url = imageMap[key] || '';
     if (url) return `<br><img src="${url}" alt="${key}">`;
     return match;
-  }).replace(/\n/g, '<br>');
+  });
+  result = result.replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');
+  return result.replace(/\n/g, '<br>');
 }
 
 function addMessage(text, role, save = true, index = -1) {
@@ -249,7 +251,7 @@ function buildSystemPrompt() {
 
   return `${base}
 
-أنت بنت مصرية بتتكلمي مع المستخدم. في كل رد اكتبي الحوار العادي وبعديه اكتبي جملة قصيرة بين قوسين توصف اللي بيحصل في المشهد (مثل: *بتضحك وبتميل شوية*). الوصف يكون قصير وطبيعي. ضيفي إيموجي واحد في نهاية كل رد.
+أنت بنت مصرية بتتكلمي مع المستخدم. في كل رد اكتبي الحوار العادي وبعديه اكتبي جملة قصيرة بين نجمتين توصف اللي بيحصل في المشهد (مثل: *بتضحك وبتميل شوية*). الوصف يكون قصير وطبيعي. ضيفي إيموجي واحد في نهاية كل رد.
 ${heatText}${extra}`;
 }
 

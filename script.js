@@ -86,7 +86,11 @@ function openCharSelect() {
     const c = characters[key];
     const card = document.createElement('div');
     card.className = 'char-card' + (key === selectedChar ? ' selected' : '');
-    card.innerHTML = `<div class="avatar">${c.avatar}</div><div>${c.name}</div>`;
+    const imgSrc = imageMap[key] || '';
+    const avatarHtml = imgSrc && !imgSrc.includes('placeholder') 
+      ? `<div class="avatar" style="background-image:url(${imgSrc})"></div>`
+      : `<div class="avatar">${c.avatar}</div>`;
+    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div>`;
     card.onclick = () => {
       selectedChar = key;
       document.querySelectorAll('.char-card').forEach(el => el.classList.remove('selected'));
@@ -213,8 +217,12 @@ function updateHeader() {
   const c = characters[charKey] || characters.rooftop;
   document.getElementById('charName').textContent = c.name;
   const avatarEl = document.getElementById('avatar');
+  const imgSrc = imageMap[charKey] || '';
   if (settings.avatarUrl) {
     avatarEl.style.backgroundImage = `url(${settings.avatarUrl})`;
+    avatarEl.textContent = '';
+  } else if (imgSrc && !imgSrc.includes('placeholder')) {
+    avatarEl.style.backgroundImage = `url(${imgSrc})`;
     avatarEl.textContent = '';
   } else {
     avatarEl.style.backgroundImage = '';

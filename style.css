@@ -164,6 +164,15 @@ body {
   cursor: pointer;
   font-size: 12px;
 }
+.message img {
+  max-width: 240px;
+  max-height: 240px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 6px;
+  display: block;
+}
 .input-area {
   background: #202c33;
   padding: 10px 16px;

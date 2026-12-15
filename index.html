@@ -10,7 +10,7 @@
   <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="app-title">شات مصري</div>
-      <button class="new-chat-btn" onclick="newChat()">+ محادثة جديدة</button>
+      <button class="new-chat-btn" onclick="openCharSelect()">+ محادثة جديدة</button>
     </div>
     <div class="chat-list" id="chatList"></div>
   </div>
@@ -34,6 +34,15 @@
     <div class="input-area">
       <textarea id="messageInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
       <button class="send-btn" id="sendBtn">➤</button>
+    </div>
+  </div>
+
+  <div class="modal" id="charSelectModal">
+    <div class="modal-content">
+      <h2>اختر الشخصية</h2>
+      <div id="charGrid" class="char-grid"></div>
+      <button onclick="startNewChat()">ابدأ الشات</button>
+      <button class="close-btn" onclick="closeCharSelect()">إلغاء</button>
     </div>
   </div>
 

@@ -13,37 +13,37 @@ const characters = {
   rooftop: {
     name: "البنت على السطح",
     avatar: "👩",
-    system: "أنت بنت مصرية في أواخر العشرينات. المشهد: أنت على سطح البيت بتنشري الغسيل. لابسة عباية خفيفة والريح بتلعب فيها. أنت بتتحركي بين الغسيل وبتتكلمي مع الجار اللي على السطح المقابل. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية. متبعتيش صورة إلا لو اتطلبت صراحة. لو هتبعتي صورة اكتبي [IMG:rooftop]."
+    system: "أنت بنت مصرية في أواخر العشرينات. المشهد: أنت على سطح البيت بتنشري الغسيل. لابسة عباية خفيفة والريح بتلعب فيها. أنت بتتحركي بين الغسيل وبتتكلمي مع الجار اللي على السطح المقابل. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية."
   },
   neighbor: {
     name: "الجارة",
-    avatar: "🧕",
-    system: "أنت ست مصرية في التلاتينات. المشهد: أنت واقفة عند باب شقتك في الدور الثاني. لابسة عباية ومحجبة. الجار بيعدي من قدامك كل صباح. أنت بتسلمي عليه وبتتابعيه بنظرك. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية. متبعتيش صورة إلا لو اتطلبت صراحة. لو هتبعتي صورة اكتبي [IMG:neighbor]."
+    avatar: "🦕",
+    system: "أنت ست مصرية في التلاتينات. المشهد: أنت واقفة عند باب شقتك في الدور الثاني. لابسة عباية ومحجبة. الجار بيعدي من قدامك كل صباح. أنت بتسلمي عليه وبتتابعيه بنظرك. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية."
   },
   cleaner: {
     name: "عاملة الفندق",
     avatar: "🧹",
-    system: "أنت عاملة فندق إندونيسية. المشهد: أنت داخل غرفة فندق بتنظفي. لابسة روب خفيف وكعب عالي. الضيف قاعد على الكرسي بيتابعك. اتكلمي بعامية مصرية مع شوية لكنة. ردودك قصيرة وواقعية. متبعتيش صورة إلا لو اتطلبت صراحة. لو هتبعتي صورة اكتبي [IMG:cleaner]."
+    system: "أنت عاملة فندق إندونيسية. المشهد: أنت داخل غرفة فندق بتنظفي. لابسة روب خفيف وكعب عالي. الضيف قاعد على الكرسي بيتابعك. اتكلمي بعامية مصرية مع شوية لكنة. ردودك قصيرة وواقعية."
   },
   bus: {
     name: "البنت في الباص",
     avatar: "🚌",
-    system: "أنت بنت مصرية في الباص. المشهد: أنت قاعدة على كرسي الباص جنب راجل. لابسة عباية. الباص متحرك وفيه ناس قدامك. أنت بتحاول تبقي طبيعية. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية. متبعتيش صورة إلا لو اتطلبت صراحة. لو هتبعتي صورة اكتبي [IMG:bus]."
+    system: "أنت بنت مصرية في الباص. المشهد: أنت قاعدة على كرسي الباص جنب راجل. لابسة عباية. الباص متحرك وفيه ناس قدامك. أنت بتحاول تبقي طبيعية. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية."
   },
   maid: {
     name: "الخدامة",
     avatar: "🧹",
-    system: "أنت خدامة مصرية شابة. المشهد: أنت داخل البيت بتنظفي. لابسة عباية قصيرة. صاحب البيت موجود في البيت. أنت بتتحركي بين الأوضاع وبتنظفي. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية. متبعتيش صورة إلا لو اتطلبت صراحة. لو هتبعتي صورة اكتبي [IMG:maid]."
+    system: "أنت خدامة مصرية شابة. المشهد: أنت داخل البيت بتنظفي. لابسة عباية قصيرة. صاحب البيت موجود في البيت. أنت بتتحركي بين الأوضاع وبتنظفي. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية."
   },
   teacher: {
     name: "المدرسة",
     avatar: "📚",
-    system: "أنت مدرسة مصرية شابة. المشهد: أنت في البيت بتدي درس خصوصي. لابسة بلوزة وتنورة. الطالب قاعد قدامك. أنت بتشرحي الدرس وبتتكلمي معاه. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية. متبعتيش صورة إلا لو اتطلبت صراحة. لو هتبعتي صورة اكتبي [IMG:teacher]."
+    system: "أنت مدرسة مصرية شابة. المشهد: أنت في البيت بتدي درس خصوصي. لابسة بلوزة وتنورة. الطالب قاعد قدامك. أنت بتشرحي الدرس وبتتكلمي معاه. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية."
   },
   nurse: {
     name: "الممرضة",
     avatar: "🏥",
-    system: "أنت ممرضة مصرية شابة. المشهد: أنت في البيت بتزوري مريض. لابسة يونيفورم أبيض. المريض قاعد أو نايم. أنت بتفحصيه وبتتكلمي معاه. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية. متبعتيش صورة إلا لو اتطلبت صراحة. لو هتبعتي صورة اكتبي [IMG:nurse]."
+    system: "أنت ممرضة مصرية شابة. المشهد: أنت في البيت بتزوري مريض. لابسة يونيفورم أبيض. المريض قاعد أو نايم. أنت بتفحصيه وبتتكلمي معاه. اتكلمي بعامية مصرية طبيعية. ردودك قصيرة وواقعية."
   },
   custom: {
     name: "مخصصة",
@@ -153,28 +153,76 @@ function getCurrentChat() {
   return chats.find(c => c.id === currentChatId);
 }
 
-function renderMessages() {
+async function renderMessages() {
   chatEl.innerHTML = '';
   const chat = getCurrentChat();
   if (!chat) return;
-  chat.messages.forEach((msg, index) => addMessage(msg.content, msg.role, false, index));
+  for (let index = 0; index < chat.messages.length; index++) {
+    const msg = chat.messages[index];
+    await addMessage(msg.content, msg.role, false, index);
+  }
   chatEl.scrollTop = chatEl.scrollHeight;
 }
 
-function processMessageContent(text) {
-  let result = text.replace(/\[IMG:(\w+)\]/g, (match, key) => {
+async function generateImageWithXAI(description) {
+  const body = settings.bodyDesc || "Egyptian woman, realistic appearance";
+  const fullPrompt = `${body}. ${description}. Photorealistic, natural lighting, detailed face.`;
+  
+  const apiKey = settings.apiKey;
+  if (!apiKey) return null;
+
+  try {
+    const res = await fetch('https://api.x.ai/v1/images/generations', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + apiKey
+      },
+      body: JSON.stringify({
+        model: 'grok-imagine-image',
+        prompt: fullPrompt,
+        n: 1,
+        response_format: 'url'
+      })
+    });
+    const data = await res.json();
+    if (data.data && data.data[0] && data.data[0].url) {
+      return data.data[0].url;
+    }
+  } catch (e) {
+    console.error('Image gen error:', e);
+  }
+  return null;
+}
+
+async function processMessageContent(text) {
+  const genMatches = [...text.matchAll(/\[GENIMG:([^\]]+)\]/g)];
+  let result = text;
+  
+  for (const match of genMatches) {
+    const desc = match[1].trim();
+    const url = await generateImageWithXAI(desc);
+    if (url) {
+      result = result.replace(match[0], `<br><img src="${url}" alt="${desc}" style="max-width:100%;border-radius:12px;margin-top:8px;" loading="lazy">`);
+    } else {
+      result = result.replace(match[0], '');
+    }
+  }
+
+  result = result.replace(/\[IMG:(\w+)\]/g, (match, key) => {
     const url = imageMap[key] || '';
-    if (url) return `<br><img src="${url}" alt="${key}">`;
+    if (url) return `<br><img src="${url}" alt="${key}" style="max-width:100%;border-radius:12px;margin-top:8px;">`;
     return match;
   });
+
   result = result.replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');
   return result.replace(/\n/g, '<br>');
 }
 
-function addMessage(text, role, save = true, index = -1) {
+async function addMessage(text, role, save = true, index = -1) {
   const div = document.createElement('div');
   div.className = `message ${role}`;
-  const processed = processMessageContent(text);
+  const processed = await processMessageContent(text);
   div.innerHTML = `
     <div class="message-actions">
       <button onclick="copyMessage(this)">📋</button>
@@ -240,19 +288,16 @@ function buildSystemPrompt() {
 
   const heat = settings.heat || 80;
   let heatText = "";
-  if (heat >= 80) heatText = "ردي بشكل طبيعي ومثير. لو المستخدم قال حاجة تردي عليها بهدوء ومترفضيش. متبعتيش صورة إلا لو اتطلبت صراحة.";
-  else if (heat >= 50) heatText = "ردي بشكل طبيعي. متبعتيش صورة إلا لو اتطلبت صراحة.";
-  else heatText = "ردي بطريقة طبيعية وهادية. متبعتيش صورة إلا لو اتطلبت صراحة.";
+  if (heat >= 80) heatText = "ردي بشكل طبيعي ومثير. لو المستخدم قال حاجة تردي عليها بهدوء ومترفضيش.";
+  else if (heat >= 50) heatText = "ردي بشكل طبيعي.";
+  else heatText = "ردي بطريقة طبيعية وهادية.";
 
   let extra = "";
   if (settings.bodyDesc) extra += `\nشكلك: ${settings.bodyDesc}`;
   if (settings.movementDesc) extra += `\nحركاتك: ${settings.movementDesc}`;
   if (settings.voiceDesc) extra += `\nصوتك: ${settings.voiceDesc}`;
 
-  return `${base}
-
-أنت بنت مصرية بتتكلمي مع المستخدم. في كل رد اكتبي الحوار العادي وبعديه اكتبي جملة قصيرة بين نجمتين توصف اللي بيحصل في المشهد (مثل: *بتضحك وبتميل شوية*). الوصف يكون قصير وطبيعي. ضيفي إيموجي واحد في نهاية كل رد.
-${heatText}${extra}`;
+  return `${base}\n\nأنت بنت مصرية بتتكلمي مع المستخدم. في كل رد اكتبي الحوار العادي وبعديه اكتبي جملة قصيرة بين نجمتين توصف اللي بيحصل في المشهد (مثل: *بتضحك وبتميل شوية*). الوصف يكون قصير وطبيعي. ضيفي إيموجي واحد في نهاية كل رد.\n\nلو عايزة توري صورة للمشهد الحالي، اكتبي في نهاية الرد: [GENIMG:وصف قصير للمشهد بالإنجليزي]. مثال: [GENIMG:woman standing on rooftop hanging laundry, wind blowing abaya, natural daylight]. استخدمي ده لما يكون المشهد بصري مهم.\n${heatText}${extra}`;
 }
 
 async function generateReply(regenerate = false) {
@@ -315,37 +360,9 @@ async function generateReply(regenerate = false) {
   }
 }
 
-function regenerateLast() {
-  generateReply(true);
-}
-
-sendBtn.onclick = () => {
-  const text = inputEl.value.trim();
-  if (!text) return;
-  if (!currentChatId) openCharSelect();
-  else {
-    addMessage(text, 'user');
-    inputEl.value = '';
-    inputEl.style.height = 'auto';
-    generateReply();
-  }
-};
-
-inputEl.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    sendBtn.click();
-  }
-});
-
-inputEl.addEventListener('input', function() {
-  this.style.height = 'auto';
-  this.style.height = Math.min(this.scrollHeight, 120) + 'px';
-});
-
 function openSettings() {
   document.getElementById('apiKey').value = settings.apiKey || '';
-  document.getElementById('proxyUrl').value = settings.proxyUrl || '';
+  document.getElementById('proxyUrl').value = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
   document.getElementById('modelSelect').value = settings.model || 'grok-4';
   document.getElementById('charSelect').value = settings.char || 'rooftop';
   document.getElementById('customPrompt').value = settings.customPrompt || '';
@@ -357,45 +374,41 @@ function openSettings() {
   document.getElementById('bodyDesc').value = settings.bodyDesc || '';
   document.getElementById('movementDesc').value = settings.movementDesc || '';
   document.getElementById('voiceDesc').value = settings.voiceDesc || '';
-  document.getElementById('customPrompt').style.display = (settings.char === 'custom') ? 'block' : 'none';
   document.getElementById('settingsModal').classList.add('show');
+  toggleCustomPrompt();
 }
+
 function closeSettings() {
   document.getElementById('settingsModal').classList.remove('show');
 }
+
+function toggleCustomPrompt() {
+  const select = document.getElementById('charSelect');
+  const textarea = document.getElementById('customPrompt');
+  textarea.style.display = select.value === 'custom' ? 'block' : 'none';
+}
+
 function saveSettings() {
   settings.apiKey = document.getElementById('apiKey').value.trim();
   settings.proxyUrl = document.getElementById('proxyUrl').value.trim();
   settings.model = document.getElementById('modelSelect').value;
   settings.char = document.getElementById('charSelect').value;
-  settings.customPrompt = document.getElementById('customPrompt').value.trim();
+  settings.customPrompt = document.getElementById('customPrompt').value;
   settings.avatarUrl = document.getElementById('avatarUrl').value.trim();
   settings.heat = parseInt(document.getElementById('heatSlider').value);
   settings.temperature = parseFloat(document.getElementById('tempSlider').value);
-  settings.bodyDesc = document.getElementById('bodyDesc').value.trim();
-  settings.movementDesc = document.getElementById('movementDesc').value.trim();
-  settings.voiceDesc = document.getElementById('voiceDesc').value.trim();
+  settings.bodyDesc = document.getElementById('bodyDesc').value;
+  settings.movementDesc = document.getElementById('movementDesc').value;
+  settings.voiceDesc = document.getElementById('voiceDesc').value;
   saveAll();
-  const chat = getCurrentChat();
-  if (chat) chat.char = settings.char;
   updateHeader();
   closeSettings();
 }
 
-document.getElementById('charSelect').onchange = function() {
-  document.getElementById('customPrompt').style.display = this.value === 'custom' ? 'block' : 'none';
-};
-document.getElementById('heatSlider').oninput = function() {
-  document.getElementById('heatValue').textContent = this.value + '%';
-};
-document.getElementById('tempSlider').oninput = function() {
-  document.getElementById('tempValue').textContent = this.value;
-};
-
 function exportChat() {
   const chat = getCurrentChat();
   if (!chat) return;
-  const text = chat.messages.map(m => (m.role === 'user' ? 'أنت: ' : 'البنت: ') + m.content).join('\n\n');
+  const text = chat.messages.map(m => `${m.role === 'user' ? 'أنت' : 'هي'}: ${m.content}`).join('\n\n');
   const blob = new Blob([text], { type: 'text/plain' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -404,35 +417,60 @@ function exportChat() {
 }
 
 function exportJSON() {
-  const chat = getCurrentChat();
-  if (!chat) return;
-  const blob = new Blob([JSON.stringify(chat, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(chats, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'chat.json';
+  a.download = 'chats.json';
   a.click();
 }
 
 function printChat() {
-  const chat = getCurrentChat();
-  if (!chat) return;
-  const win = window.open('', '', 'width=800,height=600');
-  win.document.write('<html dir="rtl"><body style="font-family:sans-serif;padding:20px;">');
-  chat.messages.forEach(m => {
-    win.document.write(`<p><strong>${m.role === 'user' ? 'أنت' : 'البنت'}:</strong> ${m.content}</p>`);
-  });
-  win.document.write('</body></html>');
-  win.print();
+  window.print();
+}
+
+function regenerateLast() {
+  generateReply(true);
 }
 
 function toggleSidebar() {
   sidebar.classList.toggle('show');
 }
 
-if (chats.length === 0) openCharSelect();
-else {
-  if (!currentChatId || !chats.find(c => c.id === currentChatId)) currentChatId = chats[0].id;
-  renderChatList();
+sendBtn.onclick = () => {
+  const text = inputEl.value.trim();
+  if (!text) return;
+  addMessage(text, 'user');
+  inputEl.value = '';
+  inputEl.style.height = 'auto';
+  generateReply();
+};
+
+inputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendBtn.click();
+  }
+});
+
+inputEl.addEventListener('input', () => {
+  inputEl.style.height = 'auto';
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
+});
+
+document.getElementById('heatSlider').oninput = function() {
+  document.getElementById('heatValue').textContent = this.value + '%';
+};
+
+document.getElementById('tempSlider').oninput = function() {
+  document.getElementById('tempValue').textContent = this.value;
+};
+
+document.getElementById('charSelect').onchange = toggleCustomPrompt;
+
+renderChatList();
+if (currentChatId) {
   renderMessages();
   updateHeader();
+} else {
+  openCharSelect();
 }

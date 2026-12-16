@@ -43,7 +43,7 @@ async function renderMessages() { if (!chatEl) return; const chat = getCurrentCh
 async function generateImageWithXAI(description) {
   const apiKey = settings.imageApiKey || settings.apiKey;
   const imageUrl = settings.imageApiUrl || 'https://api.x.ai/v1/images/generations';
-  if (!apiKey) return { error: 'لا يوجد مفتاح' };
+  if (!apiKey) return { error: 'مفيش مفتاح API للصور' };
   const chat = getCurrentChat();
   const c = characters[chat?.char] || characters.rooftop;
   const style = c.imgStyle || 'Egyptian woman, sheer clothing';
@@ -54,11 +54,27 @@ async function generateImageWithXAI(description) {
   try {
     const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image', prompt, n: 1, response_format: 'url' }) });
     const data = await res.json();
+    if (!res.ok) return { error: `HTTP ${res.status}: ${data.error?.message || data.message || 'Unknown error'}` };
     if (data.data && data.data[0] && data.data[0].url) return { url: data.data[0].url };
-    return { error: data.error?.message || 'failed' };
+    return { error: data.error?.message || JSON.stringify(data).slice(0, 100) };
   } catch (e) { return { error: e.message }; }
 }
-async function processMessageContent(text) { const genMatches = [...text.matchAll(/\[GENIMG:([^\]]+)\]/g)]; let result = text; for (const match of genMatches) { const desc = match[1].trim(); const imgResult = await generateImageWithXAI(desc); if (imgResult && imgResult.url) result = result.replace(match[0], `<br><img src="${imgResult.url}" style="max-width:100%;border-radius:12px;cursor:pointer;" onclick="openLightbox(this.src)"><button onclick="saveImage('${imgResult.url}')" style="font-size:11px;padding:4px 8px;margin-top:4px;border:none;border-radius:4px;background:#333;color:#fff;cursor:pointer;">💾 حفظ</button>`); else result = result.replace(match[0], `<br><div style="color:#e66;">فشل توليد الصورة</div>`); } result = result.replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>'); return result.replace(/\n/g, '<br>'); }
+async function processMessageContent(text) {
+  const genMatches = [...text.matchAll(/\[GENIMG:([^\]]+)\]/g)];
+  let result = text;
+  for (const match of genMatches) {
+    const desc = match[1].trim();
+    const imgResult = await generateImageWithXAI(desc);
+    if (imgResult && imgResult.url) {
+      result = result.replace(match[0], `<br><img src="${imgResult.url}" style="max-width:100%;border-radius:12px;cursor:pointer;" onclick="openLightbox(this.src)"><button onclick="saveImage('${imgResult.url}')" style="font-size:11px;padding:4px 8px;margin-top:4px;border:none;border-radius:4px;background:#333;color:#fff;cursor:pointer;">💾 حفظ</button>`);
+    } else {
+      const errMsg = imgResult?.error || 'خطأ غير معروف';
+      result = result.replace(match[0], `<br><div style="color:#e66;font-size:12px;">فشل توليد الصورة: ${errMsg}</div>`);
+    }
+  }
+  result = result.replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');
+  return result.replace(/\n/g, '<br>');
+}
 function saveImage(url) { const a = document.createElement('a'); a.href = url; a.download = 'image_' + Date.now() + '.png'; a.target = '_blank'; a.click(); }
 async function addMessage(text, role, save = true, index = -1, targetChatId = null, pinned = false) {
   const chatId = targetChatId || currentChatId;
@@ -185,9 +201,9 @@ function showApiWarning() {
 function toggleTheme() { isDark = !isDark; document.body.classList.toggle('light', !isDark); saveAll(); }
 function uploadImage() { const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*'; input.onchange = (e) => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (ev) => { addMessage(`[GENIMG:${ev.target.result}]`, 'user'); generateReply(); }; reader.readAsDataURL(file); }; input.click(); }
 function handleDrop(e) { e.preventDefault(); const file = e.dataTransfer.files[0]; if (!file || !file.type.startsWith('image/')) return; const reader = new FileReader(); reader.onload = (ev) => { addMessage(`[GENIMG:${ev.target.result}]`, 'user'); generateReply(); }; reader.readAsDataURL(file); }
-function openSettings() { document.getElementById('apiKey').value = settings.apiKey || ''; document.getElementById('proxyUrl').value = settings.proxyUrl || ''; document.getElementById('customName').value = getCurrentChat()?.customName || ''; document.getElementById('heatSlider').value = settings.heat || 80; document.getElementById('bodyDesc').value = settings.bodyDesc || ''; document.getElementById('movementDesc').value = settings.movementDesc || ''; document.getElementById('voiceDesc').value = settings.voiceDesc || ''; document.getElementById('settingsModal').classList.add('show'); }
+function openSettings() { document.getElementById('apiKey').value = settings.apiKey || ''; document.getElementById('proxyUrl').value = settings.proxyUrl || ''; document.getElementById('imageApiKey').value = settings.imageApiKey || ''; document.getElementById('imageApiUrl').value = settings.imageApiUrl || ''; document.getElementById('customName').value = getCurrentChat()?.customName || ''; document.getElementById('heatSlider').value = settings.heat || 80; document.getElementById('bodyDesc').value = settings.bodyDesc || ''; document.getElementById('movementDesc').value = settings.movementDesc || ''; document.getElementById('voiceDesc').value = settings.voiceDesc || ''; document.getElementById('settingsModal').classList.add('show'); }
 function closeSettings() { document.getElementById('settingsModal')?.classList.remove('show'); }
-function saveSettings() { settings.apiKey = document.getElementById('apiKey').value.trim(); settings.proxyUrl = document.getElementById('proxyUrl').value.trim(); settings.model = document.getElementById('modelSelect').value; settings.heat = parseInt(document.getElementById('heatSlider').value) || 80; settings.char = document.getElementById('charSelect').value; settings.bodyDesc = document.getElementById('bodyDesc').value.trim(); settings.movementDesc = document.getElementById('movementDesc').value.trim(); settings.voiceDesc = document.getElementById('voiceDesc').value.trim(); const chat = getCurrentChat(); if (chat) { const n = document.getElementById('customName').value.trim(); if (n) { chat.customName = n; chat.title = n; } chat.char = settings.char; } saveAll(); updateHeader(); renderChatList(); closeSettings(); }
+function saveSettings() { settings.apiKey = document.getElementById('apiKey').value.trim(); settings.proxyUrl = document.getElementById('proxyUrl').value.trim(); settings.imageApiKey = document.getElementById('imageApiKey').value.trim(); settings.imageApiUrl = document.getElementById('imageApiUrl').value.trim(); settings.model = document.getElementById('modelSelect').value; settings.heat = parseInt(document.getElementById('heatSlider').value) || 80; settings.char = document.getElementById('charSelect').value; settings.bodyDesc = document.getElementById('bodyDesc').value.trim(); settings.movementDesc = document.getElementById('movementDesc').value.trim(); settings.voiceDesc = document.getElementById('voiceDesc').value.trim(); const chat = getCurrentChat(); if (chat) { const n = document.getElementById('customName').value.trim(); if (n) { chat.customName = n; chat.title = n; } chat.char = settings.char; } saveAll(); updateHeader(); renderChatList(); closeSettings(); }
 function toggleSidebar() { sidebar?.classList.toggle('show'); }
 function regenerateLast() { generateReply(true); }
 function exportChat() { const chat = getCurrentChat(); if (!chat) return; const text = chat.messages.map(m => (m.role === 'user' ? 'أنت: ' : 'هي: ') + m.content).join('\n\n'); const blob = new Blob([text], { type: 'text/plain' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'chat.txt'; a.click(); }

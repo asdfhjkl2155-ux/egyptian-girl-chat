@@ -127,6 +127,7 @@ function renderStats() {
       <div>عدد المحادثات: <strong>${chats.length}</strong></div>
       <div>إجمالي الرسائل: <strong>${totalMsgs}</strong></div>
       <div>أطول محادثة: <strong>${longest}</strong> رسالة</div>
+      <div style="margin-top:8px;font-size:13px;opacity:0.7;">آخر نسخة احتياطية: ${localStorage.getItem('lastBackup') || 'لم يتم'}</div>
     </div>
   `;
 }
@@ -215,7 +216,6 @@ function renderChatList() {
 }
 
 function openChat(id) {
-  // Clean up any loading indicators
   document.querySelectorAll('.typing-indicator').forEach(el => el.remove());
   isGenerating = false;
 
@@ -771,7 +771,9 @@ function backupData() {
   a.href = URL.createObjectURL(blob);
   a.download = 'noor-backup.json';
   a.click();
+  localStorage.setItem('lastBackup', new Date().toLocaleString('ar-EG'));
   showToast('تم تحميل النسخة الاحتياطية');
+  renderStats();
 }
 function restoreData() {
   const input = document.createElement('input');
@@ -875,4 +877,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v80');
+console.log('نور تشات - نسخة موبايل v81');

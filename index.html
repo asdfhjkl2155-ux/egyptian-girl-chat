@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور تشات</title>
-  <link rel="stylesheet" href="style.css?v=62">
+  <link rel="stylesheet" href="style.css?v=63">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -78,6 +78,7 @@
       <button onclick="toggleTheme()">🌙 تغيير الوضع</button>
       <button onclick="regenerateLast()">↻ إعادة التوليد</button>
       <button onclick="toggleMute()">🔕 كتم المحادثة</button>
+      <button onclick="exportChat()">📄 تصدير المحادثة</button>
       <button class="close-btn" onclick="document.getElementById('moreModal').classList.remove('show')">إغلاق</button>
     </div>
   </div>
@@ -116,6 +117,18 @@
       <button onclick="msgAction('pin')">📌 تثبيت</button>
       <button onclick="msgAction('delete')" class="danger-btn">🗑️ حذف</button>
       <button class="close-btn" onclick="document.getElementById('msgMenuModal').classList.remove('show')">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="modal" id="charSettingsModal">
+    <div class="modal-content">
+      <h2>إعدادات الشخصية</h2>
+      <label>درجة الصراحة لهذه الشخصية</label>
+      <input type="range" id="charHeat" min="30" max="100" value="80">
+      <label>ملاحظات إضافية</label>
+      <textarea id="charNotes" rows="3" placeholder="ملاحظات عن الشخصية..."></textarea>
+      <button onclick="saveCharSettings()">حفظ</button>
+      <button class="close-btn" onclick="document.getElementById('charSettingsModal').classList.remove('show')">إغلاق</button>
     </div>
   </div>
 
@@ -167,7 +180,7 @@
       navigator.serviceWorker.register('/sw.js');
     }
   </script>
-  <script src="images.js?v=62"></script>
-  <script src="script.js?v=62"></script>
+  <script src="images.js?v=63"></script>
+  <script src="script.js?v=63"></script>
 </body>
 </html>

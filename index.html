@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور تشات</title>
-  <link rel="stylesheet" href="style.css?v=71">
+  <link rel="stylesheet" href="style.css?v=72">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -19,63 +19,95 @@
       <button class="sidebar-close" onclick="toggleSidebar()">×</button>
     </div>
     <button class="new-chat-btn" onclick="openCharSelect()">+ محادثة جديدة</button>
-    <button class="discover-btn" onclick="openDiscover()">🔍 اكتشف الشخصيات</button>
-    <button class="discover-btn" onclick="openRooms()">💬 الغرف</button>
     <div class="chat-list" id="chatList"></div>
   </div>
 
   <div class="main">
-    <div class="header">
-      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-      <div class="avatar" id="avatar" onclick="openProfile()">👩</div>
-      <div class="header-info">
-        <h1 id="charName">اختر شخصية</h1>
-        <p id="charStatus">متصل</p>
+    <!-- Chats View -->
+    <div id="view-chats" class="view active">
+      <div class="header">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="avatar" id="avatar" onclick="openProfile()">👩</div>
+        <div class="header-info">
+          <h1 id="charName">اختر شخصية</h1>
+          <p id="charStatus">متصل</p>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" onclick="startCall()" title="مكالمة">📞</button>
+          <button class="icon-btn keep" onclick="openSettings()" title="الإعدادات">⚙</button>
+          <button class="icon-btn more-btn" onclick="toggleMoreMenu()" title="المزيد">⋮</button>
+        </div>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" onclick="startCall()" title="مكالمة">📞</button>
-        <button class="icon-btn keep" onclick="openSettings()" title="الإعدادات">⚙</button>
-        <button class="icon-btn more-btn" onclick="toggleMoreMenu()" title="المزيد">⋮</button>
+      <div id="pinnedBar" class="pinned-bar" style="display:none;"></div>
+      <div class="chat-container" id="chat"></div>
+      <div id="quickReplies" class="quick-replies"></div>
+      <div id="replyBar" class="reply-bar" style="display:none;"></div>
+      <button id="scrollBtn" class="scroll-btn" onclick="scrollToBottom()">↓</button>
+      <div class="input-area">
+        <button class="icon-btn" onclick="toggleEmojiPicker()" title="إيموجي">😊</button>
+        <button class="icon-btn" onclick="generateImageInChat()" title="توليد صورة">📷</button>
+        <textarea id="messageInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="doSend()">➤</button>
       </div>
     </div>
 
-    <div id="pinnedBar" class="pinned-bar" style="display:none;"></div>
-    <div class="chat-container" id="chat"></div>
+    <!-- Discover View -->
+    <div id="view-discover" class="view">
+      <div class="header">
+        <div class="header-info">
+          <h1>اكتشف</h1>
+          <p>شخصيات أونلاين</p>
+        </div>
+      </div>
+      <div class="discover-content">
+        <div id="discoverGrid" class="char-grid"></div>
+      </div>
+    </div>
 
-    <div id="quickReplies" class="quick-replies"></div>
-    <div id="replyBar" class="reply-bar" style="display:none;"></div>
-    <button id="scrollBtn" class="scroll-btn" onclick="scrollToBottom()">↓</button>
+    <!-- Rooms View -->
+    <div id="view-rooms" class="view">
+      <div class="header">
+        <div class="header-info">
+          <h1>الغرف</h1>
+          <p>غرف نشطة</p>
+        </div>
+      </div>
+      <div class="rooms-content" id="roomsList"></div>
+    </div>
 
-    <div class="input-area">
-      <button class="icon-btn" onclick="toggleEmojiPicker()" title="إيموجي">😊</button>
-      <button class="icon-btn" onclick="generateImageInChat()" title="توليد صورة">📷</button>
-      <textarea id="messageInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
-      <button class="send-btn" id="sendBtn" onclick="doSend()">➤</button>
+    <!-- Profile View -->
+    <div id="view-profile" class="view">
+      <div class="header">
+        <div class="header-info">
+          <h1>حسابي</h1>
+          <p>الإعدادات</p>
+        </div>
+      </div>
+      <div class="profile-content">
+        <button onclick="openSettings()">⚙ الإعدادات</button>
+        <button onclick="backupData()">💾 نسخة احتياطية</button>
+        <button onclick="restoreData()">📥 استرجاع</button>
+        <button onclick="toggleTheme()">🌙 تغيير الوضع</button>
+        <button onclick="clearAllChats()" class="danger-btn">مسح المحادثات</button>
+      </div>
     </div>
   </div>
 
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" data-view="chats" onclick="switchView('chats')">💬 <span>المحادثات</span></button>
+    <button class="nav-btn" data-view="discover" onclick="switchView('discover')">🔍 <span>اكتشف</span></button>
+    <button class="nav-btn" data-view="rooms" onclick="switchView('rooms')">🏠 <span>الغرف</span></button>
+    <button class="nav-btn" data-view="profile" onclick="switchView('profile')">👤 <span>حسابي</span></button>
+  </div>
+
+  <!-- Modals remain the same -->
   <div class="modal" id="charSelectModal">
     <div class="modal-content">
       <h2>اختر الشخصية</h2>
       <div id="charGrid" class="char-grid"></div>
       <button onclick="startNewChat()">بدء المحادثة</button>
       <button class="close-btn" onclick="closeCharSelect()">إلغاء</button>
-    </div>
-  </div>
-
-  <div class="modal" id="discoverModal">
-    <div class="modal-content">
-      <h2>اكتشف الشخصيات</h2>
-      <div id="discoverGrid" class="char-grid"></div>
-      <button class="close-btn" onclick="document.getElementById('discoverModal').classList.remove('show')">إغلاق</button>
-    </div>
-  </div>
-
-  <div class="modal" id="roomsModal">
-    <div class="modal-content">
-      <h2>الغرف</h2>
-      <div id="roomsList"></div>
-      <button class="close-btn" onclick="document.getElementById('roomsModal').classList.remove('show')">إغلاق</button>
     </div>
   </div>
 
@@ -201,7 +233,7 @@
       navigator.serviceWorker.register('/sw.js');
     }
   </script>
-  <script src="images.js?v=71"></script>
-  <script src="script.js?v=71"></script>
+  <script src="images.js?v=72"></script>
+  <script src="script.js?v=72"></script>
 </body>
 </html>

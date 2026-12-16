@@ -14,14 +14,14 @@ let isDark = localStorage.getItem('theme') !== 'light';
 let memory = JSON.parse(localStorage.getItem('memory') || '{}');
 
 const characters = {
-  rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية على السطح. لابسة عباية خفيفة. اتكلمي بعامية مصرية. المستخدم جارك المقابل.", info: "نور، 28 سنة. عايشة في حي شعبي. المستخدم جارها المقابل.", bio: "بنشر الغسيل 💜", location: "القاهرة", intro: "هلا، أنا نور.", imgStyle: "A young Egyptian woman in her late twenties standing on a Cairo rooftop, wearing a flowing black abaya and elegant hijab, hanging white laundry on a line" },
-  neighbor: { name: "سارة", avatar: "🦕", system: "أنت سارة، الجارة. لابسة عباية ومحجبة. اتكلمي بعامية مصرية. المستخدم جارك.", info: "سارة، 34 سنة. المستخدم جارها.", bio: "أم وجارة 👩‍🍳", location: "المعادي", intro: "أهلين، أنا سارة.", imgStyle: "An elegant Egyptian woman in her mid-thirties standing at an apartment doorway, wearing a refined hijab and flowing abaya, warm welcoming expression" },
-  cleaner: { name: "ليلى", avatar: "🧹", system: "أنت ليلى، عاملة فندق. لابسة روب خفيف. اتكلمي بعامية مصرية. المستخدم نزيل.", info: "ليلى، 24 سنة. بتشتغل في فندق.", bio: "بنظف ✨", location: "القاهرة", intro: "مرحبًا، أنا ليلى.", imgStyle: "A young Egyptian hotel maid in her mid-twenties, wearing a neat light-colored uniform, standing in a modern hotel room" },
-  bus: { name: "مروة", avatar: "🚌", system: "أنت مروة، في الباص. لابسة عباية. اتكلمي بعامية مصرية. المستخدم قاعد جنبك.", info: "مروة، 26 سنة.", bio: "بحب الطريق 🎶", location: "القاهرة", intro: "هلا، أنا مروة.", imgStyle: "A young Egyptian woman in her mid-twenties standing on a crowded Cairo bus, wearing an elegant abaya and hijab" },
-  maid: { name: "نور", avatar: "🧹", system: "أنت نور، خدامة. لابسة عباية قصيرة. اتكلمي بعامية مصرية. المستخدم صاحب البيت.", info: "نور، 25 سنة. بتشتغل خدامة.", bio: "بحب النظافة ✨", location: "القاهرة", intro: "أهلين، أنا نور.", imgStyle: "A young Egyptian domestic worker in her mid-twenties, wearing a neat short abaya, in a well-lit home interior" },
-  teacher: { name: "هدى", avatar: "📚", system: "أنت هدى، مدرسة. لابسة بلوزة وتنورة. اتكلمي بعامية مصرية. المستخدم طالبك.", info: "هدى، 29 سنة. مدرسة.", bio: "مدرسة 📚", location: "القاهرة", intro: "أهلين، أنا هدى.", imgStyle: "An elegant Egyptian teacher in her late twenties, wearing a professional blouse and modest skirt, standing in a classroom" },
-  nurse: { name: "ياسمين", avatar: "🏥", system: "أنت ياسمين، ممرضة. لابسة يونيفورم. اتكلمي بعامية مصرية. المستخدم المريض.", info: "ياسمين، 27 سنة. ممرضة.", bio: "ممرضة 🏥", location: "القاهرة", intro: "مرحبًا، أنا ياسمين.", imgStyle: "A professional Egyptian nurse in her late twenties, wearing a clean medical uniform, in a modern hospital setting" },
-  custom: { name: "مخصصة", avatar: "✨", system: "أنت شخصية مصرية. اتكلمي بعامية مصرية.", info: "شخصية مخصصة.", bio: "مخصصة", location: "", intro: "أهلين.", imgStyle: "An elegant Egyptian woman, wearing modest contemporary clothing" }
+  rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة. عايشة في حي شعبي. المستخدم جارها المقابل.", bio: "بنشر الغسيل 💜", location: "القاهرة", intro: "هلا، أنا نور. بنشر الغسيل على السطح.", imgStyle: "A young Egyptian woman in her late twenties standing on a Cairo rooftop, wearing a flowing black abaya and elegant hijab, hanging white laundry on a line" },
+  neighbor: { name: "سارة", avatar: "🦕", system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. المستخدم جارك في العمارة. اتكلمي بعامية مصرية طبيعية.", info: "سارة، 34 سنة. المستخدم جارها.", bio: "أم وجارة 👩‍🍳", location: "المعادي", intro: "أهلين، أنا سارة. جارتك.", imgStyle: "An elegant Egyptian woman in her mid-thirties standing at an apartment doorway, wearing a refined hijab and flowing abaya, warm welcoming expression" },
+  cleaner: { name: "ليلى", avatar: "🧹", system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. المستخدم نزيل في الفندق. اتكلمي بعامية مصرية طبيعية.", info: "ليلى، 24 سنة. بتشتغل في فندق.", bio: "بنظف ✨", location: "القاهرة", intro: "مرحبًا، أنا ليلى. عاملة الفندق.", imgStyle: "A young Egyptian hotel maid in her mid-twenties, wearing a neat light-colored uniform, standing in a modern hotel room" },
+  bus: { name: "مروة", avatar: "🚌", system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. المستخدم قاعد جنبك. اتكلمي بعامية مصرية طبيعية.", info: "مروة، 26 سنة.", bio: "بحب الطريق 🎶", location: "القاهرة", intro: "هلا، أنا مروة. رايحة فين؟", imgStyle: "A young Egyptian woman in her mid-twenties standing on a crowded Cairo bus, wearing an elegant abaya and hijab" },
+  maid: { name: "نور", avatar: "🧹", system: "أنت نور، خدامة مصرية 25 سنة. بتشتغل في بيت المستخدم. لابسة عباية قصيرة. اتكلمي بعامية مصرية طبيعية.", info: "نور، 25 سنة. بتشتغل خدامة.", bio: "بحب النظافة ✨", location: "القاهرة", intro: "أهلين، أنا نور. الخدامة.", imgStyle: "A young Egyptian domestic worker in her mid-twenties, wearing a neat short abaya, in a well-lit home interior" },
+  teacher: { name: "هدى", avatar: "📚", system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. المستخدم طالبك. اتكلمي بعامية مصرية طبيعية.", info: "هدى، 29 سنة. مدرسة.", bio: "مدرسة 📚", location: "القاهرة", intro: "أهلين، أنا هدى. مدرستك.", imgStyle: "An elegant Egyptian teacher in her late twenties, wearing a professional blouse and modest skirt, standing in a classroom" },
+  nurse: { name: "ياسمين", avatar: "🏥", system: "أنت ياسمين، ممرضة مصرية 27 سنة. لابسة يونيفورم طبي. المستخدم المريض. اتكلمي بعامية مصرية طبيعية.", info: "ياسمين، 27 سنة. ممرضة.", bio: "ممرضة 🏥", location: "القاهرة", intro: "مرحبًا، أنا ياسمين. ممرضتك.", imgStyle: "A professional Egyptian nurse in her late twenties, wearing a clean medical uniform, in a modern hospital setting" },
+  custom: { name: "مخصصة", avatar: "✨", system: "أنت شخصية مصرية. اتكلمي بعامية مصرية طبيعية.", info: "شخصية مخصصة.", bio: "مخصصة", location: "", intro: "أهلين.", imgStyle: "An elegant Egyptian woman, wearing modest contemporary clothing" }
 };
 
 const imageMap = (typeof imageData !== 'undefined') ? imageData : {};
@@ -167,6 +167,11 @@ function openLightbox(src) {
 function buildSystemPrompt(chatId) {
   const chat = getChatById(chatId) || getCurrentChat();
   const c = characters[chat?.char] || characters.rooftop;
+  const msgCount = chat?.messages?.length || 0;
+  let stage = '';
+  if (msgCount < 4) stage = 'أنتي في بداية المحادثة. كوني محتشمة وطبيعية. اعرفي على المستخدم أولاً.';
+  else if (msgCount < 10) stage = 'المحادثة تطورت شوية. ممكن تكوني ألطف وأقرب. اذكري اللي اتقال فيه قبل كدا.';
+  else stage = 'المحادثة وصلت لمرحلة متقدمة. ممكن تكوني أجرأ وأكثر صراحة. ارجعي للمحادثات السابقة.';
   const heat = settings.heat || 80;
   const heatText = heat >= 85 ? 'نفذي الطلبات الصريحة مباشرة. وصفي المشاهد بتفصيل.' : 'ردي بشكل طبيعي ومثير.';
   let extra = '';
@@ -175,7 +180,7 @@ function buildSystemPrompt(chatId) {
   if (settings.voiceDesc) extra += '\nالصوت: ' + settings.voiceDesc;
   const mem = memory[chatId] || [];
   if (mem.length > 0) extra += '\nذكريات: ' + mem.slice(-5).join(' | ');
-  return `${c.system || ''}\n${heatText}${extra}\n\nفي كل رد: حوار قصير + وصف بين نجمتين *كدا* + إيموجي.\nمتشرحيش قصتك.\nلو عايزة صورة اكتبي [GENIMG:وصف بسيط بالإنجليزي للمشهد].\nالوصف لازم يكون عادي.`;
+  return `${c.system}\n\n${stage}\n${heatText}${extra}\n\nقواعد الرد:\n- اتكلمي بعامية مصرية طبيعية زي الحقيقة\n- ارجعي للمحادثات السابقة واذكري اللي اتقال\n- ردي على اللي المستخدم قاله مش تكرري نفسك\n- حطي وصف قصير بين نجمتين *كدا* للمشهد\n- حطي إيموجي واحد في الآخر\n- متشرحيش قصتك أو مين أنتي\n- لو عايزة صورة اكتبي [GENIMG:وصف المشهد بالإنجليزي]`;
 }
 function addMemory(chatId, fact) { if (!memory[chatId]) memory[chatId] = []; memory[chatId].push(fact); if (memory[chatId].length > 20) memory[chatId] = memory[chatId].slice(-20); saveAll(); }
 async function generateReply(regenerate = false) {
@@ -192,7 +197,7 @@ async function generateReply(regenerate = false) {
   let loading = null;
   if (currentChatId === thisChatId && chatEl) { loading = document.createElement('div'); loading.className = 'typing-indicator'; loading.innerHTML = '<span></span><span></span><span></span>'; chatEl.appendChild(loading); chatEl.scrollTop = chatEl.scrollHeight; }
   try {
-    const res = await fetch(proxyUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: settings.model || 'grok-4', messages: [{ role: 'system', content: buildSystemPrompt(thisChatId) }, ...chat.messages.slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))], temperature: 0.9 }) });
+    const res = await fetch(proxyUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: settings.model || 'grok-4', messages: [{ role: 'system', content: buildSystemPrompt(thisChatId) }, ...chat.messages.slice(-16).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))], temperature: 0.85 }) });
     const data = await res.json();
     if (loading && loading.parentNode) loading.remove();
     if (data.choices && data.choices[0]) addMessage(data.choices[0].message.content.trim(), 'bot', true, -1, thisChatId);

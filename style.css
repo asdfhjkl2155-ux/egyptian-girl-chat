@@ -8,6 +8,17 @@ body {
   display: flex;
   overflow: hidden;
 }
+body.light {
+  background: linear-gradient(160deg, #f5f0f8 0%, #ede6f2 40%, #f5f0f8 100%);
+  color: #2a2035;
+}
+body.light .sidebar { background: rgba(255,255,255,0.95); border-color: rgba(0,0,0,0.08); }
+body.light .header { background: rgba(255,255,255,0.95); border-color: rgba(0,0,0,0.08); }
+body.light .input-area { background: rgba(255,255,255,0.95); border-color: rgba(0,0,0,0.08); }
+body.light .message.bot { background: rgba(0,0,0,0.06); }
+body.light #messageInput { background: rgba(0,0,0,0.05); color: #2a2035; }
+body.light .modal-content { background: #fff; color: #2a2035; }
+body.light .modal-content input, body.light .modal-content select, body.light .modal-content textarea { background: rgba(0,0,0,0.05); color: #2a2035; }
 .sidebar {
   width: 290px;
   background: rgba(22, 16, 32, 0.95);
@@ -138,6 +149,7 @@ body {
   font-size: 15px;
   position: relative;
 }
+.message.pinned { border: 2px solid #b794d4; }
 .message.user {
   background: linear-gradient(135deg, #8b6bb1, #6b4c8a);
   margin-left: auto;
@@ -154,6 +166,7 @@ body {
   text-align: left;
   margin-top: 6px;
 }
+.message .status { margin-right: 4px; }
 .message-actions {
   position: absolute;
   top: 6px;
@@ -180,6 +193,7 @@ body {
   border-radius: 12px;
   margin-top: 8px;
   display: block;
+  cursor: pointer;
 }
 .narration {
   display: block;

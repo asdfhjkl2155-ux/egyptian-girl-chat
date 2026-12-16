@@ -14,14 +14,14 @@ let isDark = localStorage.getItem('theme') !== 'light';
 let memory = JSON.parse(localStorage.getItem('memory') || '{}');
 
 const characters = {
-  rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية على السطح. لابسة عباية خفيفة. اتكلمي بعامية مصرية. المستخدم جارك المقابل.", info: "نور، 28 سنة. عايشة في حي شعبي. المستخدم جارها المقابل.", bio: "بنشر الغسيل 💜", location: "القاهرة", intro: "هلا، أنا نور.", imgStyle: "Egyptian woman on rooftop hanging laundry, light flowing abaya, Cairo apartment background, natural lighting" },
-  neighbor: { name: "سارة", avatar: "🦕", system: "أنت سارة، الجارة. لابسة عباية ومحجبة. اتكلمي بعامية مصرية. المستخدم جارك.", info: "سارة، 34 سنة. المستخدم جارها.", bio: "أم وجارة 👩‍🍳", location: "المعادي", intro: "أهلين، أنا سارة.", imgStyle: "Egyptian woman at apartment door, elegant hijab, flowing abaya, warm smile, domestic setting" },
-  cleaner: { name: "ليلى", avatar: "🧹", system: "أنت ليلى، عاملة فندق. لابسة روب خفيف. اتكلمي بعامية مصرية. المستخدم نزيل.", info: "ليلى، 24 سنة. بتشتغل في فندق.", bio: "بنظف ✨", location: "القاهرة", intro: "مرحبًا، أنا ليلى.", imgStyle: "Egyptian hotel maid, light elegant robe, hotel room interior, professional" },
-  bus: { name: "مروة", avatar: "🚌", system: "أنت مروة، في الباص. لابسة عباية. اتكلمي بعامية مصرية. المستخدم قاعد جنبك.", info: "مروة، 26 سنة.", bio: "بحب الطريق 🎶", location: "القاهرة", intro: "هلا، أنا مروة.", imgStyle: "Egyptian woman on public bus, elegant abaya, bus interior, natural lighting" },
-  maid: { name: "نور", avatar: "🧹", system: "أنت نور، خدامة. لابسة عباية قصيرة. اتكلمي بعامية مصرية. المستخدم صاحب البيت.", info: "نور، 25 سنة. بتشتغل خدامة.", bio: "بحب النظافة ✨", location: "القاهرة", intro: "أهلين، أنا نور.", imgStyle: "Egyptian maid, elegant short abaya, home interior, cleaning" },
-  teacher: { name: "هدى", avatar: "📚", system: "أنت هدى، مدرسة. لابسة بلوزة وتنورة. اتكلمي بعامية مصرية. المستخدم طالبك.", info: "هدى، 29 سنة. مدرسة.", bio: "مدرسة 📚", location: "القاهرة", intro: "أهلين، أنا هدى.", imgStyle: "Egyptian teacher, elegant blouse and skirt, classroom, professional" },
-  nurse: { name: "ياسمين", avatar: "🏥", system: "أنت ياسمين، ممرضة. لابسة يونيفورم. اتكلمي بعامية مصرية. المستخدم المريض.", info: "ياسمين، 27 سنة. ممرضة.", bio: "ممرضة 🏥", location: "القاهرة", intro: "مرحبًا، أنا ياسمين.", imgStyle: "Egyptian nurse, medical uniform, hospital setting, professional" },
-  custom: { name: "مخصصة", avatar: "✨", system: "أنت شخصية مصرية. اتكلمي بعامية مصرية.", info: "شخصية مخصصة.", bio: "مخصصة", location: "", intro: "أهلين.", imgStyle: "Egyptian woman, elegant clothing" }
+  rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية على السطح. لابسة عباية خفيفة. اتكلمي بعامية مصرية. المستخدم جارك المقابل.", info: "نور، 28 سنة. عايشة في حي شعبي. المستخدم جارها المقابل.", bio: "بنشر الغسيل 💜", location: "القاهرة", intro: "هلا، أنا نور.", imgStyle: "A young Egyptian woman in her late twenties standing on a Cairo rooftop, wearing a flowing black abaya and elegant hijab, hanging white laundry on a line" },
+  neighbor: { name: "سارة", avatar: "🦕", system: "أنت سارة، الجارة. لابسة عباية ومحجبة. اتكلمي بعامية مصرية. المستخدم جارك.", info: "سارة، 34 سنة. المستخدم جارها.", bio: "أم وجارة 👩‍🍳", location: "المعادي", intro: "أهلين، أنا سارة.", imgStyle: "An elegant Egyptian woman in her mid-thirties standing at an apartment doorway, wearing a refined hijab and flowing abaya, warm welcoming expression" },
+  cleaner: { name: "ليلى", avatar: "🧹", system: "أنت ليلى، عاملة فندق. لابسة روب خفيف. اتكلمي بعامية مصرية. المستخدم نزيل.", info: "ليلى، 24 سنة. بتشتغل في فندق.", bio: "بنظف ✨", location: "القاهرة", intro: "مرحبًا، أنا ليلى.", imgStyle: "A young Egyptian hotel maid in her mid-twenties, wearing a neat light-colored uniform, standing in a modern hotel room" },
+  bus: { name: "مروة", avatar: "🚌", system: "أنت مروة، في الباص. لابسة عباية. اتكلمي بعامية مصرية. المستخدم قاعد جنبك.", info: "مروة، 26 سنة.", bio: "بحب الطريق 🎶", location: "القاهرة", intro: "هلا، أنا مروة.", imgStyle: "A young Egyptian woman in her mid-twenties standing on a crowded Cairo bus, wearing an elegant abaya and hijab" },
+  maid: { name: "نور", avatar: "🧹", system: "أنت نور، خدامة. لابسة عباية قصيرة. اتكلمي بعامية مصرية. المستخدم صاحب البيت.", info: "نور، 25 سنة. بتشتغل خدامة.", bio: "بحب النظافة ✨", location: "القاهرة", intro: "أهلين، أنا نور.", imgStyle: "A young Egyptian domestic worker in her mid-twenties, wearing a neat short abaya, in a well-lit home interior" },
+  teacher: { name: "هدى", avatar: "📚", system: "أنت هدى، مدرسة. لابسة بلوزة وتنورة. اتكلمي بعامية مصرية. المستخدم طالبك.", info: "هدى، 29 سنة. مدرسة.", bio: "مدرسة 📚", location: "القاهرة", intro: "أهلين، أنا هدى.", imgStyle: "An elegant Egyptian teacher in her late twenties, wearing a professional blouse and modest skirt, standing in a classroom" },
+  nurse: { name: "ياسمين", avatar: "🏥", system: "أنت ياسمين، ممرضة. لابسة يونيفورم. اتكلمي بعامية مصرية. المستخدم المريض.", info: "ياسمين، 27 سنة. ممرضة.", bio: "ممرضة 🏥", location: "القاهرة", intro: "مرحبًا، أنا ياسمين.", imgStyle: "A professional Egyptian nurse in her late twenties, wearing a clean medical uniform, in a modern hospital setting" },
+  custom: { name: "مخصصة", avatar: "✨", system: "أنت شخصية مصرية. اتكلمي بعامية مصرية.", info: "شخصية مخصصة.", bio: "مخصصة", location: "", intro: "أهلين.", imgStyle: "An elegant Egyptian woman, wearing modest contemporary clothing" }
 };
 
 const imageMap = (typeof imageData !== 'undefined') ? imageData : {};
@@ -53,11 +53,11 @@ async function generateImageWithXAI(description) {
   if (!apiKey) return { error: 'مفيش مفتاح API للصور' };
   const chat = getCurrentChat();
   const c = characters[chat?.char] || characters.rooftop;
-  const style = c.imgStyle || 'Egyptian woman, elegant clothing';
+  const style = c.imgStyle || 'An elegant Egyptian woman';
   const cleanDesc = sanitizePrompt(description);
-  const prompt = `${style}, ${cleanDesc}, photorealistic, natural lighting, high quality, elegant`;
+  const prompt = `${style}. ${cleanDesc}. Soft natural window light from the side, warm golden tones. Shot on 85mm lens at f/2.0, shallow depth of field, Kodak Portra 400 color tones, natural skin texture, fine film grain.`;
   try {
-    const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image-2.0', prompt, n: 1 }) });
+    const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image-2.0', prompt, n: 1, aspect_ratio: '3:4', quality: 'medium' }) });
     const text = await res.text();
     let data;
     try { data = JSON.parse(text); } catch(e) { return { error: `HTTP ${res.status}: ${text.slice(0, 200)}` }; }
@@ -175,7 +175,7 @@ function buildSystemPrompt(chatId) {
   if (settings.voiceDesc) extra += '\nالصوت: ' + settings.voiceDesc;
   const mem = memory[chatId] || [];
   if (mem.length > 0) extra += '\nذكريات: ' + mem.slice(-5).join(' | ');
-  return `${c.system || ''}\n${heatText}${extra}\n\nفي كل رد: حوار قصير + وصف بين نجمتين *كدا* + إيموجي.\nمتشرحيش قصتك.\nلو عايزة صورة اكتبي [GENIMG:وصف بسيط بالإنجليزي بدون كلمات صريحة].\nالوصف لازم يكون عادي.`;
+  return `${c.system || ''}\n${heatText}${extra}\n\nفي كل رد: حوار قصير + وصف بين نجمتين *كدا* + إيموجي.\nمتشرحيش قصتك.\nلو عايزة صورة اكتبي [GENIMG:وصف بسيط بالإنجليزي للمشهد].\nالوصف لازم يكون عادي.`;
 }
 function addMemory(chatId, fact) { if (!memory[chatId]) memory[chatId] = []; memory[chatId].push(fact); if (memory[chatId].length > 20) memory[chatId] = memory[chatId].slice(-20); saveAll(); }
 async function generateReply(regenerate = false) {

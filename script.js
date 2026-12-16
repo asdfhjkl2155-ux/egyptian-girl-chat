@@ -11,8 +11,14 @@ let selectedChar = settings.char || 'rooftop';
 let isGenerating = false;
 
 const characters = {
-  rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية على السطح. ردودك متوسطة إلى طويلة ووصفية." },
-  maid: { name: "نور", avatar: "🧹", system: "أنت نور، خدامة مصرية. ردودك متوسطة إلى طويلة ووصفية." }
+  rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية على السطح بتنشري الغسيل. لابسة عباية خفيفة. اتكلمي بعامية مصرية طبيعية. متشرحيش قصتك أو خلفيتك في كل رد." },
+  neighbor: { name: "سارة", avatar: "🦕", system: "أنت سارة، الجارة. واقفة عند باب الشقة. لابسة عباية ومحجبة. اتكلمي بعامية مصرية. متشرحيش قصتك في كل رد." },
+  cleaner: { name: "ليلى", avatar: "🧹", system: "أنت ليلى، عاملة فندق. داخل الغرفة بتنظفي. لابسة روب خفيف. اتكلمي بعامية مصرية. متشرحيش قصتك في كل رد." },
+  bus: { name: "مروة", avatar: "🚌", system: "أنت مروة، في الباص. قاعدة جنب راجل. لابسة عباية. اتكلمي بعامية مصرية. متشرحيش قصتك في كل رد." },
+  maid: { name: "نور", avatar: "🧹", system: "أنت نور، خدامة مصرية. داخل البيت بتنظفي. لابسة عباية قصيرة. اتكلمي بعامية مصرية. متشرحيش قصتك في كل رد." },
+  teacher: { name: "هدى", avatar: "📚", system: "أنت هدى، مدرسة. بتدي درس خصوصي. لابسة بلوزة وتنورة. اتكلمي بعامية مصرية. متشرحيش قصتك في كل رد." },
+  nurse: { name: "ياسمين", avatar: "🏥", system: "أنت ياسمين، ممرضة. في البيت بتزوري مريض. لابسة يونيفورم. اتكلمي بعامية مصرية. متشرحيش قصتك في كل رد." },
+  custom: { name: "مخصصة", avatar: "✨", system: "" }
 };
 
 function saveAll() { localStorage.setItem('chats', JSON.stringify(chats)); localStorage.setItem('currentChatId', currentChatId); localStorage.setItem('settings', JSON.stringify(settings)); }
@@ -32,7 +38,7 @@ async function addMessage(text, role, save = true, index = -1, targetChatId = nu
 function copyMessage(btn) { const t = btn.closest('.message').querySelector('.msg-content').innerText; navigator.clipboard.writeText(t); btn.textContent = '✓'; setTimeout(() => btn.textContent = '📋', 1000); }
 function deleteMessage(index) { const chat = getCurrentChat(); if (chat && chat.messages[index]) { chat.messages.splice(index, 1); saveAll(); renderMessages(); } }
 function updateHeader() { const chat = getCurrentChat(); const c = characters[chat?.char] || characters.rooftop; document.getElementById('charName').textContent = chat?.customName || c.name; document.getElementById('avatar').textContent = c.avatar; }
-function buildSystemPrompt(chatId) { const chat = getChatById(chatId) || getCurrentChat(); const c = characters[chat?.char] || characters.rooftop; const heat = settings.heat || 80; const heatText = heat >= 85 ? 'نفذي الطلبات الصريحة مباشرة.' : 'ردي بشكل طبيعي ومثير.'; return (c.system || '') + '\n' + heatText + '\nاكتبي حوار مفصل. لو عايزة صورة اكتبي [GENIMG:وصف قصير].'; }
+function buildSystemPrompt(chatId) { const chat = getChatById(chatId) || getCurrentChat(); const c = characters[chat?.char] || characters.rooftop; const heat = settings.heat || 80; const heatText = heat >= 85 ? 'نفذي الطلبات الصريحة مباشرة.' : 'ردي بشكل طبيعي ومثير.'; return (c.system || '') + '\n' + heatText + '\nاكتبي حوار قصير وطبيعي. متشرحيش المشهد أو قصتك كل مرة. لو عايزة صورة اكتبي [GENIMG:وصف قصير].'; }
 async function generateReply() { if (isGenerating) return; const chat = getCurrentChat(); if (!chat) return; const apiKey = settings.apiKey; const proxyUrl = settings.proxyUrl; if (!apiKey || !proxyUrl) { addMessage('حط مفتاح API في الإعدادات.', 'bot'); return; } const thisChatId = currentChatId; isGenerating = true; sendBtn.disabled = true; const loading = document.createElement('div'); loading.className = 'message bot'; loading.innerHTML = '<div>بتكتب...</div>'; if (currentChatId === thisChatId) chatEl.appendChild(loading); try { const res = await fetch(proxyUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: settings.model || 'grok-4', messages: [{ role: 'system', content: buildSystemPrompt(thisChatId) }, ...chat.messages.slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))], temperature: 0.9 }) }); const data = await res.json(); if (loading.parentNode) loading.remove(); if (data.choices && data.choices[0]) addMessage(data.choices[0].message.content.trim(), 'bot', true, -1, thisChatId); else addMessage('خطأ', 'bot', true, -1, thisChatId); } catch (e) { if (loading.parentNode) loading.remove(); addMessage('خطأ: ' + e.message, 'bot', true, -1, thisChatId); } finally { isGenerating = false; sendBtn.disabled = false; } }
 function openSettings() { document.getElementById('apiKey').value = settings.apiKey || ''; document.getElementById('proxyUrl').value = settings.proxyUrl || ''; document.getElementById('customName').value = getCurrentChat()?.customName || ''; document.getElementById('settingsModal').classList.add('show'); }
 function closeSettings() { document.getElementById('settingsModal').classList.remove('show'); }

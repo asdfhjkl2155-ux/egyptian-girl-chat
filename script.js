@@ -215,7 +215,11 @@ function renderChatList() {
 }
 
 function openChat(id) {
-  if (currentChatId && inputEl.value.trim()) {
+  // Clean up any loading indicators
+  document.querySelectorAll('.typing-indicator').forEach(el => el.remove());
+  isGenerating = false;
+
+  if (currentChatId && inputEl && inputEl.value.trim()) {
     drafts[currentChatId] = inputEl.value;
   }
   currentChatId = id;
@@ -532,7 +536,6 @@ async function generateReply() {
 function generateImageInChat() {
   const prompt = inputEl.value.trim() || 'صورة للشخصية';
   showToast('جاري توليد الصورة...');
-  // Placeholder - can be connected to image API later
   setTimeout(() => {
     addMessage('الصورة هتتولد قريبًا (الميزة قيد التطوير)', 'bot');
   }, 800);
@@ -872,4 +875,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v79');
+console.log('نور تشات - نسخة موبايل v80');

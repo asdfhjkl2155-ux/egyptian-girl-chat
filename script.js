@@ -332,18 +332,16 @@ function buildSystemPrompt() {
   const chat = getCurrentChat();
   const char = characters[chat?.char || selectedChar] || characters.rooftop;
   let prompt = char.system + "\n\n";
-  prompt += "قواعد الرد:\n";
-  prompt += "- رد واحد متماسك وقصير نسبيًا.\n";
-  prompt += "- اتكلمي بعامية مصرية طبيعية.\n";
-  prompt += "- لو عايزة توصفي حركة، خليها قصيرة جدًا وفي نفس الجملة أو بين نجوم *حركة قصيرة*.\n";
-  prompt += "- استخدمي إيموجي واحد أو اتنين بس لو مناسبين جدًا للسياق، مش لازم في كل رد.\n";
-  prompt += "- متكرريش نفس الفكرة مرتين في نفس الرد.\n";
+  prompt += "اتكلمي بعامية مصرية طبيعية.\n";
+  prompt += "استخدمي *شرح* للحركات والأفعال (مثال: *بتقرب أكتر*).\n";
+  prompt += "حطي إيموجي مناسب للسياق، ممكن أكتر من واحد لو لازم.\n";
+  prompt += "خلي الرد متماسك، متكرريش نفس الجملة مرتين.\n";
   const heat = (charSettings[chat?.char] && charSettings[chat.char].heat) || settings.heat || 80;
-  if (heat < 50) prompt += "- كوني محتشمة وهادية.\n";
-  else if (heat < 75) prompt += "- كوني لطيفة وودودة.\n";
-  else prompt += "- كوني جريئة شوية لو السياق يسمح.\n";
+  if (heat < 50) prompt += "كوني محتشمة.\n";
+  else if (heat < 75) prompt += "كوني لطيفة وودودة.\n";
+  else prompt += "كوني جريئة شوية لو السياق يسمح.\n";
   const notes = charSettings[chat?.char] && charSettings[chat.char].notes;
-  if (notes) prompt += "\nملاحظات إضافية: " + notes + "\n";
+  if (notes) prompt += "ملاحظات إضافية: " + notes + "\n";
   return prompt;
 }
 
@@ -642,7 +640,6 @@ function showGallery() {
 function toggleSound() { soundEnabled = !soundEnabled; settings.sound = soundEnabled; saveAll(); showToast(soundEnabled ? 'الصوت شغال' : 'الصوت مقفول'); }
 function toggleFocusMode() { focusMode = !focusMode; showToast(focusMode ? 'وضع التركيز شغال' : 'وضع التركيز مقفول'); }
 
-// Simple send init
 function initSend() {
   const btn = document.getElementById('sendBtn');
   if (btn) {
@@ -654,7 +651,6 @@ function initSend() {
   }
 }
 
-// Init
 document.body.classList.toggle('light', !isDark);
 if (Notification.permission === 'default') {
   Notification.requestPermission();
@@ -678,4 +674,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v66');
+console.log('نور تشات - نسخة موبايل v67');

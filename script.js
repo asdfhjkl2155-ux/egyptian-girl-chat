@@ -26,6 +26,13 @@ const characters = {
 
 const imageMap = (typeof imageData !== 'undefined') ? imageData : {};
 
+const blockedWords = ['transparent', 'sheer', 'see-through', 'naked', 'nude', 'topless', 'breast', 'nipple', 'sexy', 'erotic', 'seductive', 'provocative', 'wet', 'glistening', 'clinging', 'revealing', 'lingerie', 'underwear', 'bra', 'panties', 'body', 'skin', 'curves', 'curvy'];
+function sanitizePrompt(text) {
+  let result = text.toLowerCase();
+  blockedWords.forEach(w => { result = result.replace(new RegExp(w, 'gi'), ''); });
+  return result.replace(/\s+/g, ' ').trim();
+}
+
 function saveAll() { try { localStorage.setItem('chats', JSON.stringify(chats)); localStorage.setItem('currentChatId', currentChatId); localStorage.setItem('settings', JSON.stringify(settings)); localStorage.setItem('theme', isDark ? 'dark' : 'light'); localStorage.setItem('memory', JSON.stringify(memory)); } catch(e) {} }
 function getCurrentChat() { return chats.find(c => c.id === currentChatId); }
 function getChatById(id) { return chats.find(c => c.id === id); }
@@ -38,7 +45,7 @@ function deleteChat(id, e) { e.stopPropagation(); chats = chats.filter(c => c.id
 function archiveChat(id) { const chat = getChatById(id); if (chat) { chat.archived = !chat.archived; saveAll(); renderChatList(); } }
 function pinChat(id) { const chat = getChatById(id); if (chat) { chat.pinned = !chat.pinned; saveAll(); renderChatList(); } }
 function clearAllChats() { if (confirm('هل تريد مسح جميع المحادثات؟')) { chats = []; currentChatId = null; saveAll(); openCharSelect(); } }
-function showEmptyState() { if (!chatEl) return; chatEl.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;opacity:0.5;text-align:center;padding:20px;"><div style="font-size:48px;margin-bottom:16px;">💬</div><div style="font-size:18px;margin-bottom:8px;">لا توجد محادثة</div><div style="font-size:14px;">اختر شخصية وابدأ مادثة جديدة</div><button onclick="openCharSelect()" style="margin-top:16px;padding:10px 20px;border:none;border-radius:8px;background:#2c3e50;color:#fff;cursor:pointer;">+ محادثة جديدة</button></div>`; }
+function showEmptyState() { if (!chatEl) return; chatEl.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;opacity:0.5;text-align:center;padding:20px;"><div style="font-size:48px;margin-bottom:16px;">💬</div><div style="font-size:18px;margin-bottom:8px;">لا توجد محادثة</div><div style="font-size:14px;">اختر شخصية وابدأ محادثة جديدة</div><button onclick="openCharSelect()" style="margin-top:16px;padding:10px 20px;border:none;border-radius:8px;background:#2c3e50;color:#fff;cursor:pointer;">+ محادثة جديدة</button></div>`; }
 async function renderMessages() { if (!chatEl) return; const chat = getCurrentChat(); if (!chat) { showEmptyState(); return; } chatEl.innerHTML = ''; for (let i = 0; i < chat.messages.length; i++) await addMessage(chat.messages[i].content, chat.messages[i].role, false, i, null, chat.messages[i].pinned); chatEl.scrollTop = chatEl.scrollHeight; }
 async function generateImageWithXAI(description) {
   const apiKey = settings.imageApiKey || settings.apiKey;
@@ -47,10 +54,8 @@ async function generateImageWithXAI(description) {
   const chat = getCurrentChat();
   const c = characters[chat?.char] || characters.rooftop;
   const style = c.imgStyle || 'Egyptian woman, elegant clothing';
-  const bodyDesc = settings.bodyDesc || 'beautiful, attractive';
-  const heat = settings.heat || 80;
-  const heatExtra = heat >= 90 ? 'elegant pose, confident expression, flowing fabric' : 'attractive, elegant, natural pose';
-  const prompt = `${style}, ${description}, ${bodyDesc}, ${heatExtra}, photorealistic, natural lighting, high quality`;
+  const cleanDesc = sanitizePrompt(description);
+  const prompt = `${style}, ${cleanDesc}, photorealistic, natural lighting, high quality, elegant`;
   try {
     const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image-2.0', prompt, n: 1 }) });
     const text = await res.text();
@@ -170,7 +175,7 @@ function buildSystemPrompt(chatId) {
   if (settings.voiceDesc) extra += '\nالصوت: ' + settings.voiceDesc;
   const mem = memory[chatId] || [];
   if (mem.length > 0) extra += '\nذكريات: ' + mem.slice(-5).join(' | ');
-  return `${c.system || ''}\n${heatText}${extra}\n\nفي كل رد: حوار قصير + وصف بين نجمتين *كدا* + إيموجي.\nمتشرحيش قصتك.\nلو عايزة صورة اكتبي [GENIMG:وصف بسيط بالإنجليزي].\nالوصف لازم يكون عادي ومناسب.`;
+  return `${c.system || ''}\n${heatText}${extra}\n\nفي كل رد: حوار قصير + وصف بين نجمتين *كدا* + إيموجي.\nمتشرحيش قصتك.\nلو عايزة صورة اكتبي [GENIMG:وصف بسيط بالإنجليزي بدون كلمات صريحة].\nالوصف لازم يكون عادي.`;
 }
 function addMemory(chatId, fact) { if (!memory[chatId]) memory[chatId] = []; memory[chatId].push(fact); if (memory[chatId].length > 20) memory[chatId] = memory[chatId].slice(-20); saveAll(); }
 async function generateReply(regenerate = false) {

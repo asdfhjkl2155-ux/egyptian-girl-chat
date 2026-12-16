@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="نور">
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json?v=74">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
-  <title>نور تشات</title>
-  <link rel="stylesheet" href="style.css?v=73">
+  <title>نور</title>
+  <link rel="stylesheet" href="style.css?v=74">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -188,7 +188,7 @@
   <div class="modal" id="settingsModal">
     <div class="modal-content">
       <h2>الإعدادات العامة</h2>
-      <label>مفاتح API (للردود)</label>
+      <label>مفتاح API (للردود)</label>
       <input type="password" id="apiKey" placeholder="sk-...">
       <label>رابط API (للردود)</label>
       <input type="text" id="proxyUrl" placeholder="https://api.x.ai/v1/chat/completions">
@@ -230,10 +230,10 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js');
+      navigator.serviceWorker.register('/sw.js?v=74');
     }
   </script>
-  <script src="images.js?v=73"></script>
-  <script src="script.js?v=73"></script>
+  <script src="images.js?v=74"></script>
+  <script src="script.js?v=74"></script>
 </body>
 </html>

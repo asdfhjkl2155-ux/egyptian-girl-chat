@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="نور">
-  <link rel="manifest" href="manifest.json?v=87">
+  <link rel="manifest" href="manifest.json?v=88">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور</title>
-  <link rel="stylesheet" href="style.css?v=87">
+  <link rel="stylesheet" href="style.css?v=88">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -45,6 +45,8 @@
       <div class="input-area">
         <button class="icon-btn" onclick="toggleEmojiPicker()" title="إيموجي">😊</button>
         <button class="icon-btn" onclick="generateImageInChat()" title="توليد صورة">📷</button>
+        <button class="icon-btn" onclick="generateVideoInChat()" title="توليد فيديو">🎬</button>
+        <button class="icon-btn" onclick="generateAudioInChat()" title="توليد صوت">🎤</button>
         <textarea id="messageInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
         <button class="send-btn" id="sendBtn" onclick="doSend()">➤</button>
       </div>
@@ -189,10 +191,21 @@
       <input type="password" id="apiKey" placeholder="sk-...">
       <label>رابط API (للردود)</label>
       <input type="text" id="proxyUrl" placeholder="https://api.x.ai/v1/chat/completions">
-      <label style="margin-top:12px;">مفتاح API للصور (اختياري)</label>
-      <input type="password" id="imageApiKey" placeholder="إذا كان فارغًا سيُستخدم مفتاح الردود">
-      <label>رابط API للصور (اختياري)</label>
-      <input type="text" id="imageApiUrl" placeholder="https://api.x.ai/v1/images/generations">
+      <hr style="margin:16px 0;border-color:#1e2a35;">
+      <label>مفتاح API للصور</label>
+      <input type="password" id="imageApiKey" placeholder="مفتاح الصور">
+      <label>رابط API للصور</label>
+      <input type="text" id="imageApiUrl" placeholder="https://api.example.com/images">
+      <hr style="margin:16px 0;border-color:#1e2a35;">
+      <label>مفتاح API للفيديو</label>
+      <input type="password" id="videoApiKey" placeholder="مفتاح الفيديو">
+      <label>رابط API للفيديو</label>
+      <input type="text" id="videoApiUrl" placeholder="https://api.example.com/videos">
+      <hr style="margin:16px 0;border-color:#1e2a35;">
+      <label>مفتاح API للصوت</label>
+      <input type="password" id="audioApiKey" placeholder="مفتاح الصوت">
+      <label>رابط API للصوت</label>
+      <input type="text" id="audioApiUrl" placeholder="https://api.example.com/audio">
       <label>النموذج</label>
       <select id="modelSelect">
         <option value="grok-4">grok-4 (xAI)</option>
@@ -227,10 +240,10 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js?v=87');
+      navigator.serviceWorker.register('/sw.js?v=88');
     }
   </script>
-  <script src="images.js?v=87"></script>
-  <script src="script.js?v=87"></script>
+  <script src="images.js?v=88"></script>
+  <script src="script.js?v=88"></script>
 </body>
 </html>

@@ -42,6 +42,48 @@ const rooms = [
   { name: "سمسم", online: 2, members: 15 }
 ];
 
+function switchView(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + view)?.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.nav-btn[data-view="${view}"]`)?.classList.add('active');
+  if (view === 'discover') renderDiscover();
+  if (view === 'rooms') renderRooms();
+}
+
+function renderDiscover() {
+  const grid = document.getElementById('discoverGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  Object.keys(characters).forEach(key => {
+    const c = characters[key];
+    const card = document.createElement('div');
+    card.className = 'char-card';
+    const avatarHtml = c.image 
+      ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>`
+      : `<div class="avatar">${c.avatar}</div>`;
+    const tags = (c.tags || []).slice(0,2).map(t => `<span class="tag-small">${t}</span>`).join('');
+    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div><div class="char-bio">${c.age} سنة</div><div>${tags}</div>`;
+    card.onclick = () => {
+      selectedChar = key;
+      switchView('chats');
+      openCharSelect();
+    };
+    grid.appendChild(card);
+  });
+}
+
+function renderRooms() {
+  const list = document.getElementById('roomsList');
+  if (!list) return;
+  list.innerHTML = rooms.map(r => `
+    <div style="padding:14px;border-bottom:1px solid #2a2a3a;margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,0.05);">
+      <div style="font-weight:600;font-size:16px;">${r.name}</div>
+      <div style="font-size:13px;opacity:0.7;margin-top:4px;">متصل ${r.online} • عضو ${r.members}</div>
+    </div>
+  `).join('');
+}
+
 function saveAll() {
   localStorage.setItem('chats', JSON.stringify(chats));
   localStorage.setItem('currentChatId', currentChatId || '');
@@ -143,6 +185,7 @@ function openChat(id) {
     inputEl.value = '';
   }
   if (sidebar) sidebar.classList.remove('show');
+  switchView('chats');
 }
 
 function deleteChat(id) {
@@ -358,40 +401,11 @@ function openProfile() {
 }
 
 function openDiscover() {
-  const modal = document.getElementById('discoverModal');
-  const grid = document.getElementById('discoverGrid');
-  if (!modal || !grid) return;
-  grid.innerHTML = '';
-  Object.keys(characters).forEach(key => {
-    const c = characters[key];
-    const card = document.createElement('div');
-    card.className = 'char-card';
-    const avatarHtml = c.image 
-      ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>`
-      : `<div class="avatar">${c.avatar}</div>`;
-    const tags = (c.tags || []).slice(0,2).map(t => `<span class="tag-small">${t}</span>`).join('');
-    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div><div class="char-bio">${c.age} سنة</div><div>${tags}</div>`;
-    card.onclick = () => {
-      selectedChar = key;
-      document.getElementById('discoverModal').classList.remove('show');
-      openCharSelect();
-    };
-    grid.appendChild(card);
-  });
-  modal.classList.add('show');
+  switchView('discover');
 }
 
 function openRooms() {
-  const modal = document.getElementById('roomsModal');
-  const list = document.getElementById('roomsList');
-  if (!modal || !list) return;
-  list.innerHTML = rooms.map(r => `
-    <div style="padding:12px;border-bottom:1px solid #333;margin-bottom:8px;border-radius:10px;background:rgba(255,255,255,0.05);">
-      <div style="font-weight:600;">${r.name}</div>
-      <div style="font-size:12px;opacity:0.7;margin-top:4px;">متصل ${r.online} • عضو ${r.members}</div>
-    </div>
-  `).join('');
-  modal.classList.add('show');
+  switchView('rooms');
 }
 
 function startCall() {
@@ -516,6 +530,7 @@ function startNewChat() {
   updateHeader();
   showQuickReplies();
   addMessage(char.intro || 'هلا', 'bot');
+  switchView('chats');
 }
 
 function openSettings() {
@@ -752,4 +767,6 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v70');
+renderDiscover();
+renderRooms();
+console.log('نور تشات - نسخة موبايل v72');

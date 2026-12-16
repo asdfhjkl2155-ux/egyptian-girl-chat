@@ -195,19 +195,29 @@ function openLightbox(src) {
 function buildSystemPrompt(chatId) {
   const chat = getChatById(chatId) || getCurrentChat();
   const c = characters[chat?.char] || characters.rooftop;
+  const charSettings = chat?.charSettings || {};
   const msgCount = chat?.messages?.length || 0;
-  let stage = '';
-  if (msgCount < 4) stage = 'أنتي في بداية المحادثة. كوني محتشمة وطبيعية. اعرفي على المستخدم أولاً.';
-  else if (msgCount < 10) stage = 'المحادثة تطورت شوية. ممكن تكوني ألطف وأقرب. اذكري اللي اتقال فيه قبل كدا.';
-  else stage = 'المحادثة وصلت لمرحلة متقدمة. ممكن تكوني أجرأ وأكثر صراحة. ارجعي للمحادثات السابقة.';
-  const heat = settings.heat || 80;
-  const heatText = heat >= 85 ? 'نفذي الطلبات الصريحة مباشرة. وصفي المشاهد بتفصيل.' : 'ردي بشكل طبيعي ومثير.';
-  let extra = '';
-  if (settings.bodyDesc) extra += '\nالشكل: ' + settings.bodyDesc;
-  if (settings.movementDesc) extra += '\nالحركة: ' + settings.movementDesc;
-  if (settings.voiceDesc) extra += '\nالصوت: ' + settings.voiceDesc;
+  let stage = "";
+  if (msgCount < 4) stage = "أنتي في بداية المحادثة. كوني محتشمة وطبيعية. اعرفي على المستخدم أولاً.";
+  else if (msgCount < 10) stage = "المحادثة تطورت شوية. ممكن تكوني ألطف وأقرب. اذكري اللي اتقال فيه قبل كدا.";
+  else stage = "المحادثة وصلت لمرحلة متقدمة. ممكن تكوني أجرأ وأكثر صراحة. ارجعي للمحادثات السابقة.";
+  const heat = charSettings.heat || settings.heat || 80;
+  let heatText = "";
+  if (heat < 40) heatText = "كوني محتشمة جداً. متتكلميش في مواضيع حساسة.";
+  else if (heat < 60) heatText = "كوني لطيفة وودودة. ردي بشكل طبيعي.";
+  else if (heat < 80) heatText = "كوني جريئة شوية. وصفي المشاهد بشكل مثير.";
+  else heatText = "نفذي الطلبات الصريحة مباشرة. وصفي المشاهد بتفصيل كامل.";
+  let extra = "";
+  const body = charSettings.bodyDesc || settings.bodyDesc;
+  const movement = charSettings.movementDesc || settings.movementDesc;
+  const voice = charSettings.voiceDesc || settings.voiceDesc;
+  const personality = charSettings.personality || settings.personality;
+  if (body) extra += "\nالشكل: " + body;
+  if (movement) extra += "\nالحركة: " + movement;
+  if (voice) extra += "\nالصوت: " + voice;
+  if (personality) extra += "\nالشخصية: " + personality;
   const mem = memory[chatId] || [];
-  if (mem.length > 0) extra += '\nذكريات: ' + mem.slice(-5).join(' | ');
+  if (mem.length > 0) extra += "\nذكريات: " + mem.slice(-5).join(" | ");
   return `${c.system}\n\n${stage}\n${heatText}${extra}\n\nقواعد الرد:\n- اتكلمي بعامية مصرية طبيعية زي الحقيقة\n- ارجعي للمحادثات السابقة واذكري اللي اتقال\n- ردي على اللي المستخدم قاله مش تكرري نفسك\n- حطي وصف قصير بين نجمتين *كدا* للمشهد\n- حطي إيموجي واحد في الآخر\n- متشرحيش قصتك أو مين أنتي\n- لو عايزة صورة اكتبي [GENIMG:وصف المشهد بالإنجليزي]`;
 }
 function addMemory(chatId, fact) { if (!memory[chatId]) memory[chatId] = []; memory[chatId].push(fact); if (memory[chatId].length > 20) memory[chatId] = memory[chatId].slice(-20); saveAll(); }
@@ -288,6 +298,50 @@ function uploadImage() { const input = document.createElement('input'); input.ty
 function handleDrop(e) { e.preventDefault(); const file = e.dataTransfer.files[0]; if (!file || !file.type.startsWith('image/')) return; const reader = new FileReader(); reader.onload = (ev) => { addMessage(`[GENIMG:${ev.target.result}]`, 'user'); generateReply(); }; reader.readAsDataURL(file); }
 function openSettings() { document.getElementById('apiKey').value = settings.apiKey || ''; document.getElementById('proxyUrl').value = settings.proxyUrl || ''; document.getElementById('imageApiKey').value = settings.imageApiKey || ''; document.getElementById('imageApiUrl').value = settings.imageApiUrl || ''; document.getElementById('customName').value = getCurrentChat()?.customName || ''; document.getElementById('heatSlider').value = settings.heat || 80; document.getElementById('bodyDesc').value = settings.bodyDesc || ''; document.getElementById('movementDesc').value = settings.movementDesc || ''; document.getElementById('voiceDesc').value = settings.voiceDesc || ''; document.getElementById('settingsModal').classList.add('show'); }
 function closeSettings() { document.getElementById('settingsModal')?.classList.remove('show'); }
+function openCharSettings() {
+  const chat = getCurrentChat();
+  if (!chat) { alert("افتح محادثة أولاً"); return; }
+  const cs = chat.charSettings || {};
+  let modal = document.getElementById("charSettingsModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "charSettingsModal";
+    modal.className = "modal";
+    modal.innerHTML = `<div class="modal-content"><h2>إعدادات الشخصية</h2>
+      <label>درجة الصراحة</label>
+      <input type="range" id="charHeat" min="20" max="100" value="${cs.heat || 80}">
+      <label>الشخصية</label>
+      <select id="charPersonality"><option value="">افتراضي</option><option value="خجولة">خجولة</option><option value="جريئة">جريئة</option><option value="رومانسية">رومانسية</option><option value="مرحة">مرحة</option></select>
+      <label>وصف الشكل</label>
+      <textarea id="charBody" rows="2">${cs.bodyDesc || ""}</textarea>
+      <label>طريقة الحركة</label>
+      <textarea id="charMovement" rows="2">${cs.movementDesc || ""}</textarea>
+      <label>الصوت</label>
+      <textarea id="charVoice" rows="2">${cs.voiceDesc || ""}</textarea>
+      <div style="margin-top:16px;"><button onclick="saveCharSettings()">حفظ</button><button class="close-btn" onclick="document.getElementById('charSettingsModal').classList.remove('show')">إغلاق</button></div></div>`;
+    document.body.appendChild(modal);
+  }
+  document.getElementById("charHeat").value = cs.heat || 80;
+  document.getElementById("charPersonality").value = cs.personality || "";
+  document.getElementById("charBody").value = cs.bodyDesc || "";
+  document.getElementById("charMovement").value = cs.movementDesc || "";
+  document.getElementById("charVoice").value = cs.voiceDesc || "";
+  modal.classList.add("show");
+}
+function saveCharSettings() {
+  const chat = getCurrentChat();
+  if (!chat) return;
+  chat.charSettings = {
+    heat: parseInt(document.getElementById("charHeat").value) || 80,
+    personality: document.getElementById("charPersonality").value,
+    bodyDesc: document.getElementById("charBody").value.trim(),
+    movementDesc: document.getElementById("charMovement").value.trim(),
+    voiceDesc: document.getElementById("charVoice").value.trim()
+  };
+  saveAll();
+  document.getElementById("charSettingsModal").classList.remove("show");
+  alert("تم حفظ إعدادات الشخصية");
+}
 function saveSettings() { settings.apiKey = document.getElementById('apiKey').value.trim(); settings.proxyUrl = document.getElementById('proxyUrl').value.trim(); settings.imageApiKey = document.getElementById('imageApiKey').value.trim(); settings.imageApiUrl = document.getElementById('imageApiUrl').value.trim(); settings.model = document.getElementById('modelSelect').value; settings.heat = parseInt(document.getElementById('heatSlider').value) || 80; settings.char = document.getElementById('charSelect').value; settings.bodyDesc = document.getElementById('bodyDesc').value.trim(); settings.movementDesc = document.getElementById('movementDesc').value.trim(); settings.voiceDesc = document.getElementById('voiceDesc').value.trim(); const chat = getCurrentChat(); if (chat) { const n = document.getElementById('customName').value.trim(); if (n) { chat.customName = n; chat.title = n; } chat.char = settings.char; } saveAll(); updateHeader(); renderChatList(); closeSettings(); }
 function toggleSidebar() { sidebar?.classList.toggle('show'); }
 function regenerateLast() { generateReply(true); }

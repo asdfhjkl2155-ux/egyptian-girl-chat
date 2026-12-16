@@ -355,7 +355,6 @@ async function generateReply() {
   const proxyUrl = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
   if (!apiKey) { showToast('أدخل مفتاح API في الإعدادات'); openSettings(); return; }
   isGenerating = true;
-  if (sendBtn) sendBtn.disabled = true;
   const loading = document.createElement('div');
   loading.className = 'typing-indicator';
   loading.innerHTML = '<span></span><span></span><span></span>';
@@ -384,13 +383,16 @@ async function generateReply() {
     addMessage('خطأ في الاتصال: ' + e.message, 'bot');
   } finally {
     isGenerating = false;
-    if (sendBtn) sendBtn.disabled = false;
   }
 }
 
 function doSend() {
+  if (isGenerating) {
+    showToast('انتظر الرد السابق');
+    return;
+  }
   const text = inputEl ? inputEl.value.trim() : '';
-  if (!text || isGenerating) return;
+  if (!text) return;
   if (!currentChatId) { openCharSelect(); return; }
   if (currentChatId) delete drafts[currentChatId];
   addMessage(text, 'user');
@@ -640,13 +642,15 @@ function showGallery() {
 function toggleSound() { soundEnabled = !soundEnabled; settings.sound = soundEnabled; saveAll(); showToast(soundEnabled ? 'الصوت شغال' : 'الصوت مقفول'); }
 function toggleFocusMode() { focusMode = !focusMode; showToast(focusMode ? 'وضع التركيز شغال' : 'وضع التركيز مقفول'); }
 
-// Robust send handler
+// Simple send init
 function initSend() {
   const btn = document.getElementById('sendBtn');
   if (btn) {
-    btn.onclick = null;
-    btn.addEventListener('click', doSend);
-    btn.addEventListener('touchend', (e) => { e.preventDefault(); doSend(); });
+    btn.onclick = function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      doSend();
+    };
   }
 }
 
@@ -674,4 +678,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v65');
+console.log('نور تشات - نسخة موبايل v66');

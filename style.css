@@ -198,6 +198,7 @@ body {
   padding: 10px 16px;
   border-radius: 18px;
   margin-bottom: 12px;
+  margin-left: 0;
   margin-right: auto;
   width: fit-content;
 }

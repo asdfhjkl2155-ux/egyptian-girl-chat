@@ -52,11 +52,13 @@ async function generateImageWithXAI(description) {
   const heatExtra = heat >= 85 ? 'provocative pose, revealing, seductive expression, wet glistening skin, sheer transparent fabric clinging to body, suggestive' : 'attractive, elegant';
   const prompt = `${style}, ${description}, ${bodyDesc}, ${heatExtra}, photorealistic, cinematic lighting, high detail, sensual atmosphere`;
   try {
-    const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image-2.0', prompt, n: 1, response_format: 'url' }) });
-    const data = await res.json();
-    if (!res.ok) return { error: `HTTP ${res.status}: ${data.error?.message || data.message || 'Unknown error'}` };
+    const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image-2.0', prompt, n: 1 }) });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); } catch(e) { return { error: `HTTP ${res.status}: ${text.slice(0, 200)}` }; }
+    if (!res.ok) return { error: `HTTP ${res.status}: ${JSON.stringify(data).slice(0, 200)}` };
     if (data.data && data.data[0] && data.data[0].url) return { url: data.data[0].url };
-    return { error: data.error?.message || JSON.stringify(data).slice(0, 100) };
+    return { error: JSON.stringify(data).slice(0, 200) };
   } catch (e) { return { error: e.message }; }
 }
 async function processMessageContent(text) {
@@ -69,7 +71,7 @@ async function processMessageContent(text) {
       result = result.replace(match[0], `<br><img src="${imgResult.url}" style="max-width:100%;border-radius:12px;cursor:pointer;" onclick="openLightbox(this.src)"><button onclick="saveImage('${imgResult.url}')" style="font-size:11px;padding:4px 8px;margin-top:4px;border:none;border-radius:4px;background:#333;color:#fff;cursor:pointer;">💾 حفظ</button>`);
     } else {
       const errMsg = imgResult?.error || 'خطأ غير معروف';
-      result = result.replace(match[0], `<br><div style="color:#e66;font-size:12px;">فشل توليد الصورة: ${errMsg}</div>`);
+      result = result.replace(match[0], `<br><div style="color:#e66;font-size:11px;word-break:break-all;">فشل: ${errMsg}</div>`);
     }
   }
   result = result.replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');

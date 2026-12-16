@@ -248,12 +248,17 @@ function openProfile() {
 function buildSystemPrompt() {
   const chat = getCurrentChat();
   const char = characters[chat?.char || selectedChar] || characters.rooftop;
-  let prompt = char.system + "\n";
-  prompt += "اتكلمي بعامية مصرية طبيعية. استخدمي *للشرح* وإيموجي مناسب.";
+  let prompt = char.system + "\n\n";
+  prompt += "قواعد الرد:\n";
+  prompt += "- رد واحد متماسك وقصير نسبيًا.\n";
+  prompt += "- اتكلمي بعامية مصرية طبيعية.\n";
+  prompt += "- لو عايزة توصفي حركة، خليها قصيرة جدًا وفي نفس الجملة أو بين نجوم *حركة قصيرة*.\n";
+  prompt += "- استخدمي إيموجي واحد أو اتنين بس لو مناسبين جدًا للسياق، مش لازم في كل رد.\n";
+  prompt += "- متكرريش نفس الفكرة مرتين في نفس الرد.\n";
   const heat = settings.heat || 80;
-  if (heat < 50) prompt += " كوني محتشمة.";
-  else if (heat < 75) prompt += " كوني لطيفة وودودة.";
-  else prompt += " كوني جريئة شوية.";
+  if (heat < 50) prompt += "- كوني محتشمة وهادية.\n";
+  else if (heat < 75) prompt += "- كوني لطيفة وودودة.\n";
+  else prompt += "- كوني جريئة شوية لو السياق يسمح.\n";
   return prompt;
 }
 
@@ -521,4 +526,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v59');
+console.log('نور تشات - نسخة موبايل v60');

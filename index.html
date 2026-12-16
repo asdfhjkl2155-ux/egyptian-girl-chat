@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور تشات</title>
-  <link rel="stylesheet" href="style.css?v=69">
+  <link rel="stylesheet" href="style.css?v=70">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -20,6 +20,7 @@
     </div>
     <button class="new-chat-btn" onclick="openCharSelect()">+ محادثة جديدة</button>
     <button class="discover-btn" onclick="openDiscover()">🔍 اكتشف الشخصيات</button>
+    <button class="discover-btn" onclick="openRooms()">💬 الغرف</button>
     <div class="chat-list" id="chatList"></div>
   </div>
 
@@ -32,6 +33,7 @@
         <p id="charStatus">متصل</p>
       </div>
       <div class="header-actions">
+        <button class="icon-btn" onclick="startCall()" title="مكالمة">📞</button>
         <button class="icon-btn keep" onclick="openSettings()" title="الإعدادات">⚙</button>
         <button class="icon-btn more-btn" onclick="toggleMoreMenu()" title="المزيد">⋮</button>
       </div>
@@ -66,6 +68,14 @@
       <h2>اكتشف الشخصيات</h2>
       <div id="discoverGrid" class="char-grid"></div>
       <button class="close-btn" onclick="document.getElementById('discoverModal').classList.remove('show')">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="modal" id="roomsModal">
+    <div class="modal-content">
+      <h2>الغرف</h2>
+      <div id="roomsList"></div>
+      <button class="close-btn" onclick="document.getElementById('roomsModal').classList.remove('show')">إغلاق</button>
     </div>
   </div>
 
@@ -191,7 +201,7 @@
       navigator.serviceWorker.register('/sw.js');
     }
   </script>
-  <script src="images.js?v=69"></script>
-  <script src="script.js?v=69"></script>
+  <script src="images.js?v=70"></script>
+  <script src="script.js?v=70"></script>
 </body>
 </html>

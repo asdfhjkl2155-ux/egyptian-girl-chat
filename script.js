@@ -17,13 +17,13 @@ let soundEnabled = settings.sound !== false;
 let focusMode = false;
 
 const characters = {
-  rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة. بتحب تنشر الغسيل على السطح.", bio: "بنشر الغسيل 💜", intro: "هلا، أنا نور." },
-  neighbor: { name: "سارة", avatar: "🦕", system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "سارة، 34 سنة. أم وجارة.", bio: "أم وجارة 👩‍🍳", intro: "أهلين، أنا سارة." },
-  cleaner: { name: "ليلى", avatar: "🧹", system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية طبيعية.", info: "ليلى، 24 سنة. عاملة فندق.", bio: "بنظف ✨", intro: "مرحبًا، أنا ليلى." },
-  bus: { name: "مروة", avatar: "🚌", system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "مروة، 26 سنة. في الباص.", bio: "بحب الطريق 🎶", intro: "هلا، أنا مروة." },
-  maid: { name: "نور", avatar: "🧹", system: "أنت نور، خدامة مصرية 25 سنة. بتشتغل في بيت المستخدم. لابسة عباية قصيرة. اتكلمي بعامية مصرية طبيعية.", info: "نور، 25 سنة. خدامة.", bio: "بحب النظافة ✨", intro: "أهلين، أنا نور." },
-  teacher: { name: "هدى", avatar: "📚", system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. اتكلمي بعامية مصرية طبيعية.", info: "هدى، 29 سنة. مدرسة.", bio: "مدرسة 📚", intro: "أهلين، أنا هدى." },
-  nurse: { name: "ياسمين", avatar: "🏥", system: "أنت ياسمين، ممرضة مصرية 27 سنة. لابسة يونيفورم طبي. اتكلمي بعامية مصرية طبيعية.", info: "ياسمين، 27 سنة. ممرضة.", bio: "ممرضة 🏥", intro: "مرحبًا، أنا ياسمين." }
+  rooftop: { name: "نور", avatar: "👩", image: imageData?.rooftop || '', system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة. بتحب تنشر الغسيل على السطح.", bio: "بنشر الغسيل 💜", intro: "هلا، أنا نور." },
+  neighbor: { name: "سارة", avatar: "🦕", image: imageData?.neighbor || '', system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "سارة، 34 سنة. أم وجارة.", bio: "أم وجارة 👩‍🍳", intro: "أهلين، أنا سارة." },
+  cleaner: { name: "ليلى", avatar: "🧹", image: imageData?.cleaner || '', system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية طبيعية.", info: "ليلى، 24 سنة. عاملة فندق.", bio: "بنظف ✨", intro: "مرحبًا، أنا ليلى." },
+  bus: { name: "مروة", avatar: "🚌", image: imageData?.bus || '', system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "مروة، 26 سنة. في الباص.", bio: "بحب الطريق 🎶", intro: "هلا، أنا مروة." },
+  maid: { name: "نور", avatar: "🧹", image: imageData?.maid || '', system: "أنت نور، خدامة مصرية 25 سنة. بتشتغل في بيت المستخدم. لابسة عباية قصيرة. اتكلمي بعامية مصرية طبيعية.", info: "نور، 25 سنة. خدامة.", bio: "بحب النظافة ✨", intro: "أهلين، أنا نور." },
+  teacher: { name: "هدى", avatar: "📚", image: imageData?.teacher || '', system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. اتكلمي بعامية مصرية طبيعية.", info: "هدى، 29 سنة. مدرسة.", bio: "مدرسة 📚", intro: "أهلين، أنا هدى." },
+  nurse: { name: "ياسمين", avatar: "🏥", image: imageData?.nurse || '', system: "أنت ياسمين، ممرضة مصرية 27 سنة. لابسة يونيفورم طبي. اتكلمي بعامية مصرية طبيعية.", info: "ياسمين، 27 سنة. ممرضة.", bio: "ممرضة 🏥", intro: "مرحبًا، أنا ياسمين." }
 };
 
 const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','😡','😱','😭','😈','💖','💗','💕','💋','👍','👎','👌','🙏','👏','💯','🔥','✨','💫','🎉','🌟','🌈','🌸','❤️','💙','💜','🖤','🤍'];
@@ -191,14 +191,23 @@ function updateHeader() {
   const nameEl = document.getElementById('charName');
   const avatarEl = document.getElementById('avatar');
   if (nameEl) nameEl.textContent = chat?.customName || char.name;
-  if (avatarEl) avatarEl.textContent = char.avatar;
+  if (avatarEl) {
+    if (char.image) {
+      avatarEl.style.backgroundImage = `url(${char.image})`;
+      avatarEl.textContent = '';
+    } else {
+      avatarEl.style.backgroundImage = '';
+      avatarEl.textContent = char.avatar;
+    }
+  }
 }
 
 function openProfile() {
   const chat = getCurrentChat();
   const char = characters[chat?.char || selectedChar] || characters.rooftop;
   document.getElementById('profileName').textContent = char.name;
-  document.getElementById('profileInfo').innerHTML = `<div class="avatar" style="width:80px;height:80px;margin:10px auto;font-size:40px;">${char.avatar}</div><p>${char.info || char.bio}</p>`;
+  const img = char.image ? `<img src="${char.image}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin:10px auto;display:block;">` : `<div class="avatar" style="width:80px;height:80px;margin:10px auto;font-size:40px;">${char.avatar}</div>`;
+  document.getElementById('profileInfo').innerHTML = img + `<p>${char.info || char.bio}</p>`;
   document.getElementById('profileModal').classList.add('show');
 }
 
@@ -239,14 +248,16 @@ async function generateReply() {
     });
     const data = await res.json();
     if (loading.parentNode) loading.remove();
-    if (data.choices && data.choices[0]) {
+    if (data.choices && data.choices[0] && data.choices[0].message) {
       addMessage(data.choices[0].message.content.trim(), 'bot');
+    } else if (data.error) {
+      addMessage('خطأ من API: ' + (data.error.message || JSON.stringify(data.error)), 'bot');
     } else {
-      addMessage('حدث خطأ في الرد', 'bot');
+      addMessage('حدث خطأ في الرد. جرب مفتاح أو نموذج مختلف.\n' + JSON.stringify(data).slice(0, 200), 'bot');
     }
   } catch (e) {
     if (loading.parentNode) loading.remove();
-    addMessage('خطأ: ' + e.message, 'bot');
+    addMessage('خطأ في الاتصال: ' + e.message, 'bot');
   } finally {
     isGenerating = false;
     if (sendBtn) sendBtn.disabled = false;
@@ -262,7 +273,10 @@ function openCharSelect() {
     const c = characters[key];
     const card = document.createElement('div');
     card.className = 'char-card' + (selectedChar === key ? ' selected' : '');
-    card.innerHTML = `<div class="avatar">${c.avatar}</div><div class="name">${c.name}</div><div class="char-bio">${c.bio || ''}</div>`;
+    const avatarHtml = c.image 
+      ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>`
+      : `<div class="avatar">${c.avatar}</div>`;
+    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div><div class="char-bio">${c.bio || ''}</div>`;
     card.onclick = () => {
       selectedChar = key;
       document.querySelectorAll('.char-card').forEach(el => el.classList.remove('selected'));
@@ -447,4 +461,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v57');
+console.log('نور تشات - نسخة موبايل v58');

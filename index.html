@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>نور تشات</title>
-  <link rel="stylesheet" href="style.css?v=45">
+  <link rel="stylesheet" href="style.css?v=46">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -25,6 +25,7 @@
       </div>
       <div class="header-actions">
         <button class="icon-btn" onclick="searchInChat()" title="بحث">🔍</button>
+        <button class="icon-btn" onclick="toggleFocusMode()" title="وضع التركيز">📵</button>
         <button class="icon-btn" onclick="toggleTheme()" title="تغيير الوضع">🌙</button>
         <button class="icon-btn" onclick="regenerateLast()" title="إعادة التوليد">↻</button>
         <button class="icon-btn" onclick="openSettings()" title="الإعدادات">⚙</button>
@@ -33,7 +34,10 @@
 
     <div class="chat-container" id="chat"></div>
 
+    <button id="scrollBtn" onclick="scrollToBottom()" style="position:fixed;bottom:90px;left:20px;width:40px;height:40px;border-radius:50%;border:none;background:#2c3e50;color:#fff;cursor:pointer;display:none;">↓</button>
+
     <div class="input-area">
+      <button class="icon-btn" onclick="toggleEmojiPicker()" title="إيموجي" style="width:42px;height:42px;">😊</button>
       <button class="icon-btn" onclick="uploadImage()" title="إرسال صورة" style="width:42px;height:42px;">📷</button>
       <textarea id="messageInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
       <button class="send-btn" id="sendBtn">➤</button>
@@ -98,6 +102,12 @@
       <label>درجة الإبداع <span class="range-value" id="tempValue">0.9</span></label>
       <input type="range" id="tempSlider" min="0.1" max="1.5" step="0.1" value="0.9">
 
+      <label>حجم الخط</label>
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <button onclick="changeFontSize(-1)" style="padding:6px 12px;">A-</button>
+        <button onclick="changeFontSize(1)" style="padding:6px 12px;">A+</button>
+      </div>
+
       <label>وصف الشكل</label>
       <textarea id="bodyDesc" placeholder="مثال: سمراء..." rows="2"></textarea>
 
@@ -117,10 +127,14 @@
         <button onclick="exportJSON()">تصدير JSON</button>
         <button onclick="printChat()">طباعة</button>
       </div>
+      <div style="margin-top:12px;">
+        <button onclick="backupData()">💾 نسخة احتياطية</button>
+        <button onclick="restoreData()">📥 استرجاع</button>
+      </div>
     </div>
   </div>
 
-  <script src="images.js?v=45"></script>
-  <script src="script.js?v=45"></script>
+  <script src="images.js?v=46"></script>
+  <script src="script.js?v=46"></script>
 </body>
 </html>

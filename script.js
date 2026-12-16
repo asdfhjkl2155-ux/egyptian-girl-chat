@@ -481,6 +481,8 @@ function buildSystemPrompt() {
   prompt += "استخدمي *شرح* للحركات والأفعال (مثال: *بتقرب أكتر*).\n";
   prompt += "حطي إيموجي مناسب للسياق، ممكن أكتر من واحد لو لازم.\n";
   prompt += "خلي الرد متماسك، متكرريش نفس الجملة مرتين.\n";
+  prompt += "ركزي على آخر الرسائل في المحادثة. متجيبش مواضيع قديمة أو خارج السياق.\n";
+  prompt += "لو المحادثة طويلة، ركزي على آخر 10-15 رسالة بس.\n";
   const heat = (charSettings[chat?.char] && charSettings[chat.char].heat) || settings.heat || 80;
   if (heat < 50) prompt += "كوني محتشمة.\n";
   else if (heat < 75) prompt += "كوني لطيفة وودودة.\n";
@@ -510,7 +512,7 @@ async function generateReply() {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model: settings.model || 'grok-4',
-        messages: [{ role: 'system', content: buildSystemPrompt() }, ...(chat.messages || []).slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
+        messages: [{ role: 'system', content: buildSystemPrompt() }, ...(chat.messages || []).slice(-20).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
         temperature: parseFloat(settings.temperature) || 0.85
       })
     });
@@ -877,4 +879,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v82');
+console.log('نور تشات - نسخة موبايل v83');

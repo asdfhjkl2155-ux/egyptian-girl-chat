@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>نور تشات</title>
-  <link rel="stylesheet" href="style.css?v=49">
+  <link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -25,6 +25,8 @@
       </div>
       <div class="header-actions">
         <button class="icon-btn" onclick="searchInChat()" title="بحث">🔍</button>
+        <button class="icon-btn" onclick="showGallery()" title="معرض الصور">🖼️</button>
+        <button class="icon-btn" onclick="toggleSound()" title="الصوت">🔊</button>
         <button class="icon-btn" onclick="openCharSettings()" title="إعدادات الشخصية">👩</button>
         <button class="icon-btn" onclick="toggleFocusMode()" title="وضع التركيز">📵</button>
         <button class="icon-btn" onclick="toggleTheme()" title="تغيير الوضع">🌙</button>
@@ -59,16 +61,12 @@
       <h2>الإعدادات العامة</h2>
       <label>مفتاح API (للردود)</label>
       <input type="password" id="apiKey" placeholder="sk-...">
-      
       <label>رابط API (للردود)</label>
       <input type="text" id="proxyUrl" placeholder="https://api.x.ai/v1/chat/completions">
-
       <label style="margin-top:12px;">مفتاح API للصور (اختياري)</label>
       <input type="password" id="imageApiKey" placeholder="إذا كان فارغًا سيُستخدم مفتاح الردود">
-
       <label>رابط API للصور (اختياري)</label>
       <input type="text" id="imageApiUrl" placeholder="https://api.x.ai/v1/images/generations">
-      
       <label>النموذج</label>
       <select id="modelSelect">
         <option value="grok-4">grok-4 (xAI)</option>
@@ -77,7 +75,6 @@
         <option value="deepseek-chat">deepseek-chat</option>
         <option value="deepseek-reasoner">deepseek-reasoner</option>
       </select>
-
       <label>الشخصية الافتراضية</label>
       <select id="charSelect">
         <option value="rooftop">الفتاة على السطح</option>
@@ -90,34 +87,25 @@
         <option value="custom">مخصصة</option>
       </select>
       <textarea id="customPrompt" placeholder="وصف الشخصية المخصصة..." rows="3" style="display:none;"></textarea>
-
       <label>اسم الشخصية في هذه المحادثة (اختياري)</label>
       <input type="text" id="customName" placeholder="مثال: نور، سارة...">
-
       <label>رابط صورة الشخصية (اختياري)</label>
       <input type="text" id="avatarUrl" placeholder="https://...">
-
       <label>درجة الصراحة العامة <span class="range-value" id="heatValue">80%</span></label>
       <input type="range" id="heatSlider" min="30" max="100" value="80">
-
       <label>درجة الإبداع <span class="range-value" id="tempValue">0.9</span></label>
       <input type="range" id="tempSlider" min="0.1" max="1.5" step="0.1" value="0.9">
-
       <label>حجم الخط</label>
       <div style="display:flex;gap:8px;margin-bottom:8px;">
         <button onclick="changeFontSize(-1)" style="padding:6px 12px;">A-</button>
         <button onclick="changeFontSize(1)" style="padding:6px 12px;">A+</button>
       </div>
-
       <label>وصف الشكل العام</label>
       <textarea id="bodyDesc" placeholder="مثال: سمراء..." rows="2"></textarea>
-
       <label>طريقة الحركة العامة</label>
       <textarea id="movementDesc" placeholder="مثال: تتحرك بأناقة..." rows="2"></textarea>
-
       <label>الصوت العام</label>
       <textarea id="voiceDesc" placeholder="مثال: صوت هادئ..." rows="2"></textarea>
-
       <div style="margin-top:16px;">
         <button onclick="saveSettings()">حفظ</button>
         <button class="close-btn" onclick="closeSettings()">إغلاق</button>
@@ -135,7 +123,7 @@
     </div>
   </div>
 
-  <script src="images.js?v=49"></script>
-  <script src="script.js?v=49"></script>
+  <script src="images.js?v=50"></script>
+  <script src="script.js?v=50"></script>
 </body>
 </html>

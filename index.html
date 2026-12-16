@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>نور تشات</title>
-  <link rel="stylesheet" href="style.css?v=56">
+  <link rel="stylesheet" href="style.css?v=57">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -18,19 +18,20 @@
   <div class="main">
     <div class="header">
       <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-      <div class="avatar" id="avatar">👩</div>
+      <div class="avatar" id="avatar" onclick="openProfile()">👩</div>
       <div class="header-info">
         <h1 id="charName">اختر شخصية</h1>
         <p id="charStatus">متصل</p>
       </div>
       <div class="header-actions">
         <button class="icon-btn keep" onclick="openSettings()" title="الإعدادات">⚙</button>
-        <button class="icon-btn more-btn" onclick="toggleMoreMenu()" title="المزيد" style="display:none;">⋮</button>
+        <button class="icon-btn more-btn" onclick="toggleMoreMenu()" title="المزيد">⋮</button>
       </div>
     </div>
 
     <div class="chat-container" id="chat"></div>
 
+    <div id="quickReplies" class="quick-replies"></div>
     <button id="scrollBtn" class="scroll-btn" onclick="scrollToBottom()">↓</button>
 
     <div class="input-area">
@@ -58,6 +59,28 @@
     </div>
   </div>
 
+  <div class="modal" id="moreModal">
+    <div class="modal-content">
+      <h2>المزيد</h2>
+      <button onclick="searchInChat()">🔍 بحث</button>
+      <button onclick="showGallery()">🖼️ معرض الصور</button>
+      <button onclick="toggleSound()">🔊 الصوت</button>
+      <button onclick="openCharSettings()">👩 إعدادات الشخصية</button>
+      <button onclick="toggleFocusMode()">📴 وضع التركيز</button>
+      <button onclick="toggleTheme()">🌙 تغيير الوضع</button>
+      <button onclick="regenerateLast()">↻ إعادة التوليد</button>
+      <button class="close-btn" onclick="document.getElementById('moreModal').classList.remove('show')">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="modal" id="profileModal">
+    <div class="modal-content">
+      <h2 id="profileName">الشخصية</h2>
+      <div id="profileInfo"></div>
+      <button class="close-btn" onclick="document.getElementById('profileModal').classList.remove('show')">إغلاق</button>
+    </div>
+  </div>
+
   <div class="modal" id="settingsModal">
     <div class="modal-content">
       <h2>الإعدادات العامة</h2>
@@ -78,9 +101,9 @@
         <option value="deepseek-reasoner">deepseek-reasoner</option>
       </select>
       <label>درجة الصراحة العامة <span class="range-value" id="heatValue">80%</span></label>
-      <input type="range" id="heatSlider" min="30" max="100" value="80">
+      <input type="range" id="heatSlider" min="30" max="100" value="80" oninput="document.getElementById('heatValue').textContent=this.value+'%'">
       <label>درجة الإبداع <span class="range-value" id="tempValue">0.9</span></label>
-      <input type="range" id="tempSlider" min="0.1" max="1.5" step="0.1" value="0.9">
+      <input type="range" id="tempSlider" min="0.1" max="1.5" step="0.1" value="0.9" oninput="document.getElementById('tempValue').textContent=this.value">
       <label>حجم الخط</label>
       <div style="display:flex;gap:8px;margin-bottom:8px;">
         <button onclick="changeFontSize(-1)" style="padding:8px 14px;">A-</button>
@@ -99,7 +122,9 @@
     </div>
   </div>
 
-  <script src="images.js?v=56"></script>
-  <script src="script.js?v=56"></script>
+  <div id="toast" class="toast"></div>
+
+  <script src="images.js?v=57"></script>
+  <script src="script.js?v=57"></script>
 </body>
 </html>

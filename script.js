@@ -6,6 +6,7 @@ const sidebar = document.getElementById('sidebar');
 const scrollBtn = document.getElementById('scrollBtn');
 const quickRepliesEl = document.getElementById('quickReplies');
 const pinnedBar = document.getElementById('pinnedBar');
+const replyBar = document.getElementById('replyBar');
 
 let chats = JSON.parse(localStorage.getItem('chats') || '[]');
 let currentChatId = localStorage.getItem('currentChatId') || null;
@@ -17,6 +18,8 @@ let fontSize = settings.fontSize || 15;
 let soundEnabled = settings.sound !== false;
 let focusMode = false;
 let replyTo = null;
+let currentMsgIndex = null;
+let drafts = JSON.parse(localStorage.getItem('drafts') || '{}');
 
 const characters = {
   rooftop: { name: "نور", avatar: "👩", image: imageData?.rooftop || '', system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة. بتحب تنشر الغسيل على السطح.", bio: "بنشر الغسيل 💜", intro: "هلا، أنا نور." },
@@ -37,6 +40,7 @@ function saveAll() {
   localStorage.setItem('currentChatId', currentChatId || '');
   localStorage.setItem('settings', JSON.stringify(settings));
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  localStorage.setItem('drafts', JSON.stringify(drafts));
 }
 
 function getCurrentChat() {
@@ -67,7 +71,6 @@ function getDateLabel(ts) {
 
 function processContent(text) {
   let content = (text || '').replace(/\n/g, '<br>').replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');
-  // Better image rendering
   content = content.replace(/(https?:\/\/[^\s]+\.(?:jpg|jpeg|png|gif|webp))/gi, '<img src="$1" class="chat-image" onclick="openImage(this.src)">');
   content = content.replace(/(https?:\/\/i\.imgur\.com\/[^\s]+)/gi, '<img src="$1" class="chat-image" onclick="openImage(this.src)">');
   return content;
@@ -90,10 +93,10 @@ function renderChatList() {
     const preview = last ? last.content.slice(0, 40) : 'محادثة جديدة';
     const unread = chat.unread || 0;
     const div = document.createElement('div');
-    div.className = 'chat-item' + (chat.id === currentChatId ? ' active' : '') + (chat.pinned ? ' pinned' : '');
+    div.className = 'chat-item' + (chat.id === currentChatId ? ' active' : '') + (chat.pinned ? ' pinned' : '') + (chat.muted ? ' muted' : '');
     div.innerHTML = `
       <div style="flex:1;min-width:0;">
-        <div style="font-weight:600;">${chat.pinned ? '📌 ' : ''}${chat.title || 'محادثة'}</div>
+        <div style="font-weight:600;">${chat.pinned ? '📌 ' : ''}${chat.muted ? '🔕 ' : ''}${chat.title || 'محادثة'}</div>
         <div class="preview">${preview}</div>
       </div>
       ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}
@@ -106,6 +109,9 @@ function renderChatList() {
 }
 
 function openChat(id) {
+  if (currentChatId && inputEl.value.trim()) {
+    drafts[currentChatId] = inputEl.value;
+  }
   currentChatId = id;
   const chat = getCurrentChat();
   if (chat) chat.unread = 0;
@@ -115,11 +121,20 @@ function openChat(id) {
   updateHeader();
   showQuickReplies();
   updatePinnedBar();
+  updateReplyBar();
+  if (drafts[id]) {
+    inputEl.value = drafts[id];
+    inputEl.style.height = 'auto';
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
+  } else {
+    inputEl.value = '';
+  }
   if (sidebar) sidebar.classList.remove('show');
 }
 
 function deleteChat(id) {
   chats = chats.filter(c => c.id !== id);
+  delete drafts[id];
   if (currentChatId === id) currentChatId = null;
   saveAll();
   renderChatList();
@@ -137,10 +152,22 @@ function togglePin(id) {
   }
 }
 
+function toggleMute() {
+  const chat = getCurrentChat();
+  if (chat) {
+    chat.muted = !chat.muted;
+    saveAll();
+    renderChatList();
+    showToast(chat.muted ? 'تم كتم المحادثة' : 'تم إلغاء الكتم');
+  }
+  document.getElementById('moreModal')?.classList.remove('show');
+}
+
 function showEmptyState() {
   if (chatEl) chatEl.innerHTML = '<div class="empty-state">اختار شخصية من القائمة<br>وابدأ محادثة جديدة 💜</div>';
   if (quickRepliesEl) quickRepliesEl.innerHTML = '';
   if (pinnedBar) pinnedBar.style.display = 'none';
+  if (replyBar) replyBar.style.display = 'none';
 }
 
 function renderMessages() {
@@ -169,8 +196,8 @@ function renderMessages() {
     const status = m.role === 'user' ? '<span class="status">✓✓</span>' : '';
     const reacts = m.reactions ? `<div class="reactions">${Object.entries(m.reactions).map(([r,c]) => `<span>${r}${c>1?c:''}</span>`).join('')}</div>` : '';
     div.innerHTML = `<div class="msg-content">${content}</div><div class="time">${time} ${status}</div>${reacts}`;
-    div.oncontextmenu = (e) => { e.preventDefault(); showMessageMenu(i, m); };
-    div.ontouchstart = () => { div.longPressTimer = setTimeout(() => showMessageMenu(i, m), 500); };
+    div.oncontextmenu = (e) => { e.preventDefault(); openMsgMenu(i); };
+    div.ontouchstart = () => { div.longPressTimer = setTimeout(() => openMsgMenu(i), 500); };
     div.ontouchend = () => clearTimeout(div.longPressTimer);
     chatEl.appendChild(div);
   });
@@ -179,11 +206,26 @@ function renderMessages() {
   updatePinnedBar();
 }
 
-function showMessageMenu(index, msg) {
-  const choice = prompt('اختر:\n1. نسخ\n2. رد\n3. تفاعل\n4. تثبيت\n5. حذف', '1');
-  if (choice === '1') { navigator.clipboard.writeText(msg.content); showToast('تم النسخ'); }
-  else if (choice === '2') { replyTo = msg.content; inputEl.placeholder = 'رد على: ' + msg.content.slice(0,30); inputEl.focus(); }
-  else if (choice === '3') {
+function openMsgMenu(index) {
+  currentMsgIndex = index;
+  document.getElementById('msgMenuModal')?.classList.add('show');
+}
+
+function msgAction(action) {
+  document.getElementById('msgMenuModal')?.classList.remove('show');
+  const chat = getCurrentChat();
+  if (!chat || currentMsgIndex === null) return;
+  const msg = chat.messages[currentMsgIndex];
+  if (!msg) return;
+
+  if (action === 'copy') {
+    navigator.clipboard.writeText(msg.content);
+    showToast('تم النسخ');
+  } else if (action === 'reply') {
+    replyTo = msg.content;
+    updateReplyBar();
+    inputEl.focus();
+  } else if (action === 'react') {
     const r = prompt('اختر تفاعل: ' + reactions.join(' '), '❤️');
     if (r && reactions.includes(r)) {
       if (!msg.reactions) msg.reactions = {};
@@ -191,11 +233,27 @@ function showMessageMenu(index, msg) {
       saveAll();
       renderMessages();
     }
+  } else if (action === 'pin') {
+    msg.pinned = !msg.pinned;
+    saveAll();
+    renderMessages();
+    showToast(msg.pinned ? 'تم التثبيت' : 'تم إلغاء التثبيت');
+  } else if (action === 'delete') {
+    chat.messages.splice(currentMsgIndex, 1);
+    saveAll();
+    renderMessages();
+    showToast('تم الحذف');
   }
-  else if (choice === '4') { msg.pinned = !msg.pinned; saveAll(); renderMessages(); showToast(msg.pinned ? 'تم التثبيت' : 'تم إلغاء التثبيت'); }
-  else if (choice === '5') {
-    const chat = getCurrentChat();
-    if (chat) { chat.messages.splice(index, 1); saveAll(); renderMessages(); showToast('تم الحذف'); }
+  currentMsgIndex = null;
+}
+
+function updateReplyBar() {
+  if (!replyBar) return;
+  if (replyTo) {
+    replyBar.style.display = 'block';
+    replyBar.innerHTML = `رد على: ${replyTo.slice(0,40)}... <span onclick="replyTo=null;updateReplyBar();" style="float:left;cursor:pointer;">×</span>`;
+  } else {
+    replyBar.style.display = 'none';
   }
 }
 
@@ -225,10 +283,15 @@ function addMessage(text, role) {
   if (!chat) return;
   if (!chat.messages) chat.messages = [];
   const msg = { role, content: text, ts: Date.now() };
-  if (replyTo) { msg.replyTo = replyTo; replyTo = null; inputEl.placeholder = 'اكتب رسالتك هنا...'; }
+  if (replyTo) { msg.replyTo = replyTo; replyTo = null; updateReplyBar(); }
   chat.messages.push(msg);
   if (chat.messages.length === 1) chat.title = text.slice(0, 30);
-  if (role === 'bot' && document.hidden) chat.unread = (chat.unread || 0) + 1;
+  if (role === 'bot' && document.hidden && !chat.muted) {
+    chat.unread = (chat.unread || 0) + 1;
+    if (Notification.permission === 'granted') {
+      new Notification('نور', { body: text.slice(0, 80) });
+    }
+  }
   saveAll();
   renderMessages();
   renderChatList();
@@ -349,7 +412,7 @@ function closeCharSelect() {
 function startNewChat() {
   const id = Date.now().toString();
   const char = characters[selectedChar] || characters.rooftop;
-  chats.unshift({ id, char: selectedChar, title: char.name, messages: [], customName: '', unread: 0, pinned: false });
+  chats.unshift({ id, char: selectedChar, title: char.name, messages: [], customName: '', unread: 0, pinned: false, muted: false });
   currentChatId = id;
   saveAll();
   closeCharSelect();
@@ -445,6 +508,7 @@ function clearAllChats() {
   if (confirm('مسح جميع المحادثات؟')) {
     chats = [];
     currentChatId = null;
+    drafts = {};
     saveAll();
     renderChatList();
     showEmptyState();
@@ -452,7 +516,7 @@ function clearAllChats() {
   }
 }
 function backupData() {
-  const data = { chats, settings };
+  const data = { chats, settings, drafts };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -473,6 +537,7 @@ function restoreData() {
         const data = JSON.parse(ev.target.result);
         if (data.chats) chats = data.chats;
         if (data.settings) settings = data.settings;
+        if (data.drafts) drafts = data.drafts;
         saveAll();
         renderChatList();
         showToast('تم الاسترجاع');
@@ -498,7 +563,10 @@ function doSearch() {
   const chat = getCurrentChat();
   if (!chat || !q) { results.innerHTML = ''; return; }
   const matches = (chat.messages || []).map((m, i) => ({...m, i})).filter(m => m.content.toLowerCase().includes(q));
-  results.innerHTML = matches.map(m => `<div style="padding:8px;border-bottom:1px solid #333;cursor:pointer;" onclick="scrollToMsg(${m.i})">${m.content.slice(0,80)}...</div>`).join('') || '<div>مفيش نتائج</div>';
+  results.innerHTML = matches.map(m => {
+    const highlighted = m.content.replace(new RegExp(q, 'gi'), match => `<mark>${match}</mark>`);
+    return `<div style="padding:8px;border-bottom:1px solid #333;cursor:pointer;" onclick="scrollToMsg(${m.i})">${highlighted.slice(0,100)}...</div>`;
+  }).join('') || '<div>مفيش نتائج</div>';
 }
 function scrollToMsg(index) {
   document.getElementById('searchModal')?.classList.remove('show');
@@ -511,7 +579,7 @@ function showGallery() {
   const chat = getCurrentChat();
   if (!grid || !chat) return;
   const imgs = (chat.messages || []).filter(m => m.content.includes('http') && (m.content.includes('.jpg') || m.content.includes('.png') || m.content.includes('imgur')));
-  grid.innerHTML = imgs.map(m => `<img src="${m.content.match(/https?:\/\/[^\s]+/)?.[0] || ''}" style="width:100%;border-radius:8px;margin:4px 0;">`).join('') || '<div>مفيش صور</div>';
+  grid.innerHTML = imgs.map(m => `<img src="${m.content.match(/https?:\/\/[^\s]+/)?.[0] || ''}" style="width:100%;border-radius:8px;margin:4px 0;" onclick="openImage(this.src)">`).join('') || '<div>مفيش صور</div>';
   document.getElementById('galleryModal')?.classList.add('show');
 }
 function toggleSound() { soundEnabled = !soundEnabled; settings.sound = soundEnabled; saveAll(); showToast(soundEnabled ? 'الصوت شغال' : 'الصوت مقفول'); }
@@ -520,10 +588,14 @@ function toggleFocusMode() { focusMode = !focusMode; showToast(focusMode ? 'وض
 
 // Init
 document.body.classList.toggle('light', !isDark);
+if (Notification.permission === 'default') {
+  Notification.requestPermission();
+}
 if (sendBtn) sendBtn.onclick = () => {
   const text = inputEl.value.trim();
   if (!text || isGenerating) return;
   if (!currentChatId) { openCharSelect(); return; }
+  delete drafts[currentChatId];
   addMessage(text, 'user');
   inputEl.value = '';
   generateReply();
@@ -535,6 +607,10 @@ if (inputEl) {
   inputEl.addEventListener('input', () => {
     inputEl.style.height = 'auto';
     inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
+    if (currentChatId) {
+      drafts[currentChatId] = inputEl.value;
+      localStorage.setItem('drafts', JSON.stringify(drafts));
+    }
   });
 }
 if (chatEl) {
@@ -542,4 +618,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v61');
+console.log('نور تشات - نسخة موبايل v62');

@@ -395,7 +395,6 @@ function showQuickReplies() {
     btn.onclick = () => { inputEl.value = q; doSend(); };
     quickRepliesEl.appendChild(btn);
   });
-  // Scenarios
   scenarios.forEach(s => {
     const btn = document.createElement('button');
     btn.textContent = s.title;
@@ -826,7 +825,11 @@ function showGallery() {
   document.getElementById('galleryModal')?.classList.add('show');
 }
 function toggleSound() { soundEnabled = !soundEnabled; settings.sound = soundEnabled; saveAll(); showToast(soundEnabled ? 'الصوت شغال' : 'الصوت مقفول'); }
-function toggleFocusMode() { focusMode = !focusMode; showToast(focusMode ? 'وضع التركيز شغال' : 'وضع التركيز مقفول'); }
+function toggleFocusMode() { 
+  focusMode = !focusMode; 
+  document.body.classList.toggle('focus-mode', focusMode);
+  showToast(focusMode ? 'وضع التركيز شغال' : 'وضع التركيز مقفول'); 
+}
 
 function initSend() {
   const btn = document.getElementById('sendBtn');
@@ -864,4 +867,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v77');
+console.log('نور تشات - نسخة موبايل v78');

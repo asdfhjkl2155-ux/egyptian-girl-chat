@@ -5,6 +5,7 @@ const chatListEl = document.getElementById('chatList');
 const sidebar = document.getElementById('sidebar');
 const scrollBtn = document.getElementById('scrollBtn');
 const quickRepliesEl = document.getElementById('quickReplies');
+const pinnedBar = document.getElementById('pinnedBar');
 
 let chats = JSON.parse(localStorage.getItem('chats') || '[]');
 let currentChatId = localStorage.getItem('currentChatId') || null;
@@ -15,6 +16,7 @@ let isDark = localStorage.getItem('theme') !== 'light';
 let fontSize = settings.fontSize || 15;
 let soundEnabled = settings.sound !== false;
 let focusMode = false;
+let replyTo = null;
 
 const characters = {
   rooftop: { name: "نور", avatar: "👩", image: imageData?.rooftop || '', system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة. بتحب تنشر الغسيل على السطح.", bio: "بنشر الغسيل 💜", intro: "هلا، أنا نور." },
@@ -28,6 +30,7 @@ const characters = {
 
 const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','😡','😱','😭','😈','💖','💗','💕','💋','👍','👎','👌','🙏','👏','💯','🔥','✨','💫','🎉','🌟','🌈','🌸','❤️','💙','💜','🖤','🤍'];
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
+const reactions = ['❤️','😂','😮','😢','👍','👎'];
 
 function saveAll() {
   localStorage.setItem('chats', JSON.stringify(chats));
@@ -95,6 +98,7 @@ function openChat(id) {
   renderMessages();
   updateHeader();
   showQuickReplies();
+  updatePinnedBar();
   if (sidebar) sidebar.classList.remove('show');
 }
 
@@ -120,6 +124,7 @@ function togglePin(id) {
 function showEmptyState() {
   if (chatEl) chatEl.innerHTML = '<div class="empty-state">اختار شخصية من القائمة<br>وابدأ محادثة جديدة 💜</div>';
   if (quickRepliesEl) quickRepliesEl.innerHTML = '';
+  if (pinnedBar) pinnedBar.style.display = 'none';
 }
 
 function renderMessages() {
@@ -140,25 +145,52 @@ function renderMessages() {
     const div = document.createElement('div');
     div.className = `message ${m.role}`;
     div.style.fontSize = fontSize + 'px';
-    const content = (m.content || '').replace(/\n/g, '<br>').replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');
+    let content = (m.content || '').replace(/\n/g, '<br>').replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');
+    if (m.replyTo) {
+      content = `<div class="reply-preview">${m.replyTo.slice(0,50)}...</div>` + content;
+    }
     const time = formatTime(ts);
     const status = m.role === 'user' ? '<span class="status">✓✓</span>' : '';
-    div.innerHTML = `<div class="msg-content">${content}</div><div class="time">${time} ${status}</div>`;
-    div.oncontextmenu = (e) => { e.preventDefault(); showMessageMenu(i, m.content); };
-    div.ontouchstart = () => { div.longPressTimer = setTimeout(() => showMessageMenu(i, m.content), 500); };
+    const reacts = m.reactions ? `<div class="reactions">${Object.entries(m.reactions).map(([r,c]) => `<span>${r}${c>1?c:''}</span>`).join('')}</div>` : '';
+    div.innerHTML = `<div class="msg-content">${content}</div><div class="time">${time} ${status}</div>${reacts}`;
+    div.oncontextmenu = (e) => { e.preventDefault(); showMessageMenu(i, m); };
+    div.ontouchstart = () => { div.longPressTimer = setTimeout(() => showMessageMenu(i, m), 500); };
     div.ontouchend = () => clearTimeout(div.longPressTimer);
     chatEl.appendChild(div);
   });
   chatEl.scrollTop = chatEl.scrollHeight;
   updateScrollBtn();
+  updatePinnedBar();
 }
 
-function showMessageMenu(index, content) {
-  const choice = prompt('اختر:\n1. نسخ\n2. رد\n3. تثبيت\n4. حذف', '1');
-  if (choice === '1') { navigator.clipboard.writeText(content); showToast('تم النسخ'); }
-  else if (choice === '2') { inputEl.value = 'ردًا على: ' + content.slice(0, 40) + '... '; inputEl.focus(); }
-  else if (choice === '3') { showToast('تم التثبيت (تجريبي)'); }
-  else if (choice === '4') { showToast('حذف الرسالة قيد التطوير'); }
+function showMessageMenu(index, msg) {
+  const choice = prompt('اختر:\n1. نسخ\n2. رد\n3. تفاعل\n4. تثبيت\n5. حذف', '1');
+  if (choice === '1') { navigator.clipboard.writeText(msg.content); showToast('تم النسخ'); }
+  else if (choice === '2') { replyTo = msg.content; inputEl.placeholder = 'رد على: ' + msg.content.slice(0,30); inputEl.focus(); }
+  else if (choice === '3') {
+    const r = prompt('اختر تفاعل: ' + reactions.join(' '), '❤️');
+    if (r && reactions.includes(r)) {
+      if (!msg.reactions) msg.reactions = {};
+      msg.reactions[r] = (msg.reactions[r] || 0) + 1;
+      saveAll();
+      renderMessages();
+    }
+  }
+  else if (choice === '4') { msg.pinned = !msg.pinned; saveAll(); renderMessages(); showToast(msg.pinned ? 'تم التثبيت' : 'تم إلغاء التثبيت'); }
+  else if (choice === '5') {
+    const chat = getCurrentChat();
+    if (chat) { chat.messages.splice(index, 1); saveAll(); renderMessages(); showToast('تم الحذف'); }
+  }
+}
+
+function updatePinnedBar() {
+  if (!pinnedBar) return;
+  const chat = getCurrentChat();
+  if (!chat) { pinnedBar.style.display = 'none'; return; }
+  const pinned = (chat.messages || []).filter(m => m.pinned);
+  if (pinned.length === 0) { pinnedBar.style.display = 'none'; return; }
+  pinnedBar.style.display = 'block';
+  pinnedBar.innerHTML = '📌 ' + pinned[0].content.slice(0, 60) + (pinned.length > 1 ? ` (+${pinned.length-1})` : '');
 }
 
 function showQuickReplies() {
@@ -176,7 +208,9 @@ function addMessage(text, role) {
   const chat = getCurrentChat();
   if (!chat) return;
   if (!chat.messages) chat.messages = [];
-  chat.messages.push({ role, content: text, ts: Date.now() });
+  const msg = { role, content: text, ts: Date.now() };
+  if (replyTo) { msg.replyTo = replyTo; replyTo = null; inputEl.placeholder = 'اكتب رسالتك هنا...'; }
+  chat.messages.push(msg);
   if (chat.messages.length === 1) chat.title = text.slice(0, 30);
   if (role === 'bot' && document.hidden) chat.unread = (chat.unread || 0) + 1;
   saveAll();
@@ -431,8 +465,34 @@ function restoreData() {
 function toggleMoreMenu() {
   document.getElementById('moreModal')?.classList.add('show');
 }
-function searchInChat() { showToast('البحث قيد التطوير'); }
-function showGallery() { showToast('المعرض قيد التطوير'); }
+function searchInChat() {
+  document.getElementById('moreModal')?.classList.remove('show');
+  document.getElementById('searchModal')?.classList.add('show');
+  document.getElementById('searchInput')?.focus();
+}
+function doSearch() {
+  const q = document.getElementById('searchInput')?.value.trim().toLowerCase() || '';
+  const results = document.getElementById('searchResults');
+  if (!results) return;
+  const chat = getCurrentChat();
+  if (!chat || !q) { results.innerHTML = ''; return; }
+  const matches = (chat.messages || []).map((m, i) => ({...m, i})).filter(m => m.content.toLowerCase().includes(q));
+  results.innerHTML = matches.map(m => `<div style="padding:8px;border-bottom:1px solid #333;cursor:pointer;" onclick="scrollToMsg(${m.i})">${m.content.slice(0,80)}...</div>`).join('') || '<div>مفيش نتائج</div>';
+}
+function scrollToMsg(index) {
+  document.getElementById('searchModal')?.classList.remove('show');
+  const msgs = document.querySelectorAll('.message');
+  if (msgs[index]) msgs[index].scrollIntoView({behavior:'smooth', block:'center'});
+}
+function showGallery() {
+  document.getElementById('moreModal')?.classList.remove('show');
+  const grid = document.getElementById('galleryGrid');
+  const chat = getCurrentChat();
+  if (!grid || !chat) return;
+  const imgs = (chat.messages || []).filter(m => m.content.includes('http') && (m.content.includes('.jpg') || m.content.includes('.png') || m.content.includes('imgur')));
+  grid.innerHTML = imgs.map(m => `<img src="${m.content.match(/https?:\/\/[^\s]+/)?.[0] || ''}" style="width:100%;border-radius:8px;margin:4px 0;">`).join('') || '<div>مفيش صور</div>';
+  document.getElementById('galleryModal')?.classList.add('show');
+}
 function toggleSound() { soundEnabled = !soundEnabled; settings.sound = soundEnabled; saveAll(); showToast(soundEnabled ? 'الصوت شغال' : 'الصوت مقفول'); }
 function openCharSettings() { showToast('إعدادات الشخصية قيد التطوير'); }
 function toggleFocusMode() { focusMode = !focusMode; showToast(focusMode ? 'وضع التركيز شغال' : 'وضع التركيز مقفول'); }
@@ -461,4 +521,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v58');
+console.log('نور تشات - نسخة موبايل v59');

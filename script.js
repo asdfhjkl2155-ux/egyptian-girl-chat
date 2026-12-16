@@ -35,6 +35,12 @@ const characters = {
 const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','😡','😱','😭','😈','💖','💗','💕','💋','👍','👎','👌','🙏','👏','💯','🔥','✨','💫','🎉','🌟','🌈','🌸','❤️','💙','💜','🖤','🤍'];
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
+const rooms = [
+  { name: "سكس شات", online: 21, members: 24652 },
+  { name: "هايجة شات", online: 5, members: 785 },
+  { name: "للملكات والفحول", online: 3, members: 1488 },
+  { name: "سمسم", online: 2, members: 15 }
+];
 
 function saveAll() {
   localStorage.setItem('chats', JSON.stringify(chats));
@@ -369,17 +375,27 @@ function openDiscover() {
       selectedChar = key;
       document.getElementById('discoverModal').classList.remove('show');
       openCharSelect();
-      // auto select
-      setTimeout(() => {
-        document.querySelectorAll('.char-card').forEach(el => el.classList.remove('selected'));
-        const cards = document.querySelectorAll('#charGrid .char-card');
-        const idx = Object.keys(characters).indexOf(key);
-        if (cards[idx]) cards[idx].classList.add('selected');
-      }, 100);
     };
     grid.appendChild(card);
   });
   modal.classList.add('show');
+}
+
+function openRooms() {
+  const modal = document.getElementById('roomsModal');
+  const list = document.getElementById('roomsList');
+  if (!modal || !list) return;
+  list.innerHTML = rooms.map(r => `
+    <div style="padding:12px;border-bottom:1px solid #333;margin-bottom:8px;border-radius:10px;background:rgba(255,255,255,0.05);">
+      <div style="font-weight:600;">${r.name}</div>
+      <div style="font-size:12px;opacity:0.7;margin-top:4px;">متصل ${r.online} • عضو ${r.members}</div>
+    </div>
+  `).join('');
+  modal.classList.add('show');
+}
+
+function startCall() {
+  showToast('المكالمات قيد التطوير');
 }
 
 function buildSystemPrompt() {
@@ -736,4 +752,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v69');
+console.log('نور تشات - نسخة موبايل v70');

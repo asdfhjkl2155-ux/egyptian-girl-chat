@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="نور">
-  <link rel="manifest" href="manifest.json?v=75">
+  <link rel="manifest" href="manifest.json?v=76">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور</title>
-  <link rel="stylesheet" href="style.css?v=75">
+  <link rel="stylesheet" href="style.css?v=76">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -83,6 +83,8 @@
         <button onclick="openSettings()">⚙ الإعدادات</button>
         <button onclick="backupData()">💾 نسخة احتياطية</button>
         <button onclick="restoreData()">📥 استرجاع</button>
+        <button onclick="exportAllChats()">📄 تصدير كل المحادثات</button>
+        <button onclick="searchAllChats()">🔍 بحث في كل المحادثات</button>
         <button onclick="toggleTheme()">🌙 تغيير الوضع</button>
         <button onclick="clearAllChats()" class="danger-btn">مسح المحادثات</button>
       </div>
@@ -224,10 +226,10 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js?v=75');
+      navigator.serviceWorker.register('/sw.js?v=76');
     }
   </script>
-  <script src="images.js?v=75"></script>
-  <script src="script.js?v=75"></script>
+  <script src="images.js?v=76"></script>
+  <script src="script.js?v=76"></script>
 </body>
 </html>

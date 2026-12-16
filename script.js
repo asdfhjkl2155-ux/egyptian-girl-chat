@@ -177,7 +177,7 @@ function renderMessages() {
   if (!chatEl || !chat) return;
   chatEl.innerHTML = '';
   let lastDate = '';
-  const msgs = (chat.messages || []).slice(-100); // limit for performance
+  const msgs = (chat.messages || []).slice(-100);
   msgs.forEach((m, i) => {
     const realIndex = (chat.messages.length - msgs.length) + i;
     const ts = m.ts || Date.now();
@@ -277,7 +277,7 @@ function showQuickReplies() {
   quickReplies.forEach(q => {
     const btn = document.createElement('button');
     btn.textContent = q;
-    btn.onclick = () => { inputEl.value = q; sendBtn.click(); };
+    btn.onclick = () => { inputEl.value = q; doSend(); };
     quickRepliesEl.appendChild(btn);
   });
 }
@@ -386,6 +386,16 @@ async function generateReply() {
     isGenerating = false;
     if (sendBtn) sendBtn.disabled = false;
   }
+}
+
+function doSend() {
+  const text = inputEl ? inputEl.value.trim() : '';
+  if (!text || isGenerating) return;
+  if (!currentChatId) { openCharSelect(); return; }
+  if (currentChatId) delete drafts[currentChatId];
+  addMessage(text, 'user');
+  if (inputEl) inputEl.value = '';
+  generateReply();
 }
 
 function openCharSelect() {
@@ -630,23 +640,25 @@ function showGallery() {
 function toggleSound() { soundEnabled = !soundEnabled; settings.sound = soundEnabled; saveAll(); showToast(soundEnabled ? 'الصوت شغال' : 'الصوت مقفول'); }
 function toggleFocusMode() { focusMode = !focusMode; showToast(focusMode ? 'وضع التركيز شغال' : 'وضع التركيز مقفول'); }
 
+// Robust send handler
+function initSend() {
+  const btn = document.getElementById('sendBtn');
+  if (btn) {
+    btn.onclick = null;
+    btn.addEventListener('click', doSend);
+    btn.addEventListener('touchend', (e) => { e.preventDefault(); doSend(); });
+  }
+}
+
 // Init
 document.body.classList.toggle('light', !isDark);
 if (Notification.permission === 'default') {
   Notification.requestPermission();
 }
-if (sendBtn) sendBtn.onclick = () => {
-  const text = inputEl.value.trim();
-  if (!text || isGenerating) return;
-  if (!currentChatId) { openCharSelect(); return; }
-  delete drafts[currentChatId];
-  addMessage(text, 'user');
-  inputEl.value = '';
-  generateReply();
-};
+initSend();
 if (inputEl) {
   inputEl.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendBtn.click(); }
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSend(); }
   });
   inputEl.addEventListener('input', () => {
     inputEl.style.height = 'auto';
@@ -662,4 +674,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v63');
+console.log('نور تشات - نسخة موبايل v65');

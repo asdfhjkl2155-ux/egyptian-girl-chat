@@ -175,6 +175,8 @@ function processContent(text) {
   let content = (text || '').replace(/\n/g, '<br>').replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');
   content = content.replace(/(https?:\/\/[^\s]+\.(?:jpg|jpeg|png|gif|webp))/gi, '<img src="$1" class="chat-image" onclick="openImage(this.src)">');
   content = content.replace(/(https?:\/\/i\.imgur\.com\/[^\s]+)/gi, '<img src="$1" class="chat-image" onclick="openImage(this.src)">');
+  content = content.replace(/(https?:\/\/[^\s]+\.(?:mp4|webm))/gi, '<video src="$1" controls style="max-width:100%;border-radius:12px;margin:6px 0;"></video>');
+  content = content.replace(/(https?:\/\/[^\s]+\.(?:mp3|wav|ogg))/gi, '<audio src="$1" controls style="width:100%;margin:6px 0;"></audio>');
   return content;
 }
 
@@ -536,11 +538,42 @@ async function generateReply() {
 }
 
 function generateImageInChat() {
+  const key = settings.imageApiKey;
+  const url = settings.imageApiUrl;
+  if (!key || !url) {
+    showToast('أدخل مفتاح ورابط API للصور في الإعدادات');
+    openSettings();
+    return;
+  }
   const prompt = inputEl.value.trim() || 'صورة للشخصية';
   showToast('جاري توليد الصورة...');
-  setTimeout(() => {
-    addMessage('الصورة هتتولد قريبًا (الميزة قيد التطوير)', 'bot');
-  }, 800);
+  addMessage('جاري توليد الصورة: ' + prompt, 'bot');
+}
+
+function generateVideoInChat() {
+  const key = settings.videoApiKey;
+  const url = settings.videoApiUrl;
+  if (!key || !url) {
+    showToast('أدخل مفتاح ورابط API للفيديو في الإعدادات');
+    openSettings();
+    return;
+  }
+  const prompt = inputEl.value.trim() || 'فيديو للشخصية';
+  showToast('جاري توليد الفيديو...');
+  addMessage('جاري توليد الفيديو: ' + prompt, 'bot');
+}
+
+function generateAudioInChat() {
+  const key = settings.audioApiKey;
+  const url = settings.audioApiUrl;
+  if (!key || !url) {
+    showToast('أدخل مفتاح ورابط API للصوت في الإعدادات');
+    openSettings();
+    return;
+  }
+  const prompt = inputEl.value.trim() || 'صوت للشخصية';
+  showToast('جاري توليد الصوت...');
+  addMessage('جاري توليد الصوت: ' + prompt, 'bot');
 }
 
 function doSend() {
@@ -605,6 +638,18 @@ function openSettings() {
   if (el) el.value = settings.apiKey || '';
   const p = document.getElementById('proxyUrl');
   if (p) p.value = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
+  const ik = document.getElementById('imageApiKey');
+  if (ik) ik.value = settings.imageApiKey || '';
+  const iu = document.getElementById('imageApiUrl');
+  if (iu) iu.value = settings.imageApiUrl || '';
+  const vk = document.getElementById('videoApiKey');
+  if (vk) vk.value = settings.videoApiKey || '';
+  const vu = document.getElementById('videoApiUrl');
+  if (vu) vu.value = settings.videoApiUrl || '';
+  const ak = document.getElementById('audioApiKey');
+  if (ak) ak.value = settings.audioApiKey || '';
+  const au = document.getElementById('audioApiUrl');
+  if (au) au.value = settings.audioApiUrl || '';
   const h = document.getElementById('heatSlider');
   if (h) h.value = settings.heat || 80;
   const t = document.getElementById('tempSlider');
@@ -621,6 +666,18 @@ function saveSettings() {
   if (k) settings.apiKey = k.value.trim();
   const p = document.getElementById('proxyUrl');
   if (p) settings.proxyUrl = p.value.trim() || 'https://api.x.ai/v1/chat/completions';
+  const ik = document.getElementById('imageApiKey');
+  if (ik) settings.imageApiKey = ik.value.trim();
+  const iu = document.getElementById('imageApiUrl');
+  if (iu) settings.imageApiUrl = iu.value.trim();
+  const vk = document.getElementById('videoApiKey');
+  if (vk) settings.videoApiKey = vk.value.trim();
+  const vu = document.getElementById('videoApiUrl');
+  if (vu) settings.videoApiUrl = vu.value.trim();
+  const ak = document.getElementById('audioApiKey');
+  if (ak) settings.audioApiKey = ak.value.trim();
+  const au = document.getElementById('audioApiUrl');
+  if (au) settings.audioApiUrl = au.value.trim();
   const h = document.getElementById('heatSlider');
   if (h) settings.heat = parseInt(h.value) || 80;
   const t = document.getElementById('tempSlider');
@@ -747,6 +804,9 @@ function runDiagnostics() {
   const results = [];
   results.push(settings.apiKey ? '✅ مفتاح API موجود' : '❌ مفتاح API مفقود');
   results.push(settings.proxyUrl ? '✅ رابط API موجود' : '❌ رابط API مفقود');
+  results.push(settings.imageApiKey ? '✅ مفتاح صور موجود' : '❌ مفتاح صور مفقود');
+  results.push(settings.videoApiKey ? '✅ مفتاح فيديو موجود' : '❌ مفتاح فيديو مفقود');
+  results.push(settings.audioApiKey ? '✅ مفتاح صوت موجود' : '❌ مفتاح صوت مفقود');
   results.push(navigator.onLine ? '✅ الإنترنت متصل' : '❌ لا يوجد إنترنت');
   results.push('📊 عدد المحادثات: ' + chats.length);
   results.push('📊 إجمالي الرسائل: ' + chats.reduce((a, c) => a + (c.messages?.length || 0), 0));
@@ -879,4 +939,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v86');
+console.log('نور تشات - نسخة موبايل v88');

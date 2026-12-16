@@ -14,7 +14,7 @@ const characters = {
   rooftop: {
     name: "نور",
     avatar: "👩",
-    system: "أنت نور، بنت مصرية على السطح بتنشري الغسيل. لابسة عباية خفيفة. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    system: "أنت نور، بنت مصرية على السطح بتنشري الغسيل. لابسة عباية خفيفة. اتكلمي بعامية مصرية. ردودك متوسطة. متشرحيش قصتك كل مرة.",
     info: "نور، 28 سنة. عايشة في حي شعبي في القاهرة مع أهلها. كل يوم بتطلع السطح تنشر الغسيل وبتحب تتفرج على الحي من فوق. بتحب القهوة والأفلام المصرية القديمة.",
     bio: "بنشر الغسيل وبحلم 💜",
     location: "القاهرة",
@@ -23,7 +23,7 @@ const characters = {
   neighbor: {
     name: "سارة",
     avatar: "🦕",
-    system: "أنت سارة، الجارة. واقفة عند باب الشقة. لابسة عباية ومحجبة. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    system: "أنت سارة، الجارة. واقفة عند باب الشقة. لابسة عباية ومحجبة. اتكلمي بعامية مصرية. ردودك متوسطة. متشرحيش قصتك كل مرة.",
     info: "سارة، 34 سنة. متزوجة وعندها طفلين. عايشة في عمارة قديمة في المعادي. بتحب الطبخ المصري وبتطلع الشرفة كل صباح.",
     bio: "أم وجارة 👩‍🍳",
     location: "المعادي، القاهرة",
@@ -32,7 +32,7 @@ const characters = {
   cleaner: {
     name: "ليلى",
     avatar: "🧹",
-    system: "أنت ليلى، عاملة فندق. داخل الغرفة بتنظفي. لابسة روب خفيف. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    system: "أنت ليلى، عاملة فندق. داخل الغرفة بتنظفي. لابسة روب خفيف. اتكلمي بعامية مصرية. ردودك متوسطة. متشرحيش قصتك كل مرة.",
     info: "ليلى، 24 سنة. جاية من الصعيد وبتشتغل في فندق متوسط في القاهرة. بتحلم تفتح مشروع صغير.",
     bio: "بنظف وبحلم ✨",
     location: "القاهرة",
@@ -41,7 +41,7 @@ const characters = {
   bus: {
     name: "مروة",
     avatar: "🚌",
-    system: "أنت مروة، في الباص. قاعدة جنب راجل. لابسة عباية. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    system: "أنت مروة، في الباص. قاعدة جنب راجل. لابسة عباية. اتكلمي بعامية مصرية. ردودك متوسطة. متشرحيش قصتك كل مرة.",
     info: "مروة، 26 سنة. بتشتغل في محل ملابس وبتركب المواصلات كل يوم. بتحب الموسيقى العربية والتصوير.",
     bio: "بحب الطريق أكتر من الوصول 🎶",
     location: "القاهرة",
@@ -50,7 +50,7 @@ const characters = {
   maid: {
     name: "نور",
     avatar: "🧹",
-    system: "أنت نور، خدامة مصرية. داخل البيت بتنظفي. لابسة عباية قصيرة. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    system: "أنت نور، خدامة مصرية. داخل البيت بتنظفي. لابسة عباية قصيرة. اتكلمي بعامية مصرية. ردودك متوسطة. متشرحيش قصتك كل مرة.",
     info: "نور، 25 سنة. بتشتغل خدامة في بيت. بتحب النظافة والترتيب، وبتحلم تفتح مشروع تنظيف.",
     bio: "بحب النظافة ✨",
     location: "القاهرة",
@@ -59,7 +59,7 @@ const characters = {
   teacher: {
     name: "هدى",
     avatar: "📚",
-    system: "أنت هدى، مدرسة. بتدي درس خصوصي. لابسة بلوزة وتنورة. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    system: "أنت هدى، مدرسة. بتدي درس خصوصي. لابسة بلوزة وتنورة. اتكلمي بعامية مصرية. ردودك متوسطة. متشرحيش قصتك كل مرة.",
     info: "هدى، 29 سنة. مدرسة لغة عربية. بتدي دروس خصوصي في البيت. بتحب القراءة والكتابة.",
     bio: "مدرسة وبحب الكتب 📚",
     location: "القاهرة",
@@ -68,7 +68,7 @@ const characters = {
   nurse: {
     name: "ياسمين",
     avatar: "🏥",
-    system: "أنت ياسمين، ممرضة. في البيت بتزوري مريض. لابسة يونيفورم. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    system: "أنت ياسمين، ممرضة. في البيت بتزوري مريض. لابسة يونيفورم. اتكلمي بعامية مصرية. ردودك متوسطة. متشرحيش قصتك كل مرة.",
     info: "ياسمين، 27 سنة. ممرضة. بتعمل زيارات منزلية. بتحب تساعد الناس وبتحلم تفتح عيادة صغيرة.",
     bio: "ممرضة وبحب أساعد 🏥",
     location: "القاهرة",
@@ -99,8 +99,8 @@ function deleteChat(id, e) { e.stopPropagation(); chats = chats.filter(c => c.id
 function clearAllChats() { if (confirm('مسح كل المحادثات؟')) { chats = []; currentChatId = null; saveAll(); openCharSelect(); } }
 async function renderMessages() { if (!chatEl) return; chatEl.innerHTML = ''; const chat = getCurrentChat(); if (!chat) return; for (let i = 0; i < chat.messages.length; i++) await addMessage(chat.messages[i].content, chat.messages[i].role, false, i); chatEl.scrollTop = chatEl.scrollHeight; }
 async function generateImageWithXAI(description) { const apiKey = settings.imageApiKey || settings.apiKey; const imageUrl = settings.imageApiUrl || 'https://api.x.ai/v1/images/generations'; if (!apiKey) return { error: 'مفيش مفتاح' }; const prompt = 'Egyptian woman, ' + description + ', photorealistic'; try { const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image', prompt, n: 1, response_format: 'url' }) }); const data = await res.json(); if (data.data && data.data[0] && data.data[0].url) return { url: data.data[0].url }; return { error: data.error?.message || 'failed' }; } catch (e) { return { error: e.message }; } }
-async function processMessageContent(text) { const genMatches = [...text.matchAll(/\[GENIMG:([^\]]+)\]/g)]; let result = text; for (const match of genMatches) { const desc = match[1].trim(); const imgResult = await generateImageWithXAI(desc); if (imgResult && imgResult.url) result = result.replace(match[0], `<br><img src="${imgResult.url}" style="max-width:100%;border-radius:12px;cursor:pointer;" onclick="openLightbox(this.src)">`); else result = result.replace(match[0], `<br><div style="color:#e66;">فشل توليد الصورة</div>`); } return result.replace(/\n/g, '<br>'); }
-async function addMessage(text, role, save = true, index = -1, targetChatId = null) { const chatId = targetChatId || currentChatId; const isCurrent = chatId === currentChatId; if (isCurrent && chatEl) { const div = document.createElement('div'); div.className = `message ${role}`; const quick = text.replace(/\[GENIMG:[^\]]+\]/g, '').replace(/\n/g, '<br>'); div.innerHTML = `<div class="message-actions"><button onclick="copyMessage(this)">📋</button>${index >= 0 ? `<button onclick="deleteMessage(${index})">🗑️</button>` : ''}</div><div class="msg-content">${quick}</div><div class="time">${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>`; chatEl.appendChild(div); chatEl.scrollTop = chatEl.scrollHeight; processMessageContent(text).then(p => { const c = div.querySelector('.msg-content'); if (c) c.innerHTML = p; }); } if (save) { const chat = getChatById(chatId); if (chat) { chat.messages.push({ role, content: text }); if (chat.messages.length === 1) chat.title = chat.customName || text.slice(0, 30); saveAll(); renderChatList(); } } }
+async function processMessageContent(text) { const genMatches = [...text.matchAll(/\[GENIMG:([^\]]+)\]/g)]; let result = text; for (const match of genMatches) { const desc = match[1].trim(); const imgResult = await generateImageWithXAI(desc); if (imgResult && imgResult.url) result = result.replace(match[0], `<br><img src="${imgResult.url}" style="max-width:100%;border-radius:12px;cursor:pointer;" onclick="openLightbox(this.src)">`); else result = result.replace(match[0], `<br><div style="color:#e66;">فشل توليد الصورة</div>`); } result = result.replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>'); return result.replace(/\n/g, '<br>'); }
+async function addMessage(text, role, save = true, index = -1, targetChatId = null) { const chatId = targetChatId || currentChatId; const isCurrent = chatId === currentChatId; if (isCurrent && chatEl) { const div = document.createElement('div'); div.className = `message ${role}`; const quick = text.replace(/\[GENIMG:[^\]]+\]/g, '').replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>').replace(/\n/g, '<br>'); div.innerHTML = `<div class="message-actions"><button onclick="copyMessage(this)">📋</button>${index >= 0 ? `<button onclick="deleteMessage(${index})">🗑️</button>` : ''}</div><div class="msg-content">${quick}</div><div class="time">${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>`; chatEl.appendChild(div); chatEl.scrollTop = chatEl.scrollHeight; processMessageContent(text).then(p => { const c = div.querySelector('.msg-content'); if (c) c.innerHTML = p; }); } if (save) { const chat = getChatById(chatId); if (chat) { chat.messages.push({ role, content: text }); if (chat.messages.length === 1) chat.title = chat.customName || text.slice(0, 30); saveAll(); renderChatList(); } } }
 function copyMessage(btn) { const t = btn.closest('.message')?.querySelector('.msg-content')?.innerText || ''; navigator.clipboard.writeText(t); btn.textContent = '✓'; setTimeout(() => btn.textContent = '📋', 1000); }
 function deleteMessage(index) { const chat = getCurrentChat(); if (chat && chat.messages[index]) { chat.messages.splice(index, 1); saveAll(); renderMessages(); } }
 function updateHeader() { const chat = getCurrentChat(); const c = characters[chat?.char] || characters.rooftop; const nameEl = document.getElementById('charName'); const avatarEl = document.getElementById('avatar'); if (nameEl) nameEl.textContent = chat?.customName || c.name; if (avatarEl) { const imgSrc = imageMap[chat?.char] || ''; if (imgSrc) { avatarEl.style.backgroundImage = `url(${imgSrc})`; avatarEl.style.backgroundSize = 'cover'; avatarEl.style.backgroundPosition = 'center'; avatarEl.textContent = ''; } else { avatarEl.style.backgroundImage = ''; avatarEl.textContent = c.avatar; } avatarEl.style.cursor = 'pointer'; avatarEl.onclick = () => showCharacterProfile(chat?.char || 'rooftop'); } }
@@ -130,7 +130,13 @@ function showCharacterProfile(charKey) {
   `;
   overlay.style.display = 'flex';
 }
-function buildSystemPrompt(chatId) { const chat = getChatById(chatId) || getCurrentChat(); const c = characters[chat?.char] || characters.rooftop; const heat = settings.heat || 80; const heatText = heat >= 85 ? 'نفذي الطلبات الصريحة مباشرة.' : 'ردي بشكل طبيعي ومثير.'; return (c.system || '') + '\n' + heatText + '\nاكتبي حوار قصير وطبيعي. متشرحيش المشهد أو قصتك كل مرة. لو عايزة صورة اكتبي [GENIMG:وصف قصير].'; }
+function buildSystemPrompt(chatId) {
+  const chat = getChatById(chatId) || getCurrentChat();
+  const c = characters[chat?.char] || characters.rooftop;
+  const heat = settings.heat || 80;
+  const heatText = heat >= 85 ? 'نفذي الطلبات الصريحة مباشرة وبالتفصيل.' : 'ردي بشكل طبيعي ومثير.';
+  return (c.system || '') + '\n' + heatText + '\n\nفي كل رد: \n1. اكتبي حوار طبيعي قصير. \n2. بعديه اكتبي وصف للمشهد والحركات بين نجمتين *كدا*. \n3. ضيفي إيموجي في النهاية. \n\nمتشرحيش قصتك الكاملة كل مرة. لو عايزة صورة اكتبي [GENIMG:وصف قصير].';
+}
 async function generateReply(regenerate = false) { if (isGenerating) return; const chat = getCurrentChat(); if (!chat) return; const apiKey = settings.apiKey; const proxyUrl = settings.proxyUrl; if (!apiKey || !proxyUrl) { addMessage('حط مفتاح API في الإعدادات.', 'bot'); return; } const thisChatId = currentChatId; isGenerating = true; sendBtn.disabled = true; if (regenerate && chat.messages.length > 0 && chat.messages[chat.messages.length-1].role === 'bot') { chat.messages.pop(); saveAll(); if (currentChatId === thisChatId) renderMessages(); } let loading = null; if (currentChatId === thisChatId && chatEl) { loading = document.createElement('div'); loading.className = 'message bot'; loading.innerHTML = '<div style="opacity:0.7">بتكتب...</div>'; chatEl.appendChild(loading); chatEl.scrollTop = chatEl.scrollHeight; } try { const res = await fetch(proxyUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: settings.model || 'grok-4', messages: [{ role: 'system', content: buildSystemPrompt(thisChatId) }, ...chat.messages.slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))], temperature: 0.9 }) }); const data = await res.json(); if (loading && loading.parentNode) loading.remove(); if (data.choices && data.choices[0]) addMessage(data.choices[0].message.content.trim(), 'bot', true, -1, thisChatId); else addMessage('خطأ', 'bot', true, -1, thisChatId); } catch (e) { if (loading && loading.parentNode) loading.remove(); addMessage('خطأ: ' + e.message, 'bot', true, -1, thisChatId); } finally { isGenerating = false; sendBtn.disabled = false; } }
 function openSettings() { document.getElementById('apiKey').value = settings.apiKey || ''; document.getElementById('proxyUrl').value = settings.proxyUrl || ''; document.getElementById('customName').value = getCurrentChat()?.customName || ''; document.getElementById('settingsModal').classList.add('show'); }
 function closeSettings() { document.getElementById('settingsModal')?.classList.remove('show'); }

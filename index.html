@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور تشات</title>
-  <link rel="stylesheet" href="style.css?v=67">
+  <link rel="stylesheet" href="style.css?v=68">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -45,7 +45,7 @@
 
     <div class="input-area">
       <button class="icon-btn" onclick="toggleEmojiPicker()" title="إيموجي">😊</button>
-      <button class="icon-btn" onclick="uploadImage()" title="صورة">📷</button>
+      <button class="icon-btn" onclick="generateImageInChat()" title="توليد صورة">📷</button>
       <textarea id="messageInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
       <button class="send-btn" id="sendBtn" onclick="doSend()">➤</button>
     </div>
@@ -114,6 +114,7 @@
       <h2>خيارات الرسالة</h2>
       <button onclick="msgAction('copy')">📋 نسخ</button>
       <button onclick="msgAction('reply')">↩️ رد</button>
+      <button onclick="msgAction('edit')">✏️ تعديل</button>
       <button onclick="msgAction('react')">❤️ تفاعل</button>
       <button onclick="msgAction('pin')">📌 تثبيت</button>
       <button onclick="msgAction('delete')" class="danger-btn">🗑️ حذف</button>
@@ -181,7 +182,7 @@
       navigator.serviceWorker.register('/sw.js');
     }
   </script>
-  <script src="images.js?v=67"></script>
-  <script src="script.js?v=67"></script>
+  <script src="images.js?v=68"></script>
+  <script src="script.js?v=68"></script>
 </body>
 </html>

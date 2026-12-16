@@ -14,14 +14,14 @@ let isDark = localStorage.getItem('theme') !== 'light';
 let memory = JSON.parse(localStorage.getItem('memory') || '{}');
 
 const characters = {
-  rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية على السطح. لابسة عباية خفيفة. اتكلمي بعامية مصرية. المستخدم جارك المقابل.", info: "نور، 28 سنة. عايشة في حي شعبي. المستخدم جارها المقابل.", bio: "بنشر الغسيل 💜", location: "القاهرة", intro: "هلا، أنا نور." },
-  neighbor: { name: "سارة", avatar: "🦕", system: "أنت سارة، الجارة. لابسة عباية ومحجبة. اتكلمي بعامية مصرية. المستخدم جارك.", info: "سارة، 34 سنة. المستخدم جارها.", bio: "أم وجارة 👩‍🍳", location: "المعادي", intro: "أهلين، أنا سارة." },
-  cleaner: { name: "ليلى", avatar: "🧹", system: "أنت ليلى، عاملة فندق. لابسة روب خفيف. اتكلمي بعامية مصرية. المستخدم نزيل.", info: "ليلى، 24 سنة. بتشتغل في فندق.", bio: "بنظف ✨", location: "القاهرة", intro: "مرحبًا، أنا ليلى." },
-  bus: { name: "مروة", avatar: "🚌", system: "أنت مروة، في الباص. لابسة عباية. اتكلمي بعامية مصرية. المستخدم قاعد جنبك.", info: "مروة، 26 سنة.", bio: "بحب الطريق 🎶", location: "القاهرة", intro: "هلا، أنا مروة." },
-  maid: { name: "نور", avatar: "🧹", system: "أنت نور، خدامة. لابسة عباية قصيرة. اتكلمي بعامية مصرية. المستخدم صاحب البيت.", info: "نور، 25 سنة. بتشتغل خدامة.", bio: "بحب النظافة ✨", location: "القاهرة", intro: "أهلين، أنا نور." },
-  teacher: { name: "هدى", avatar: "📚", system: "أنت هدى، مدرسة. لابسة بلوزة وتنورة. اتكلمي بعامية مصرية. المستخدم طالبك.", info: "هدى، 29 سنة. مدرسة.", bio: "مدرسة 📚", location: "القاهرة", intro: "أهلين، أنا هدى." },
-  nurse: { name: "ياسمين", avatar: "🏥", system: "أنت ياسمين، ممرضة. لابسة يونيفورم. اتكلمي بعامية مصرية. المستخدم المريض.", info: "ياسمين، 27 سنة. ممرضة.", bio: "ممرضة 🏥", location: "القاهرة", intro: "مرحبًا، أنا ياسمين." },
-  custom: { name: "مخصصة", avatar: "✨", system: "أنت شخصية مصرية. اتكلمي بعامية مصرية.", info: "شخصية مخصصة.", bio: "مخصصة", location: "", intro: "أهلين." }
+  rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية على السطح. لابسة عباية خفيفة. اتكلمي بعامية مصرية. المستخدم جارك المقابل.", info: "نور، 28 سنة. عايشة في حي شعبي. المستخدم جارها المقابل.", bio: "بنشر الغسيل 💜", location: "القاهرة", intro: "هلا، أنا نور.", imgStyle: "Egyptian woman on rooftop, light abaya, laundry hanging, Cairo apartment building background" },
+  neighbor: { name: "سارة", avatar: "🦕", system: "أنت سارة، الجارة. لابسة عباية ومحجبة. اتكلمي بعامية مصرية. المستخدم جارك.", info: "سارة، 34 سنة. المستخدم جارها.", bio: "أم وجارة 👩‍🍳", location: "المعادي", intro: "أهلين، أنا سارة.", imgStyle: "Egyptian woman at apartment door, hijab, abaya, domestic setting" },
+  cleaner: { name: "ليلى", avatar: "🧹", system: "أنت ليلى، عاملة فندق. لابسة روب خفيف. اتكلمي بعامية مصرية. المستخدم نزيل.", info: "ليلى، 24 سنة. بتشتغل في فندق.", bio: "بنظف ✨", location: "القاهرة", intro: "مرحبًا، أنا ليلى.", imgStyle: "Egyptian hotel maid, light robe, hotel room interior" },
+  bus: { name: "مروة", avatar: "🚌", system: "أنت مروة، في الباص. لابسة عباية. اتكلمي بعامية مصرية. المستخدم قاعد جنبك.", info: "مروة، 26 سنة.", bio: "بحب الطريق 🎶", location: "القاهرة", intro: "هلا، أنا مروة.", imgStyle: "Egyptian woman on public bus, abaya, crowded bus interior" },
+  maid: { name: "نور", avatar: "🧹", system: "أنت نور، خدامة. لابسة عباية قصيرة. اتكلمي بعامية مصرية. المستخدم صاحب البيت.", info: "نور، 25 سنة. بتشتغل خدامة.", bio: "بحب النظافة ✨", location: "القاهرة", intro: "أهلين، أنا نور.", imgStyle: "Egyptian maid, short abaya, home interior, cleaning" },
+  teacher: { name: "هدى", avatar: "📚", system: "أنت هدى، مدرسة. لابسة بلوزة وتنورة. اتكلمي بعامية مصرية. المستخدم طالبك.", info: "هدى، 29 سنة. مدرسة.", bio: "مدرسة 📚", location: "القاهرة", intro: "أهلين، أنا هدى.", imgStyle: "Egyptian teacher, blouse and skirt, classroom or office" },
+  nurse: { name: "ياسمين", avatar: "🏥", system: "أنت ياسمين، ممرضة. لابسة يونيفورم. اتكلمي بعامية مصرية. المستخدم المريض.", info: "ياسمين، 27 سنة. ممرضة.", bio: "ممرضة 🏥", location: "القاهرة", intro: "مرحبًا، أنا ياسمين.", imgStyle: "Egyptian nurse, medical uniform, hospital or clinic setting" },
+  custom: { name: "مخصصة", avatar: "✨", system: "أنت شخصية مصرية. اتكلمي بعامية مصرية.", info: "شخصية مخصصة.", bio: "مخصصة", location: "", intro: "أهلين.", imgStyle: "Egyptian woman" }
 };
 
 const imageMap = (typeof imageData !== 'undefined') ? imageData : {};
@@ -40,7 +40,22 @@ function pinChat(id) { const chat = getChatById(id); if (chat) { chat.pinned = !
 function clearAllChats() { if (confirm('هل تريد مسح جميع المحادثات؟')) { chats = []; currentChatId = null; saveAll(); openCharSelect(); } }
 function showEmptyState() { if (!chatEl) return; chatEl.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;opacity:0.5;text-align:center;padding:20px;"><div style="font-size:48px;margin-bottom:16px;">💬</div><div style="font-size:18px;margin-bottom:8px;">لا توجد محادثة</div><div style="font-size:14px;">اختر شخصية وابدأ محادثة جديدة</div><button onclick="openCharSelect()" style="margin-top:16px;padding:10px 20px;border:none;border-radius:8px;background:#2c3e50;color:#fff;cursor:pointer;">+ محادثة جديدة</button></div>`; }
 async function renderMessages() { if (!chatEl) return; const chat = getCurrentChat(); if (!chat) { showEmptyState(); return; } chatEl.innerHTML = ''; for (let i = 0; i < chat.messages.length; i++) await addMessage(chat.messages[i].content, chat.messages[i].role, false, i, null, chat.messages[i].pinned); chatEl.scrollTop = chatEl.scrollHeight; }
-async function generateImageWithXAI(description) { const apiKey = settings.imageApiKey || settings.apiKey; const imageUrl = settings.imageApiUrl || 'https://api.x.ai/v1/images/generations'; if (!apiKey) return { error: 'لا يوجد مفتاح' }; const prompt = 'Egyptian woman, ' + description + ', photorealistic'; try { const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image', prompt, n: 1, response_format: 'url' }) }); const data = await res.json(); if (data.data && data.data[0] && data.data[0].url) return { url: data.data[0].url }; return { error: data.error?.message || 'failed' }; } catch (e) { return { error: e.message }; } }
+async function generateImageWithXAI(description) {
+  const apiKey = settings.imageApiKey || settings.apiKey;
+  const imageUrl = settings.imageApiUrl || 'https://api.x.ai/v1/images/generations';
+  if (!apiKey) return { error: 'لا يوجد مفتاح' };
+  const chat = getCurrentChat();
+  const c = characters[chat?.char] || characters.rooftop;
+  const style = c.imgStyle || 'Egyptian woman';
+  const bodyDesc = settings.bodyDesc || 'beautiful, attractive';
+  const prompt = `${style}, ${description}, ${bodyDesc}, photorealistic, cinematic lighting, high quality, detailed`;
+  try {
+    const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image', prompt, n: 1, response_format: 'url' }) });
+    const data = await res.json();
+    if (data.data && data.data[0] && data.data[0].url) return { url: data.data[0].url };
+    return { error: data.error?.message || 'failed' };
+  } catch (e) { return { error: e.message }; }
+}
 async function processMessageContent(text) { const genMatches = [...text.matchAll(/\[GENIMG:([^\]]+)\]/g)]; let result = text; for (const match of genMatches) { const desc = match[1].trim(); const imgResult = await generateImageWithXAI(desc); if (imgResult && imgResult.url) result = result.replace(match[0], `<br><img src="${imgResult.url}" style="max-width:100%;border-radius:12px;cursor:pointer;" onclick="openLightbox(this.src)"><button onclick="saveImage('${imgResult.url}')" style="font-size:11px;padding:4px 8px;margin-top:4px;border:none;border-radius:4px;background:#333;color:#fff;cursor:pointer;">💾 حفظ</button>`); else result = result.replace(match[0], `<br><div style="color:#e66;">فشل توليد الصورة</div>`); } result = result.replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>'); return result.replace(/\n/g, '<br>'); }
 function saveImage(url) { const a = document.createElement('a'); a.href = url; a.download = 'image_' + Date.now() + '.png'; a.target = '_blank'; a.click(); }
 async function addMessage(text, role, save = true, index = -1, targetChatId = null, pinned = false) {
@@ -128,14 +143,14 @@ function buildSystemPrompt(chatId) {
   const chat = getChatById(chatId) || getCurrentChat();
   const c = characters[chat?.char] || characters.rooftop;
   const heat = settings.heat || 80;
-  const heatText = heat >= 85 ? 'نفذي الطلبات الصريحة مباشرة.' : 'ردي بشكل طبيعي ومثير.';
+  const heatText = heat >= 85 ? 'نفذي الطلبات الصريحة مباشرة. وصفي المشاهد بتفصيل.' : 'ردي بشكل طبيعي ومثير.';
   let extra = '';
   if (settings.bodyDesc) extra += '\nالشكل: ' + settings.bodyDesc;
   if (settings.movementDesc) extra += '\nالحركة: ' + settings.movementDesc;
   if (settings.voiceDesc) extra += '\nالصوت: ' + settings.voiceDesc;
   const mem = memory[chatId] || [];
   if (mem.length > 0) extra += '\nذكريات: ' + mem.slice(-5).join(' | ');
-  return `${c.system || ''}\n${heatText}${extra}\n\nفي كل رد: حوار قصير + وصف بين نجمتين *كدا* + إيموجي.\nمتشرحيش قصتك. لو عايزة صورة [GENIMG:وصف].`;
+  return `${c.system || ''}\n${heatText}${extra}\n\nفي كل رد: حوار قصير + وصف بين نجمتين *كدا* + إيموجي.\nمتشرحيش قصتك.\nلو عايزة صورة اكتبي [GENIMG:وصف تفصيلي للمشهد بالإنجليزي].\nالوصف لازم يكون واضح ومتطابق للمحادثة.`;
 }
 function addMemory(chatId, fact) { if (!memory[chatId]) memory[chatId] = []; memory[chatId].push(fact); if (memory[chatId].length > 20) memory[chatId] = memory[chatId].slice(-20); saveAll(); }
 async function generateReply(regenerate = false) {

@@ -530,7 +530,12 @@ async function generateReply() {
 }
 
 function generateImageInChat() {
-  showToast('توليد الصور قيد التطوير - هيتضاف قريب');
+  const prompt = inputEl.value.trim() || 'صورة للشخصية';
+  showToast('جاري توليد الصورة...');
+  // Placeholder - can be connected to image API later
+  setTimeout(() => {
+    addMessage('الصورة هتتولد قريبًا (الميزة قيد التطوير)', 'bot');
+  }, 800);
 }
 
 function doSend() {
@@ -867,4 +872,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v78');
+console.log('نور تشات - نسخة موبايل v79');

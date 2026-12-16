@@ -3,6 +3,7 @@ const inputEl = document.getElementById('messageInput');
 const sendBtn = document.getElementById('sendBtn');
 const chatListEl = document.getElementById('chatList');
 const sidebar = document.getElementById('sidebar');
+const scrollBtn = document.getElementById('scrollBtn');
 
 let chats = JSON.parse(localStorage.getItem('chats') || '[]');
 let currentChatId = localStorage.getItem('currentChatId') || null;
@@ -12,7 +13,6 @@ let isGenerating = false;
 let isDark = localStorage.getItem('theme') !== 'light';
 let fontSize = settings.fontSize || 15;
 let soundEnabled = settings.sound !== false;
-let focusMode = false;
 
 const characters = {
   rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة.", bio: "بنشر الغسيل 💜", intro: "هلا، أنا نور." },
@@ -23,6 +23,8 @@ const characters = {
   teacher: { name: "هدى", avatar: "📚", system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. اتكلمي بعامية مصرية طبيعية.", info: "هدى، 29 سنة.", bio: "مدرسة 📚", intro: "أهلين، أنا هدى." },
   nurse: { name: "ياسمين", avatar: "🏥", system: "أنت ياسمين، ممرضة مصرية 27 سنة. لابسة يونيفورم طبي. اتكلمي بعامية مصرية طبيعية.", info: "ياسمين، 27 سنة.", bio: "ممرضة 🏥", intro: "مرحبًا، أنا ياسمين." }
 };
+
+const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','😡','😱','😭','😈','💖','💗','💕','💋','👍','👎','👌','🙏','👏','💯','🔥','✨','💫','🎉','🌟','🌈','🌸','❤️','💙','💜','🖤','🤍'];
 
 function saveAll() {
   localStorage.setItem('chats', JSON.stringify(chats));
@@ -35,13 +37,37 @@ function getCurrentChat() {
   return chats.find(c => c.id === currentChatId);
 }
 
+function formatTime(date) {
+  return new Date(date).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+}
+
+function getDateLabel(ts) {
+  const d = new Date(ts);
+  const today = new Date();
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (d.toDateString() === today.toDateString()) return 'اليوم';
+  if (d.toDateString() === yesterday.toDateString()) return 'أمس';
+  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+}
+
 function renderChatList() {
   if (!chatListEl) return;
   chatListEl.innerHTML = '';
   chats.forEach(chat => {
+    const last = chat.messages?.[chat.messages.length - 1];
+    const preview = last ? last.content.slice(0, 40) : 'محادثة جديدة';
+    const unread = chat.unread || 0;
     const div = document.createElement('div');
     div.className = 'chat-item' + (chat.id === currentChatId ? ' active' : '');
-    div.innerHTML = `<span>${chat.title || 'محادثة'}</span><span class="delete" onclick="event.stopPropagation(); deleteChat('${chat.id}')">×</span>`;
+    div.innerHTML = `
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:600;">${chat.title || 'محادثة'}</div>
+        <div class="preview">${preview}</div>
+      </div>
+      ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}
+      <span class="delete" onclick="event.stopPropagation(); if(confirm('حذف المحادثة؟')) deleteChat('${chat.id}')">×</span>
+    `;
     div.onclick = () => openChat(chat.id);
     chatListEl.appendChild(div);
   });
@@ -49,6 +75,8 @@ function renderChatList() {
 
 function openChat(id) {
   currentChatId = id;
+  const chat = getCurrentChat();
+  if (chat) chat.unread = 0;
   saveAll();
   renderChatList();
   renderMessages();
@@ -65,30 +93,44 @@ function deleteChat(id) {
 }
 
 function showEmptyState() {
-  if (chatEl) chatEl.innerHTML = '<div style="text-align:center;margin-top:40%;opacity:0.5;">اختر شخصية لبدء المحادثة</div>';
+  if (chatEl) chatEl.innerHTML = '<div class="empty-state">اختار شخصية من القائمة<br>وابدأ محادثة جديدة 💜</div>';
 }
 
 function renderMessages() {
   const chat = getCurrentChat();
   if (!chatEl || !chat) return;
   chatEl.innerHTML = '';
+  let lastDate = '';
   (chat.messages || []).forEach((m, i) => {
+    const ts = m.ts || Date.now();
+    const dateLabel = getDateLabel(ts);
+    if (dateLabel !== lastDate) {
+      const sep = document.createElement('div');
+      sep.className = 'date-separator';
+      sep.textContent = dateLabel;
+      chatEl.appendChild(sep);
+      lastDate = dateLabel;
+    }
     const div = document.createElement('div');
     div.className = `message ${m.role}`;
     div.style.fontSize = fontSize + 'px';
     const content = (m.content || '').replace(/\n/g, '<br>').replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');
-    div.innerHTML = `<div class="msg-content">${content}</div><div class="time">${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>`;
+    const time = formatTime(ts);
+    const status = m.role === 'user' ? '<span class="status">✓✓</span>' : '';
+    div.innerHTML = `<div class="msg-content">${content}</div><div class="time">${time} ${status}</div>`;
     chatEl.appendChild(div);
   });
   chatEl.scrollTop = chatEl.scrollHeight;
+  updateScrollBtn();
 }
 
 function addMessage(text, role) {
   const chat = getCurrentChat();
   if (!chat) return;
   if (!chat.messages) chat.messages = [];
-  chat.messages.push({ role, content: text });
+  chat.messages.push({ role, content: text, ts: Date.now() });
   if (chat.messages.length === 1) chat.title = text.slice(0, 30);
+  if (role === 'bot' && document.hidden) chat.unread = (chat.unread || 0) + 1;
   saveAll();
   renderMessages();
   renderChatList();
@@ -181,7 +223,7 @@ function closeCharSelect() {
 function startNewChat() {
   const id = Date.now().toString();
   const char = characters[selectedChar] || characters.rooftop;
-  chats.unshift({ id, char: selectedChar, title: char.name, messages: [], customName: '' });
+  chats.unshift({ id, char: selectedChar, title: char.name, messages: [], customName: '', unread: 0 });
   currentChatId = id;
   saveAll();
   closeCharSelect();
@@ -196,6 +238,10 @@ function openSettings() {
   if (el) el.value = settings.apiKey || '';
   const p = document.getElementById('proxyUrl');
   if (p) p.value = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
+  const h = document.getElementById('heatSlider');
+  if (h) h.value = settings.heat || 80;
+  const t = document.getElementById('tempSlider');
+  if (t) t.value = settings.temperature || 0.9;
   document.getElementById('settingsModal')?.classList.add('show');
 }
 
@@ -212,7 +258,6 @@ function saveSettings() {
   if (h) settings.heat = parseInt(h.value) || 80;
   const t = document.getElementById('tempSlider');
   if (t) settings.temperature = parseFloat(t.value) || 0.85;
-  settings.char = selectedChar;
   saveAll();
   closeSettings();
   alert('تم الحفظ');
@@ -224,13 +269,23 @@ function toggleTheme() {
   document.body.classList.toggle('light', !isDark);
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
 }
-function toggleSound() { soundEnabled = !soundEnabled; settings.sound = soundEnabled; saveAll(); }
-function toggleFocusMode() { focusMode = !focusMode; alert(focusMode ? 'وضع التركيز شغال' : 'وضع التركيز مقفول'); }
-function searchInChat() { alert('البحث قيد التطوير'); }
-function showGallery() { alert('المعرض قيد التطوير'); }
-function regenerateLast() { generateReply(); }
-function openCharSettings() { alert('إعدادات الشخصية قيد التطوير'); }
-function toggleEmojiPicker() { alert('الإيموجي قيد التطوير'); }
+function toggleEmojiPicker() {
+  const modal = document.getElementById('emojiModal');
+  const grid = document.getElementById('emojiGrid');
+  if (!modal || !grid) return;
+  grid.innerHTML = '';
+  emojis.forEach(e => {
+    const btn = document.createElement('button');
+    btn.textContent = e;
+    btn.onclick = () => {
+      inputEl.value += e;
+      modal.classList.remove('show');
+      inputEl.focus();
+    };
+    grid.appendChild(btn);
+  });
+  modal.classList.add('show');
+}
 function uploadImage() { alert('إرسال الصور قيد التطوير'); }
 function changeFontSize(delta) {
   fontSize = Math.max(12, Math.min(22, fontSize + delta));
@@ -238,29 +293,25 @@ function changeFontSize(delta) {
   saveAll();
   renderMessages();
 }
-function exportChat() { alert('التصدير قيد التطوير'); }
-function exportJSON() { alert('التصدير قيد التطوير'); }
-function printChat() { window.print(); }
 function scrollToBottom() { if (chatEl) chatEl.scrollTop = chatEl.scrollHeight; }
-
+function updateScrollBtn() {
+  if (!scrollBtn || !chatEl) return;
+  const nearBottom = chatEl.scrollHeight - chatEl.scrollTop - chatEl.clientHeight < 120;
+  scrollBtn.style.display = nearBottom ? 'none' : 'block';
+}
+function regenerateLast() { generateReply(); }
 function runDiagnostics() {
   const results = [];
   results.push(settings.apiKey ? '✅ مفتاح API موجود' : '❌ مفتاح API مفقود');
   results.push(settings.proxyUrl ? '✅ رابط API موجود' : '❌ رابط API مفقود');
   results.push(navigator.onLine ? '✅ الإنترنت متصل' : '❌ لا يوجد إنترنت');
-  results.push(localStorage ? '✅ localStorage يعمل' : '❌ localStorage لا يعمل');
-  try { JSON.parse(localStorage.getItem('chats') || '[]'); results.push('✅ البيانات سليمة'); } catch(e) { results.push('❌ البيانات تالفة'); }
   results.push('📊 عدد المحادثات: ' + chats.length);
   results.push('📊 إجمالي الرسائل: ' + chats.reduce((a, c) => a + (c.messages?.length || 0), 0));
-  results.push('🔊 الصوت: ' + (soundEnabled ? 'شغال' : 'مقفول'));
   results.push('🌙 الوضع: ' + (isDark ? 'ليلي' : 'نهاري'));
   results.push('🔤 حجم الخط: ' + fontSize);
-  results.push('🔔 الإشعارات: ' + (Notification.permission === 'granted' ? 'مسموح' : Notification.permission === 'denied' ? 'مرفوض' : 'لم يُطلب'));
   results.push('📱 الشاشة: ' + window.innerWidth + 'x' + window.innerHeight);
-  results.push('🌐 المتصفح: ' + navigator.userAgent.slice(0, 50));
   alert('نتائج الفحص:\n\n' + results.join('\n'));
 }
-
 function clearAllChats() {
   if (confirm('مسح جميع المحادثات؟')) {
     chats = [];
@@ -270,7 +321,6 @@ function clearAllChats() {
     showEmptyState();
   }
 }
-
 function backupData() {
   const data = { chats, settings };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -279,7 +329,6 @@ function backupData() {
   a.download = 'noor-backup.json';
   a.click();
 }
-
 function restoreData() {
   const input = document.createElement('input');
   input.type = 'file';
@@ -303,13 +352,16 @@ function restoreData() {
   };
   input.click();
 }
+function toggleMoreMenu() {
+  alert('المزيد: بحث، معرض، صوت، إعدادات الشخصية، تركيز، ثيم، إعادة توليد');
+}
 
 // Init
 document.body.classList.toggle('light', !isDark);
 if (sendBtn) sendBtn.onclick = () => {
   const text = inputEl.value.trim();
   if (!text || isGenerating) return;
-  if (!currentChatId) { alert('اختر شخصية أولاً'); openCharSelect(); return; }
+  if (!currentChatId) { openCharSelect(); return; }
   addMessage(text, 'user');
   inputEl.value = '';
   generateReply();
@@ -318,7 +370,14 @@ if (inputEl) {
   inputEl.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendBtn.click(); }
   });
+  inputEl.addEventListener('input', () => {
+    inputEl.style.height = 'auto';
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
+  });
+}
+if (chatEl) {
+  chatEl.addEventListener('scroll', updateScrollBtn);
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); } else { showEmptyState(); }
-console.log('نور تشات جاهز - نسخة مستقرة');
+console.log('نور تشات - نسخة موبايل محسنة');

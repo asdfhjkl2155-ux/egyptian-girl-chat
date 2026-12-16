@@ -8,9 +8,22 @@ const quickRepliesEl = document.getElementById('quickReplies');
 const pinnedBar = document.getElementById('pinnedBar');
 const replyBar = document.getElementById('replyBar');
 
-let chats = JSON.parse(localStorage.getItem('chats') || '[]');
+let chats = [];
+try {
+  chats = JSON.parse(localStorage.getItem('chats') || '[]');
+  if (!Array.isArray(chats)) chats = [];
+} catch (e) {
+  console.error('Failed to load chats', e);
+  chats = [];
+}
+
 let currentChatId = localStorage.getItem('currentChatId') || null;
-let settings = JSON.parse(localStorage.getItem('settings') || '{}');
+let settings = {};
+try {
+  settings = JSON.parse(localStorage.getItem('settings') || '{}');
+} catch (e) {
+  settings = {};
+}
 let selectedChar = settings.char || 'rooftop';
 let isGenerating = false;
 let isDark = localStorage.getItem('theme') !== 'light';
@@ -19,8 +32,18 @@ let soundEnabled = settings.sound !== false;
 let focusMode = false;
 let replyTo = null;
 let currentMsgIndex = null;
-let drafts = JSON.parse(localStorage.getItem('drafts') || '{}');
-let charSettings = JSON.parse(localStorage.getItem('charSettings') || '{}');
+let drafts = {};
+try {
+  drafts = JSON.parse(localStorage.getItem('drafts') || '{}');
+} catch (e) {
+  drafts = {};
+}
+let charSettings = {};
+try {
+  charSettings = JSON.parse(localStorage.getItem('charSettings') || '{}');
+} catch (e) {
+  charSettings = {};
+}
 
 const characters = {
   rooftop: { name: "نور", age: 28, avatar: "👩", image: imageData?.rooftop || '', system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة. بتحب تنشر الغسيل على السطح.", bio: "بنشر الغسيل 💜", tags: ["لطيفة", "جار", "عبية"], intro: "هلا، أنا نور." },
@@ -87,12 +110,16 @@ function renderRooms() {
 }
 
 function saveAll() {
-  localStorage.setItem('chats', JSON.stringify(chats));
-  localStorage.setItem('currentChatId', currentChatId || '');
-  localStorage.setItem('settings', JSON.stringify(settings));
-  localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  localStorage.setItem('drafts', JSON.stringify(drafts));
-  localStorage.setItem('charSettings', JSON.stringify(charSettings));
+  try {
+    localStorage.setItem('chats', JSON.stringify(chats));
+    localStorage.setItem('currentChatId', currentChatId || '');
+    localStorage.setItem('settings', JSON.stringify(settings));
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    localStorage.setItem('drafts', JSON.stringify(drafts));
+    localStorage.setItem('charSettings', JSON.stringify(charSettings));
+  } catch (e) {
+    console.error('Failed to save', e);
+  }
 }
 
 function getCurrentChat() {
@@ -771,4 +798,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v74');
+console.log('نور تشات - نسخة موبايل v75');

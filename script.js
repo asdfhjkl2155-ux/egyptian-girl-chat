@@ -65,6 +65,22 @@ function getDateLabel(ts) {
   return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
 }
 
+function processContent(text) {
+  let content = (text || '').replace(/\n/g, '<br>').replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');
+  // Better image rendering
+  content = content.replace(/(https?:\/\/[^\s]+\.(?:jpg|jpeg|png|gif|webp))/gi, '<img src="$1" class="chat-image" onclick="openImage(this.src)">');
+  content = content.replace(/(https?:\/\/i\.imgur\.com\/[^\s]+)/gi, '<img src="$1" class="chat-image" onclick="openImage(this.src)">');
+  return content;
+}
+
+function openImage(src) {
+  const modal = document.createElement('div');
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:300;display:flex;align-items:center;justify-content:center;';
+  modal.innerHTML = `<img src="${src}" style="max-width:95%;max-height:95%;border-radius:8px;">`;
+  modal.onclick = () => modal.remove();
+  document.body.appendChild(modal);
+}
+
 function renderChatList() {
   if (!chatListEl) return;
   chatListEl.innerHTML = '';
@@ -145,7 +161,7 @@ function renderMessages() {
     const div = document.createElement('div');
     div.className = `message ${m.role}`;
     div.style.fontSize = fontSize + 'px';
-    let content = (m.content || '').replace(/\n/g, '<br>').replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>');
+    let content = processContent(m.content);
     if (m.replyTo) {
       content = `<div class="reply-preview">${m.replyTo.slice(0,50)}...</div>` + content;
     }
@@ -526,4 +542,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v60');
+console.log('نور تشات - نسخة موبايل v61');

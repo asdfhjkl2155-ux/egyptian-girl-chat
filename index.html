@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="نور">
-  <link rel="manifest" href="manifest.json?v=76">
+  <link rel="manifest" href="manifest.json?v=77">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور</title>
-  <link rel="stylesheet" href="style.css?v=76">
+  <link rel="stylesheet" href="style.css?v=77">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -80,6 +80,7 @@
         </div>
       </div>
       <div class="profile-content">
+        <div id="statsBox"></div>
         <button onclick="openSettings()">⚙ الإعدادات</button>
         <button onclick="backupData()">💾 نسخة احتياطية</button>
         <button onclick="restoreData()">📥 استرجاع</button>
@@ -226,10 +227,10 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js?v=76');
+      navigator.serviceWorker.register('/sw.js?v=77');
     }
   </script>
-  <script src="images.js?v=76"></script>
-  <script src="script.js?v=76"></script>
+  <script src="images.js?v=77"></script>
+  <script src="script.js?v=77"></script>
 </body>
 </html>

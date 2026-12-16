@@ -110,7 +110,7 @@ function renderRooms() {
   const list = document.getElementById('roomsList');
   if (!list) return;
   list.innerHTML = rooms.map(r => `
-    <div style="padding:14px;border-bottom:1px solid #2a2a3a;margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,0.05);">
+    <div style="padding:14px;border-bottom:1px solid #1e2a35;margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,0.05);">
       <div style="font-weight:600;font-size:16px;">${r.name}</div>
       <div style="font-size:13px;opacity:0.7;margin-top:4px;">متصل ${r.online} • عضو ${r.members}</div>
     </div>
@@ -879,4 +879,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v83');
+console.log('نور تشات - نسخة موبايل v86');

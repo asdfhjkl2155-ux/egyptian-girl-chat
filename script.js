@@ -344,11 +344,42 @@ function openProfile() {
   const tags = (char.tags || []).map(t => `<span class="tag">${t}</span>`).join(' ');
   document.getElementById('profileInfo').innerHTML = `
     ${img}
-    <p style="text-align:center;margin:8px 0;"><strong>${char.age || ''} سنة</strong></p>
+    <p style="text-align:center;margin:8px 0;"><strong>${char.age || ''} سنة</strong> • حاضرة</p>
     <div style="text-align:center;margin:8px 0;">${tags}</div>
     <p>${char.info || char.bio}</p>
   `;
   document.getElementById('profileModal').classList.add('show');
+}
+
+function openDiscover() {
+  const modal = document.getElementById('discoverModal');
+  const grid = document.getElementById('discoverGrid');
+  if (!modal || !grid) return;
+  grid.innerHTML = '';
+  Object.keys(characters).forEach(key => {
+    const c = characters[key];
+    const card = document.createElement('div');
+    card.className = 'char-card';
+    const avatarHtml = c.image 
+      ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>`
+      : `<div class="avatar">${c.avatar}</div>`;
+    const tags = (c.tags || []).slice(0,2).map(t => `<span class="tag-small">${t}</span>`).join('');
+    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div><div class="char-bio">${c.age} سنة</div><div>${tags}</div>`;
+    card.onclick = () => {
+      selectedChar = key;
+      document.getElementById('discoverModal').classList.remove('show');
+      openCharSelect();
+      // auto select
+      setTimeout(() => {
+        document.querySelectorAll('.char-card').forEach(el => el.classList.remove('selected'));
+        const cards = document.querySelectorAll('#charGrid .char-card');
+        const idx = Object.keys(characters).indexOf(key);
+        if (cards[idx]) cards[idx].classList.add('selected');
+      }, 100);
+    };
+    grid.appendChild(card);
+  });
+  modal.classList.add('show');
 }
 
 function buildSystemPrompt() {
@@ -376,6 +407,8 @@ async function generateReply() {
   const proxyUrl = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
   if (!apiKey) { showToast('أدخل مفتاح API في الإعدادات'); openSettings(); return; }
   isGenerating = true;
+  const statusEl = document.getElementById('charStatus');
+  if (statusEl) statusEl.textContent = 'بتكتب...';
   const loading = document.createElement('div');
   loading.className = 'typing-indicator';
   loading.innerHTML = '<span></span><span></span><span></span>';
@@ -392,6 +425,7 @@ async function generateReply() {
     });
     const data = await res.json();
     if (loading.parentNode) loading.remove();
+    if (statusEl) statusEl.textContent = 'متصل';
     if (data.choices && data.choices[0] && data.choices[0].message) {
       addMessage(data.choices[0].message.content.trim(), 'bot');
     } else if (data.error) {
@@ -401,6 +435,7 @@ async function generateReply() {
     }
   } catch (e) {
     if (loading.parentNode) loading.remove();
+    if (statusEl) statusEl.textContent = 'متصل';
     addMessage('خطأ في الاتصال: ' + e.message, 'bot');
   } finally {
     isGenerating = false;
@@ -701,4 +736,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v68');
+console.log('نور تشات - نسخة موبايل v69');

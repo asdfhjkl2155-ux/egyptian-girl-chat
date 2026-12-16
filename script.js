@@ -37,10 +37,10 @@ function switchChat(id) { currentChatId = id; saveAll(); renderChatList(); rende
 function deleteChat(id, e) { e.stopPropagation(); chats = chats.filter(c => c.id !== id); if (currentChatId === id) currentChatId = chats[0]?.id || null; saveAll(); renderChatList(); renderMessages(); }
 function archiveChat(id) { const chat = getChatById(id); if (chat) { chat.archived = !chat.archived; saveAll(); renderChatList(); } }
 function pinChat(id) { const chat = getChatById(id); if (chat) { chat.pinned = !chat.pinned; saveAll(); renderChatList(); } }
-function clearAllChats() { if (confirm('مسح كل المحادثات؟')) { chats = []; currentChatId = null; saveAll(); openCharSelect(); } }
-function showEmptyState() { if (!chatEl) return; chatEl.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;opacity:0.5;text-align:center;padding:20px;"><div style="font-size:48px;margin-bottom:16px;">💬</div><div style="font-size:18px;margin-bottom:8px;">مفيش محادثة</div><div style="font-size:14px;">اختر شخصية وابدأ محادثة جديدة</div><button onclick="openCharSelect()" style="margin-top:16px;padding:10px 20px;border:none;border-radius:8px;background:#2c3e50;color:#fff;cursor:pointer;">+ محادثة جديدة</button></div>`; }
+function clearAllChats() { if (confirm('هل تريد مسح جميع المحادثات؟')) { chats = []; currentChatId = null; saveAll(); openCharSelect(); } }
+function showEmptyState() { if (!chatEl) return; chatEl.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;opacity:0.5;text-align:center;padding:20px;"><div style="font-size:48px;margin-bottom:16px;">💬</div><div style="font-size:18px;margin-bottom:8px;">لا توجد محادثة</div><div style="font-size:14px;">اختر شخصية وابدأ محادثة جديدة</div><button onclick="openCharSelect()" style="margin-top:16px;padding:10px 20px;border:none;border-radius:8px;background:#2c3e50;color:#fff;cursor:pointer;">+ محادثة جديدة</button></div>`; }
 async function renderMessages() { if (!chatEl) return; const chat = getCurrentChat(); if (!chat) { showEmptyState(); return; } chatEl.innerHTML = ''; for (let i = 0; i < chat.messages.length; i++) await addMessage(chat.messages[i].content, chat.messages[i].role, false, i, null, chat.messages[i].pinned); chatEl.scrollTop = chatEl.scrollHeight; }
-async function generateImageWithXAI(description) { const apiKey = settings.imageApiKey || settings.apiKey; const imageUrl = settings.imageApiUrl || 'https://api.x.ai/v1/images/generations'; if (!apiKey) return { error: 'مفيش مفتاح' }; const prompt = 'Egyptian woman, ' + description + ', photorealistic'; try { const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image', prompt, n: 1, response_format: 'url' }) }); const data = await res.json(); if (data.data && data.data[0] && data.data[0].url) return { url: data.data[0].url }; return { error: data.error?.message || 'failed' }; } catch (e) { return { error: e.message }; } }
+async function generateImageWithXAI(description) { const apiKey = settings.imageApiKey || settings.apiKey; const imageUrl = settings.imageApiUrl || 'https://api.x.ai/v1/images/generations'; if (!apiKey) return { error: 'لا يوجد مفتاح' }; const prompt = 'Egyptian woman, ' + description + ', photorealistic'; try { const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image', prompt, n: 1, response_format: 'url' }) }); const data = await res.json(); if (data.data && data.data[0] && data.data[0].url) return { url: data.data[0].url }; return { error: data.error?.message || 'failed' }; } catch (e) { return { error: e.message }; } }
 async function processMessageContent(text) { const genMatches = [...text.matchAll(/\[GENIMG:([^\]]+)\]/g)]; let result = text; for (const match of genMatches) { const desc = match[1].trim(); const imgResult = await generateImageWithXAI(desc); if (imgResult && imgResult.url) result = result.replace(match[0], `<br><img src="${imgResult.url}" style="max-width:100%;border-radius:12px;cursor:pointer;" onclick="openLightbox(this.src)"><button onclick="saveImage('${imgResult.url}')" style="font-size:11px;padding:4px 8px;margin-top:4px;border:none;border-radius:4px;background:#333;color:#fff;cursor:pointer;">💾 حفظ</button>`); else result = result.replace(match[0], `<br><div style="color:#e66;">فشل توليد الصورة</div>`); } result = result.replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>'); return result.replace(/\n/g, '<br>'); }
 function saveImage(url) { const a = document.createElement('a'); a.href = url; a.download = 'image_' + Date.now() + '.png'; a.target = '_blank'; a.click(); }
 async function addMessage(text, role, save = true, index = -1, targetChatId = null, pinned = false) {
@@ -60,7 +60,7 @@ async function addMessage(text, role, save = true, index = -1, targetChatId = nu
   }
   if (save) { const chat = getChatById(chatId); if (chat) { chat.messages.push({ role, content: text, pinned: false }); if (chat.messages.length === 1) chat.title = chat.customName || text.slice(0, 30); saveAll(); renderChatList(); } }
 }
-function editMessage(index) { const chat = getCurrentChat(); if (chat && chat.messages[index]) { const newText = prompt('عدل الرسالة:', chat.messages[index].content); if (newText !== null && newText.trim()) { chat.messages[index].content = newText.trim(); chat.messages[index].edited = true; saveAll(); renderMessages(); } } }
+function editMessage(index) { const chat = getCurrentChat(); if (chat && chat.messages[index]) { const newText = prompt('عدّل الرسالة:', chat.messages[index].content); if (newText !== null && newText.trim()) { chat.messages[index].content = newText.trim(); chat.messages[index].edited = true; saveAll(); renderMessages(); } } }
 function replyToMessage(index) { const chat = getCurrentChat(); if (chat && chat.messages[index]) { replyTo = chat.messages[index].content.slice(0, 50); inputEl.placeholder = 'رد على: ' + replyTo + '...'; inputEl.focus(); } }
 function pinMessage(index) { const chat = getCurrentChat(); if (chat && chat.messages[index]) { chat.messages[index].pinned = !chat.messages[index].pinned; saveAll(); renderMessages(); } }
 function copyMessage(btn) { const t = btn.closest('.message')?.querySelector('.msg-content')?.innerText || ''; navigator.clipboard.writeText(t); btn.textContent = '✓'; setTimeout(() => btn.textContent = '📋', 1000); }
@@ -71,7 +71,7 @@ function searchInChat() {
     modal = document.createElement('div');
     modal.id = 'searchModal';
     modal.className = 'modal';
-    modal.innerHTML = `<div class="modal-content" style="max-width:400px;"><h2>بحث</h2><input type="text" id="searchInput" placeholder="اكتب كلمة البحث..." onkeypress="if(event.key==='Enter')doSearch()"><label style="margin-top:8px;"><input type="checkbox" id="searchAll"> بحث في كل المحادثات</label><div id="searchResults" style="margin-top:12px;max-height:200px;overflow-y:auto;"></div><div style="margin-top:12px;"><button onclick="doSearch()">بحث</button><button class="close-btn" onclick="document.getElementById('searchModal').classList.remove('show')">إلغاء</button></div></div>`;
+    modal.innerHTML = `<div class="modal-content" style="max-width:400px;"><h2>بحث</h2><input type="text" id="searchInput" placeholder="اكتب كلمة البحث..." onkeypress="if(event.key==='Enter')doSearch()"><label style="margin-top:8px;"><input type="checkbox" id="searchAll"> بحث في جميع المحادثات</label><div id="searchResults" style="margin-top:12px;max-height:200px;overflow-y:auto;"></div><div style="margin-top:12px;"><button onclick="doSearch()">بحث</button><button class="close-btn" onclick="document.getElementById('searchModal').classList.remove('show')">إلغاء</button></div></div>`;
     document.body.appendChild(modal);
   }
   modal.classList.add('show');
@@ -89,7 +89,7 @@ function doSearch() {
     const chat = getCurrentChat();
     if (chat) chat.messages.forEach((m, i) => { if (m.content.toLowerCase().includes(q.toLowerCase())) results.push({ chatId: chat.id, chatTitle: chat.title, index: i, preview: m.content.slice(0, 60) }); });
   }
-  if (results.length === 0) { resultsEl.innerHTML = '<div style="opacity:0.6;padding:8px;">مفيش نتائج</div>'; return; }
+  if (results.length === 0) { resultsEl.innerHTML = '<div style="opacity:0.6;padding:8px;">لا توجد نتائج</div>'; return; }
   resultsEl.innerHTML = results.map(r => `<div style="padding:8px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.1);" onclick="goToResult('${r.chatId}', ${r.index})"><div style="font-size:11px;opacity:0.5;">${r.chatTitle}</div>${r.preview}...</div>`).join('');
 }
 function goToResult(chatId, index) { document.getElementById('searchModal').classList.remove('show'); if (chatId !== currentChatId) switchChat(chatId); setTimeout(() => { const msg = document.querySelector(`.message[data-index="${index}"]`); if (msg) { msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); msg.style.outline = '3px solid #2c3e50'; setTimeout(() => msg.style.outline = '', 3000); } }, 100); }
@@ -156,13 +156,13 @@ async function generateReply(regenerate = false) {
     const data = await res.json();
     if (loading && loading.parentNode) loading.remove();
     if (data.choices && data.choices[0]) addMessage(data.choices[0].message.content.trim(), 'bot', true, -1, thisChatId);
-    else addMessage('خطأ', 'bot', true, -1, thisChatId);
+    else addMessage('حدث خطأ', 'bot', true, -1, thisChatId);
   } catch (e) { if (loading && loading.parentNode) loading.remove(); addMessage('خطأ: ' + e.message, 'bot', true, -1, thisChatId); }
   finally { isGenerating = false; sendBtn.disabled = false; replyTo = null; inputEl.placeholder = 'اكتب رسالتك هنا...'; }
 }
 function showApiWarning() {
   let modal = document.getElementById('apiWarning');
-  if (!modal) { modal = document.createElement('div'); modal.id = 'apiWarning'; modal.className = 'modal'; modal.innerHTML = `<div class="modal-content" style="max-width:350px;text-align:center;"><h2>⚙ إعدادات مطلوبة</h2><p style="margin:12px 0;opacity:0.8;">حط مفتاح API ورابط الخدمة عشان تقدر تتكلم</p><button onclick="openSettings();document.getElementById('apiWarning').classList.remove('show')">فتح الإعدادات</button><button class="close-btn" onclick="document.getElementById('apiWarning').classList.remove('show')">إلغاء</button></div>`; document.body.appendChild(modal); }
+  if (!modal) { modal = document.createElement('div'); modal.id = 'apiWarning'; modal.className = 'modal'; modal.innerHTML = `<div class="modal-content" style="max-width:350px;text-align:center;"><h2>⚙ إعدادات مطلوبة</h2><p style="margin:12px 0;opacity:0.8;">يرجى إدخال مفتاح API ورابط الخدمة للبدء</p><button onclick="openSettings();document.getElementById('apiWarning').classList.remove('show')">فتح الإعدادات</button><button class="close-btn" onclick="document.getElementById('apiWarning').classList.remove('show')">إلغاء</button></div>`; document.body.appendChild(modal); }
   modal.classList.add('show');
 }
 function toggleTheme() { isDark = !isDark; document.body.classList.toggle('light', !isDark); saveAll(); }

@@ -10,14 +10,15 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور تشات</title>
-  <link rel="stylesheet" href="style.css?v=63">
+  <link rel="stylesheet" href="style.css?v=64">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="app-title">نور</div>
-      <button class="new-chat-btn" onclick="openCharSelect()">+ محادثة جديدة</button>
+      <button class="sidebar-close" onclick="toggleSidebar()">×</button>
     </div>
+    <button class="new-chat-btn" onclick="openCharSelect()">+ محادثة جديدة</button>
     <div class="chat-list" id="chatList"></div>
   </div>
 
@@ -180,7 +181,7 @@
       navigator.serviceWorker.register('/sw.js');
     }
   </script>
-  <script src="images.js?v=63"></script>
-  <script src="script.js?v=63"></script>
+  <script src="images.js?v=64"></script>
+  <script src="script.js?v=64"></script>
 </body>
 </html>

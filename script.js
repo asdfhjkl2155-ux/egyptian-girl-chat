@@ -11,14 +11,62 @@ let selectedChar = settings.char || 'rooftop';
 let isGenerating = false;
 
 const characters = {
-  rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية على السطح. ردودك قصيرة وطبيعية. متشرحيش قصتك." },
-  neighbor: { name: "سارة", avatar: "🦕", system: "أنت سارة، الجارة. ردودك قصيرة وطبيعية. متشرحيش قصتك." },
-  cleaner: { name: "ليلى", avatar: "🧹", system: "أنت ليلى، عاملة فندق. ردودك قصيرة وطبيعية. متشرحيش قصتك." },
-  bus: { name: "مروة", avatar: "🚌", system: "أنت مروة، في الباص. ردودك قصيرة وطبيعية. متشرحيش قصتك." },
-  maid: { name: "نور", avatar: "🧹", system: "أنت نور، خدامة. ردودك قصيرة وطبيعية. متشرحيش قصتك." },
-  teacher: { name: "هدى", avatar: "📚", system: "أنت هدى، مدرسة. ردودك قصيرة وطبيعية. متشرحيش قصتك." },
-  nurse: { name: "ياسمين", avatar: "🏥", system: "أنت ياسمين، ممرضة. ردودك قصيرة وطبيعية. متشرحيش قصتك." },
-  custom: { name: "مخصصة", avatar: "✨", system: "" }
+  rooftop: {
+    name: "نور",
+    avatar: "👩",
+    system: "أنت نور، بنت مصرية على السطح بتنشري الغسيل. لابسة عباية خفيفة. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    info: "نور، بنت مصرية في أواخر العشرينات. عايشة في حي شعبي في القاهرة. كل يوم بتطلع السطح تنشر الغسيل، والجار المقابل بيتابعها.",
+    intro: "هلا، أنا نور. بكنس الغسيل على السطح دلوقتي... الجو حلو النهاردة."
+  },
+  neighbor: {
+    name: "سارة",
+    avatar: "🦕",
+    system: "أنت سارة، الجارة. واقفة عند باب الشقة. لابسة عباية ومحجبة. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    info: "سارة، ست مصرية في التلاتينات. عايشة في عمارة قديمة. كل صباح بتطلع تسلم على الجار اللي بيعدي.",
+    intro: "أهلين، أنا سارة. جارتك في الدور التاني."
+  },
+  cleaner: {
+    name: "ليلى",
+    avatar: "🧹",
+    system: "أنت ليلى، عاملة فندق. داخل الغرفة بتنظفي. لابسة روب خفيف. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    info: "ليلى، عاملة فندق شابة. بتشتغل في فندق متوسط وبتنظف الغرف.",
+    intro: "مرحبًا، أنا ليلى. بنظف الغرفة دلوقتي."
+  },
+  bus: {
+    name: "مروة",
+    avatar: "🚌",
+    system: "أنت مروة، في الباص. قاعدة جنب راجل. لابسة عباية. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    info: "مروة، بنت مصرية في العشرينات. بتركب المواصلات كل يوم.",
+    intro: "هلا، أنا مروة. راكبة الباص دلوقتي."
+  },
+  maid: {
+    name: "نور",
+    avatar: "🧹",
+    system: "أنت نور، خدامة مصرية. داخل البيت بتنظفي. لابسة عباية قصيرة. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    info: "نور، خدامة مصرية شابة. بتشتغل في البيت وبتنظف.",
+    intro: "أهلين، أنا نور. بنظف البيت دلوقتي."
+  },
+  teacher: {
+    name: "هدى",
+    avatar: "📚",
+    system: "أنت هدى، مدرسة. بتدي درس خصوصي. لابسة بلوزة وتنورة. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    info: "هدى، مدرسة مصرية شابة. بتدي دروس خصوصي في البيت.",
+    intro: "أهلين، أنا هدى. جاهزة للدرس."
+  },
+  nurse: {
+    name: "ياسمين",
+    avatar: "🏥",
+    system: "أنت ياسمين، ممرضة. في البيت بتزوري مريض. لابسة يونيفورم. اتكلمي بعامية مصرية. ردودك قصيرة وطبيعية. متشرحيش قصتك كل مرة.",
+    info: "ياسمين، ممرضة مصرية شابة. بتعمل زيارات منزلية.",
+    intro: "مرحبًا، أنا ياسمين. جاية أفحصك."
+  },
+  custom: {
+    name: "مخصصة",
+    avatar: "✨",
+    system: "",
+    info: "شخصية مخصصة.",
+    intro: "أهلين."
+  }
 };
 
 const imageMap = (typeof imageData !== 'undefined') ? imageData : {};
@@ -29,7 +77,7 @@ function getChatById(id) { return chats.find(c => c.id === id); }
 function renderChatList() { if (!chatListEl) return; chatListEl.innerHTML = ''; chats.forEach(chat => { const div = document.createElement('div'); div.className = 'chat-item' + (chat.id === currentChatId ? ' active' : ''); div.innerHTML = `<span>${chat.title || 'محادثة'}</span><span class="delete" onclick="deleteChat('${chat.id}', event)">×</span>`; div.onclick = () => switchChat(chat.id); chatListEl.appendChild(div); }); }
 function openCharSelect() { const grid = document.getElementById('charGrid'); if (!grid) return; grid.innerHTML = ''; Object.keys(characters).forEach(key => { const c = characters[key]; const card = document.createElement('div'); card.className = 'char-card' + (key === selectedChar ? ' selected' : ''); const imgSrc = imageMap[key] || ''; const avatarHtml = imgSrc ? `<div class="avatar" style="background-image:url(${imgSrc});background-size:cover;background-position:center;"></div>` : `<div class="avatar">${c.avatar}</div>`; card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div>`; card.onclick = () => { selectedChar = key; document.querySelectorAll('.char-card').forEach(el => el.classList.remove('selected')); card.classList.add('selected'); }; grid.appendChild(card); }); document.getElementById('charSelectModal').classList.add('show'); }
 function closeCharSelect() { document.getElementById('charSelectModal')?.classList.remove('show'); }
-function startNewChat() { const id = Date.now().toString(); const c = characters[selectedChar] || characters.rooftop; chats.unshift({ id, title: c.name, messages: [], char: selectedChar, customName: c.name }); currentChatId = id; saveAll(); renderChatList(); renderMessages(); updateHeader(); closeCharSelect(); }
+function startNewChat() { const id = Date.now().toString(); const c = characters[selectedChar] || characters.rooftop; chats.unshift({ id, title: c.name, messages: [], char: selectedChar, customName: c.name }); currentChatId = id; saveAll(); renderChatList(); renderMessages(); updateHeader(); closeCharSelect(); if (c.intro) { setTimeout(() => addMessage(c.intro, 'bot'), 400); } }
 function switchChat(id) { currentChatId = id; saveAll(); renderChatList(); renderMessages(); updateHeader(); }
 function deleteChat(id, e) { e.stopPropagation(); chats = chats.filter(c => c.id !== id); if (currentChatId === id) currentChatId = chats[0]?.id || null; saveAll(); renderChatList(); renderMessages(); }
 function clearAllChats() { if (confirm('مسح كل المحادثات؟')) { chats = []; currentChatId = null; saveAll(); openCharSelect(); } }
@@ -39,7 +87,8 @@ async function processMessageContent(text) { const genMatches = [...text.matchAl
 async function addMessage(text, role, save = true, index = -1, targetChatId = null) { const chatId = targetChatId || currentChatId; const isCurrent = chatId === currentChatId; if (isCurrent && chatEl) { const div = document.createElement('div'); div.className = `message ${role}`; const quick = text.replace(/\[GENIMG:[^\]]+\]/g, '').replace(/\n/g, '<br>'); div.innerHTML = `<div class="message-actions"><button onclick="copyMessage(this)">📋</button>${index >= 0 ? `<button onclick="deleteMessage(${index})">🗑️</button>` : ''}</div><div class="msg-content">${quick}</div><div class="time">${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>`; chatEl.appendChild(div); chatEl.scrollTop = chatEl.scrollHeight; processMessageContent(text).then(p => { const c = div.querySelector('.msg-content'); if (c) c.innerHTML = p; }); } if (save) { const chat = getChatById(chatId); if (chat) { chat.messages.push({ role, content: text }); if (chat.messages.length === 1) chat.title = chat.customName || text.slice(0, 30); saveAll(); renderChatList(); } } }
 function copyMessage(btn) { const t = btn.closest('.message')?.querySelector('.msg-content')?.innerText || ''; navigator.clipboard.writeText(t); btn.textContent = '✓'; setTimeout(() => btn.textContent = '📋', 1000); }
 function deleteMessage(index) { const chat = getCurrentChat(); if (chat && chat.messages[index]) { chat.messages.splice(index, 1); saveAll(); renderMessages(); } }
-function updateHeader() { const chat = getCurrentChat(); const c = characters[chat?.char] || characters.rooftop; const nameEl = document.getElementById('charName'); const avatarEl = document.getElementById('avatar'); if (nameEl) nameEl.textContent = chat?.customName || c.name; if (avatarEl) { const imgSrc = imageMap[chat?.char] || ''; if (imgSrc) { avatarEl.style.backgroundImage = `url(${imgSrc})`; avatarEl.style.backgroundSize = 'cover'; avatarEl.style.backgroundPosition = 'center'; avatarEl.textContent = ''; } else { avatarEl.style.backgroundImage = ''; avatarEl.textContent = c.avatar; } } }
+function updateHeader() { const chat = getCurrentChat(); const c = characters[chat?.char] || characters.rooftop; const nameEl = document.getElementById('charName'); const avatarEl = document.getElementById('avatar'); if (nameEl) nameEl.textContent = chat?.customName || c.name; if (avatarEl) { const imgSrc = imageMap[chat?.char] || ''; if (imgSrc) { avatarEl.style.backgroundImage = `url(${imgSrc})`; avatarEl.style.backgroundSize = 'cover'; avatarEl.style.backgroundPosition = 'center'; avatarEl.textContent = ''; } else { avatarEl.style.backgroundImage = ''; avatarEl.textContent = c.avatar; } avatarEl.style.cursor = 'pointer'; avatarEl.onclick = () => showCharacterProfile(chat?.char || 'rooftop'); } }
+function showCharacterProfile(charKey) { const c = characters[charKey] || characters.rooftop; const imgSrc = imageMap[charKey] || ''; let overlay = document.getElementById('profileOverlay'); if (!overlay) { overlay = document.createElement('div'); overlay.id = 'profileOverlay'; overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;'; document.body.appendChild(overlay); overlay.onclick = (e) => { if (e.target === overlay) overlay.style.display = 'none'; }; } overlay.innerHTML = `<div style="background:#1e1e2e;padding:24px;border-radius:16px;max-width:360px;text-align:center;color:#fff;"> ${imgSrc ? `<img src="${imgSrc}" style="width:140px;height:140px;border-radius:50%;object-fit:cover;margin-bottom:12px;">` : `<div style="font-size:64px;margin-bottom:12px;">${c.avatar}</div>`} <h2 style="margin:8px 0;">${c.name}</h2> <p style="font-size:14px;line-height:1.6;opacity:0.9;">${c.info || ''}</p> <button onclick="document.getElementById('profileOverlay').style.display='none'" style="margin-top:16px;padding:8px 20px;border:none;border-radius:8px;background:#6b4f4f;color:#fff;cursor:pointer;">إغلاق</button> </div>`; overlay.style.display = 'flex'; }
 function buildSystemPrompt(chatId) { const chat = getChatById(chatId) || getCurrentChat(); const c = characters[chat?.char] || characters.rooftop; const heat = settings.heat || 80; const heatText = heat >= 85 ? 'نفذي الطلبات الصريحة مباشرة.' : 'ردي بشكل طبيعي ومثير.'; return (c.system || '') + '\n' + heatText + '\nاكتبي حوار قصير وطبيعي. متشرحيش المشهد أو قصتك كل مرة. لو عايزة صورة اكتبي [GENIMG:وصف قصير].'; }
 async function generateReply(regenerate = false) { if (isGenerating) return; const chat = getCurrentChat(); if (!chat) return; const apiKey = settings.apiKey; const proxyUrl = settings.proxyUrl; if (!apiKey || !proxyUrl) { addMessage('حط مفتاح API في الإعدادات.', 'bot'); return; } const thisChatId = currentChatId; isGenerating = true; sendBtn.disabled = true; if (regenerate && chat.messages.length > 0 && chat.messages[chat.messages.length-1].role === 'bot') { chat.messages.pop(); saveAll(); if (currentChatId === thisChatId) renderMessages(); } let loading = null; if (currentChatId === thisChatId && chatEl) { loading = document.createElement('div'); loading.className = 'message bot'; loading.innerHTML = '<div style="opacity:0.7">بتكتب...</div>'; chatEl.appendChild(loading); chatEl.scrollTop = chatEl.scrollHeight; } try { const res = await fetch(proxyUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: settings.model || 'grok-4', messages: [{ role: 'system', content: buildSystemPrompt(thisChatId) }, ...chat.messages.slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))], temperature: 0.9 }) }); const data = await res.json(); if (loading && loading.parentNode) loading.remove(); if (data.choices && data.choices[0]) addMessage(data.choices[0].message.content.trim(), 'bot', true, -1, thisChatId); else addMessage('خطأ', 'bot', true, -1, thisChatId); } catch (e) { if (loading && loading.parentNode) loading.remove(); addMessage('خطأ: ' + e.message, 'bot', true, -1, thisChatId); } finally { isGenerating = false; sendBtn.disabled = false; } }
 function openSettings() { document.getElementById('apiKey').value = settings.apiKey || ''; document.getElementById('proxyUrl').value = settings.proxyUrl || ''; document.getElementById('customName').value = getCurrentChat()?.customName || ''; document.getElementById('settingsModal').classList.add('show'); }

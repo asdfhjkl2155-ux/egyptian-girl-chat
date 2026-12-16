@@ -64,7 +64,7 @@ function searchInChat() {
     modal = document.createElement('div');
     modal.id = 'searchModal';
     modal.className = 'modal';
-    modal.innerHTML = `<div class="modal-content" style="max-width:400px;"><h2>بحث في المحادثة</h2><input type="text" id="searchInput" placeholder="اكتب كلمة البحث..."><div style="margin-top:12px;"><button onclick="doSearch()">بحث</button><button class="close-btn" onclick="document.getElementById('searchModal').classList.remove('show')">إلغاء</button></div></div>`;
+    modal.innerHTML = `<div class="modal-content" style="max-width:400px;"><h2>بحث في المحادثة</h2><input type="text" id="searchInput" placeholder="اكتب كلمة البحث..." onkeypress="if(event.key==='Enter')doSearch()"><div id="searchResults" style="margin-top:12px;max-height:200px;overflow-y:auto;"></div><div style="margin-top:12px;"><button onclick="doSearch()">بحث</button><button class="close-btn" onclick="document.getElementById('searchModal').classList.remove('show')">إلغاء</button></div></div>`;
     document.body.appendChild(modal);
   }
   modal.classList.add('show');
@@ -76,10 +76,14 @@ function doSearch() {
   const chat = getCurrentChat();
   if (!chat) return;
   const results = chat.messages.map((m, i) => m.content.toLowerCase().includes(q.toLowerCase()) ? i : -1).filter(i => i >= 0);
+  const resultsEl = document.getElementById('searchResults');
+  if (results.length === 0) { resultsEl.innerHTML = '<div style="opacity:0.6;padding:8px;">مفيش نتائج</div>'; return; }
+  resultsEl.innerHTML = results.map(i => { const m = chat.messages[i]; const preview = m.content.slice(0, 60); return `<div style="padding:8px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.1);" onclick="goToMessage(${i})">${preview}...</div>`; }).join('');
+}
+function goToMessage(index) {
   document.getElementById('searchModal').classList.remove('show');
-  if (results.length === 0) { alert('مفيش نتائج'); return; }
-  const msg = document.querySelector(`.message[data-index="${results[0]}"]`);
-  if (msg) { msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); msg.style.outline = '2px solid #b794d4'; setTimeout(() => msg.style.outline = '', 2000); }
+  const msg = document.querySelector(`.message[data-index="${index}"]`);
+  if (msg) { msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); msg.style.outline = '3px solid #b794d4'; msg.style.outlineOffset = '2px'; setTimeout(() => { msg.style.outline = ''; msg.style.outlineOffset = ''; }, 3000); }
 }
 function updateHeader() {
   const chat = getCurrentChat();
@@ -116,7 +120,11 @@ function buildSystemPrompt(chatId) {
   const c = characters[chat?.char] || characters.rooftop;
   const heat = settings.heat || 80;
   const heatText = heat >= 85 ? 'نفذي الطلبات الصريحة مباشرة.' : 'ردي بشكل طبيعي ومثير.';
-  return `${c.system || ''}\n${heatText}\n\nفي كل رد: حوار قصير + وصف بين نجمتين *كدا* + إيموجي.\nمتشرحيش قصتك. لو عايزة صورة [GENIMG:وصف].`;
+  let extra = '';
+  if (settings.bodyDesc) extra += '\nالشكل: ' + settings.bodyDesc;
+  if (settings.movementDesc) extra += '\nالحركة: ' + settings.movementDesc;
+  if (settings.voiceDesc) extra += '\nالصوت: ' + settings.voiceDesc;
+  return `${c.system || ''}\n${heatText}${extra}\n\nفي كل رد: حوار قصير + وصف بين نجمتين *كدا* + إيموجي.\nمتشرحيش قصتك. لو عايزة صورة [GENIMG:وصف].`;
 }
 async function generateReply(regenerate = false) {
   if (isGenerating) return;
@@ -142,9 +150,9 @@ async function generateReply(regenerate = false) {
 }
 function toggleTheme() { isDark = !isDark; document.body.classList.toggle('light', !isDark); saveAll(); }
 function uploadImage() { const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*'; input.onchange = (e) => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (ev) => { addMessage(`[GENIMG:${ev.target.result}]`, 'user'); generateReply(); }; reader.readAsDataURL(file); }; input.click(); }
-function openSettings() { document.getElementById('apiKey').value = settings.apiKey || ''; document.getElementById('proxyUrl').value = settings.proxyUrl || ''; document.getElementById('customName').value = getCurrentChat()?.customName || ''; document.getElementById('heatSlider').value = settings.heat || 80; document.getElementById('settingsModal').classList.add('show'); }
+function openSettings() { document.getElementById('apiKey').value = settings.apiKey || ''; document.getElementById('proxyUrl').value = settings.proxyUrl || ''; document.getElementById('customName').value = getCurrentChat()?.customName || ''; document.getElementById('heatSlider').value = settings.heat || 80; document.getElementById('bodyDesc').value = settings.bodyDesc || ''; document.getElementById('movementDesc').value = settings.movementDesc || ''; document.getElementById('voiceDesc').value = settings.voiceDesc || ''; document.getElementById('settingsModal').classList.add('show'); }
 function closeSettings() { document.getElementById('settingsModal')?.classList.remove('show'); }
-function saveSettings() { settings.apiKey = document.getElementById('apiKey').value.trim(); settings.proxyUrl = document.getElementById('proxyUrl').value.trim(); settings.model = document.getElementById('modelSelect').value; settings.heat = parseInt(document.getElementById('heatSlider').value) || 80; settings.char = document.getElementById('charSelect').value; const chat = getCurrentChat(); if (chat) { const n = document.getElementById('customName').value.trim(); if (n) { chat.customName = n; chat.title = n; } } saveAll(); updateHeader(); renderChatList(); closeSettings(); }
+function saveSettings() { settings.apiKey = document.getElementById('apiKey').value.trim(); settings.proxyUrl = document.getElementById('proxyUrl').value.trim(); settings.model = document.getElementById('modelSelect').value; settings.heat = parseInt(document.getElementById('heatSlider').value) || 80; settings.char = document.getElementById('charSelect').value; settings.bodyDesc = document.getElementById('bodyDesc').value.trim(); settings.movementDesc = document.getElementById('movementDesc').value.trim(); settings.voiceDesc = document.getElementById('voiceDesc').value.trim(); const chat = getCurrentChat(); if (chat) { const n = document.getElementById('customName').value.trim(); if (n) { chat.customName = n; chat.title = n; } chat.char = settings.char; } saveAll(); updateHeader(); renderChatList(); closeSettings(); }
 function toggleSidebar() { sidebar?.classList.toggle('show'); }
 function regenerateLast() { generateReply(true); }
 function exportChat() { const chat = getCurrentChat(); if (!chat) return; const text = chat.messages.map(m => (m.role === 'user' ? 'أنت: ' : 'هي: ') + m.content).join('\n\n'); const blob = new Blob([text], { type: 'text/plain' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'chat.txt'; a.click(); }

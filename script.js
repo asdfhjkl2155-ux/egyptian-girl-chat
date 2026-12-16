@@ -65,6 +65,13 @@ const rooms = [
   { name: "سمسم", online: 2, members: 15 }
 ];
 
+const scenarios = [
+  { title: "جار جديد", text: "أنا جارك الجديد، عايز أسلم عليك" },
+  { title: "يوم طويل", text: "كان يومي طويل أوي، عايز أفضفض" },
+  { title: "محتاجة مساعدة", text: "محتاجة مساعدة في حاجة" },
+  { title: "مرحبا", text: "هلا، إزيك النهاردة؟" }
+];
+
 function switchView(view) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + view)?.classList.add('active');
@@ -72,6 +79,7 @@ function switchView(view) {
   document.querySelector(`.nav-btn[data-view="${view}"]`)?.classList.add('active');
   if (view === 'discover') renderDiscover();
   if (view === 'rooms') renderRooms();
+  if (view === 'profile') renderStats();
 }
 
 function renderDiscover() {
@@ -107,6 +115,20 @@ function renderRooms() {
       <div style="font-size:13px;opacity:0.7;margin-top:4px;">متصل ${r.online} • عضو ${r.members}</div>
     </div>
   `).join('');
+}
+
+function renderStats() {
+  const el = document.getElementById('statsBox');
+  if (!el) return;
+  const totalMsgs = chats.reduce((a, c) => a + (c.messages?.length || 0), 0);
+  const longest = Math.max(0, ...chats.map(c => c.messages?.length || 0));
+  el.innerHTML = `
+    <div style="background:rgba(255,255,255,0.05);padding:14px;border-radius:12px;margin-bottom:12px;">
+      <div>عدد المحادثات: <strong>${chats.length}</strong></div>
+      <div>إجمالي الرسائل: <strong>${totalMsgs}</strong></div>
+      <div>أطول محادثة: <strong>${longest}</strong> رسالة</div>
+    </div>
+  `;
 }
 
 function saveAll() {
@@ -371,6 +393,13 @@ function showQuickReplies() {
     const btn = document.createElement('button');
     btn.textContent = q;
     btn.onclick = () => { inputEl.value = q; doSend(); };
+    quickRepliesEl.appendChild(btn);
+  });
+  // Scenarios
+  scenarios.forEach(s => {
+    const btn = document.createElement('button');
+    btn.textContent = s.title;
+    btn.onclick = () => { inputEl.value = s.text; doSend(); };
     quickRepliesEl.appendChild(btn);
   });
 }
@@ -835,4 +864,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v76');
+console.log('نور تشات - نسخة موبايل v77');

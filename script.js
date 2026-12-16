@@ -630,6 +630,43 @@ function exportChat() {
   document.getElementById('moreModal')?.classList.remove('show');
 }
 
+function exportAllChats() {
+  if (chats.length === 0) { showToast('مفيش محادثات'); return; }
+  let text = 'تصدير جميع المحادثات\n\n';
+  chats.forEach(chat => {
+    text += `=== ${chat.title || 'محادثة'} ===\n`;
+    (chat.messages || []).forEach(m => {
+      const role = m.role === 'user' ? 'أنت' : 'الشخصية';
+      text += `${role}: ${m.content}\n`;
+    });
+    text += '\n';
+  });
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'noor-all-chats.txt';
+  a.click();
+  showToast('تم تصدير كل المحادثات');
+}
+
+function searchAllChats() {
+  const q = prompt('ابحث في كل المحادثات:');
+  if (!q) return;
+  const results = [];
+  chats.forEach(chat => {
+    (chat.messages || []).forEach((m, i) => {
+      if (m.content.toLowerCase().includes(q.toLowerCase())) {
+        results.push({ chat: chat.title || 'محادثة', text: m.content.slice(0, 80) });
+      }
+    });
+  });
+  if (results.length === 0) {
+    alert('مفيش نتائج');
+  } else {
+    alert('النتائج:\n\n' + results.map(r => `${r.chat}: ${r.text}`).join('\n\n'));
+  }
+}
+
 function toggleSidebar() { sidebar?.classList.toggle('show'); }
 function toggleTheme() {
   isDark = !isDark;
@@ -798,4 +835,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v75');
+console.log('نور تشات - نسخة موبايل v76');

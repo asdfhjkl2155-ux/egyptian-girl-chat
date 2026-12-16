@@ -53,6 +53,8 @@ function switchView(view) {
 
 function renderDiscover() {
   const grid = document.getElementById('discoverGrid');
+  const onlineEl = document.getElementById('onlineCount');
+  if (onlineEl) onlineEl.textContent = Object.keys(characters).length + ' شخصيات أونلاين';
   if (!grid) return;
   grid.innerHTML = '';
   Object.keys(characters).forEach(key => {
@@ -769,4 +771,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v72');
+console.log('نور تشات - نسخة موبايل v73');

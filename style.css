@@ -9,16 +9,24 @@ body {
   overflow: hidden;
 }
 body.light {
-  background: linear-gradient(160deg, #f5f0f8 0%, #ede6f2 40%, #f5f0f8 100%);
+  background: linear-gradient(160deg, #f8f5fa 0%, #f0eaf5 40%, #f8f5fa 100%);
   color: #2a2035;
 }
-body.light .sidebar { background: rgba(255,255,255,0.95); border-color: rgba(0,0,0,0.08); }
-body.light .header { background: rgba(255,255,255,0.95); border-color: rgba(0,0,0,0.08); }
-body.light .input-area { background: rgba(255,255,255,0.95); border-color: rgba(0,0,0,0.08); }
-body.light .message.bot { background: rgba(0,0,0,0.06); }
-body.light #messageInput { background: rgba(0,0,0,0.05); color: #2a2035; }
+body.light .sidebar { background: rgba(255,255,255,0.98); border-color: rgba(0,0,0,0.1); }
+body.light .header { background: rgba(255,255,255,0.98); border-color: rgba(0,0,0,0.1); }
+body.light .input-area { background: rgba(255,255,255,0.98); border-color: rgba(0,0,0,0.1); }
+body.light .message.bot { background: rgba(0,0,0,0.05); color: #2a2035; }
+body.light .message.user { color: #fff; }
+body.light #messageInput { background: rgba(0,0,0,0.04); color: #2a2035; }
+body.light #messageInput::placeholder { color: rgba(0,0,0,0.4); }
 body.light .modal-content { background: #fff; color: #2a2035; }
-body.light .modal-content input, body.light .modal-content select, body.light .modal-content textarea { background: rgba(0,0,0,0.05); color: #2a2035; }
+body.light .modal-content input, body.light .modal-content select, body.light .modal-content textarea { background: rgba(0,0,0,0.04); color: #2a2035; }
+body.light .modal-content label { color: rgba(0,0,0,0.5); }
+body.light .chat-item:hover, body.light .chat-item.active { background: rgba(139, 107, 177, 0.15); }
+body.light .app-title { color: #6b4c8a; }
+body.light .header-info p { color: #6b4c8a; }
+body.light .narration { color: rgba(0,0,0,0.5); border-color: rgba(0,0,0,0.1); }
+body.light .message .time { color: rgba(0,0,0,0.4); }
 .sidebar {
   width: 290px;
   background: rgba(22, 16, 32, 0.95);
@@ -100,6 +108,7 @@ body.light .modal-content input, body.light .modal-content select, body.light .m
   cursor: pointer;
   display: none;
 }
+body.light .menu-btn { color: #2a2035; }
 .avatar {
   width: 44px;
   height: 44px;
@@ -132,6 +141,7 @@ body.light .modal-content input, body.light .modal-content select, body.light .m
   font-size: 16px;
   transition: background 0.15s;
 }
+body.light .icon-btn { color: #2a2035; }
 .icon-btn:hover { background: rgba(139, 107, 177, 0.25); }
 .chat-container {
   flex: 1;
@@ -154,6 +164,7 @@ body.light .modal-content input, body.light .modal-content select, body.light .m
   background: linear-gradient(135deg, #8b6bb1, #6b4c8a);
   margin-left: auto;
   border-bottom-right-radius: 6px;
+  color: #fff;
 }
 .message.bot {
   background: rgba(255,255,255,0.08);
@@ -216,6 +227,8 @@ body.light .modal-content input, body.light .modal-content select, body.light .m
   clear: both;
   width: fit-content;
 }
+body.light .typing-indicator { background: rgba(0,0,0,0.06); }
+body.light .typing-indicator span { background: rgba(0,0,0,0.4); }
 .typing-indicator span {
   width: 8px;
   height: 8px;
@@ -286,6 +299,7 @@ body.light .modal-content input, body.light .modal-content select, body.light .m
   border: 1px solid rgba(139, 107, 177, 0.25);
 }
 .modal-content h2 { margin-bottom: 18px; font-size: 18px; color: #b794d4; }
+body.light .modal-content h2 { color: #6b4c8a; }
 .modal-content label { display: block; margin: 12px 0 6px; font-size: 13px; color: rgba(255,255,255,0.55); }
 .modal-content input, .modal-content select, .modal-content textarea {
   width: 100%;
@@ -309,8 +323,10 @@ body.light .modal-content input, body.light .modal-content select, body.light .m
   font-weight: 600;
 }
 .close-btn { background: rgba(255,255,255,0.08) !important; color: #e8e4ef !important; }
+body.light .close-btn { background: rgba(0,0,0,0.08) !important; color: #2a2035 !important; }
 .danger-btn { background: #c47a9a !important; color: white !important; }
 .range-value { font-size: 12px; color: #b794d4; }
+body.light .range-value { color: #6b4c8a; }
 .char-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -326,6 +342,7 @@ body.light .modal-content input, body.light .modal-content select, body.light .m
   border: 2px solid transparent;
   transition: all 0.2s;
 }
+body.light .char-card { background: rgba(0,0,0,0.03); }
 .char-card:hover {
   background: rgba(139, 107, 177, 0.12);
 }

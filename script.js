@@ -23,13 +23,13 @@ let drafts = JSON.parse(localStorage.getItem('drafts') || '{}');
 let charSettings = JSON.parse(localStorage.getItem('charSettings') || '{}');
 
 const characters = {
-  rooftop: { name: "نور", avatar: "👩", image: imageData?.rooftop || '', system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة. بتحب تنشر الغسيل على السطح.", bio: "بنشر الغسيل 💜", intro: "هلا، أنا نور." },
-  neighbor: { name: "سارة", avatar: "🦕", image: imageData?.neighbor || '', system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "سارة، 34 سنة. أم وجارة.", bio: "أم وجارة 👩‍🍳", intro: "أهلين، أنا سارة." },
-  cleaner: { name: "ليلى", avatar: "🧹", image: imageData?.cleaner || '', system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية طبيعية.", info: "ليلى، 24 سنة. عاملة فندق.", bio: "بنظف ✨", intro: "مرحبًا، أنا ليلى." },
-  bus: { name: "مروة", avatar: "🚌", image: imageData?.bus || '', system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "مروة، 26 سنة. في الباص.", bio: "بحب الطريق 🎶", intro: "هلا، أنا مروة." },
-  maid: { name: "نور", avatar: "🧹", image: imageData?.maid || '', system: "أنت نور، خدامة مصرية 25 سنة. بتشتغل في بيت المستخدم. لابسة عباية قصيرة. اتكلمي بعامية مصرية طبيعية.", info: "نور، 25 سنة. خدامة.", bio: "بحب النظافة ✨", intro: "أهلين، أنا نور." },
-  teacher: { name: "هدى", avatar: "📚", image: imageData?.teacher || '', system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. اتكلمي بعامية مصرية طبيعية.", info: "هدى، 29 سنة. مدرسة.", bio: "مدرسة 📚", intro: "أهلين، أنا هدى." },
-  nurse: { name: "ياسمين", avatar: "🏥", image: imageData?.nurse || '', system: "أنت ياسمين، ممرضة مصرية 27 سنة. لابسة يونيفورم طبي. اتكلمي بعامية مصرية طبيعية.", info: "ياسمين، 27 سنة. ممرضة.", bio: "ممرضة 🏥", intro: "مرحبًا، أنا ياسمين." }
+  rooftop: { name: "نور", age: 28, avatar: "👩", image: imageData?.rooftop || '', system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة. بتحب تنشر الغسيل على السطح.", bio: "بنشر الغسيل 💜", tags: ["لطيفة", "جار", "عبية"], intro: "هلا، أنا نور." },
+  neighbor: { name: "سارة", age: 34, avatar: "🦕", image: imageData?.neighbor || '', system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "سارة، 34 سنة. أم وجارة.", bio: "أم وجارة 👩‍🍳", tags: ["أم", "جار", "ودودة"], intro: "أهلين، أنا سارة." },
+  cleaner: { name: "ليلى", age: 24, avatar: "🧹", image: imageData?.cleaner || '', system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية طبيعية.", info: "ليلى، 24 سنة. عاملة فندق.", bio: "بنظف ✨", tags: ["عاملة", "لطيفة", "يونيفورم"], intro: "مرحبًا، أنا ليلى." },
+  bus: { name: "مروة", age: 26, avatar: "🚌", image: imageData?.bus || '', system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "مروة، 26 سنة. في الباص.", bio: "بحب الطريق 🎶", tags: ["باص", "هادية", "عبية"], intro: "هلا، أنا مروة." },
+  maid: { name: "نور", age: 25, avatar: "🧹", image: imageData?.maid || '', system: "أنت نور، خدامة مصرية 25 سنة. بتشتغل في بيت المستخدم. لابسة عباية قصيرة. اتكلمي بعامية مصرية طبيعية.", info: "نور، 25 سنة. خدامة.", bio: "بحب النظافة ✨", tags: ["خدامة", "لطيفة"], intro: "أهلين، أنا نور." },
+  teacher: { name: "هدى", age: 29, avatar: "📚", image: imageData?.teacher || '', system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. اتكلمي بعامية مصرية طبيعية.", info: "هدى، 29 سنة. مدرسة.", bio: "مدرسة 📚", tags: ["مدرسة", "هادية"], intro: "أهلين، أنا هدى." },
+  nurse: { name: "ياسمين", age: 27, avatar: "🏥", image: imageData?.nurse || '', system: "أنت ياسمين، ممرضة مصرية 27 سنة. لابسة يونيفورم طبي. اتكلمي بعامية مصرية طبيعية.", info: "ياسمين، 27 سنة. ممرضة.", bio: "ممرضة 🏥", tags: ["ممرضة", "لطيفة"], intro: "مرحبًا، أنا ياسمين." }
 };
 
 const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','😡','😱','😭','😈','💖','💗','💕','💋','👍','👎','👌','🙏','👏','💯','🔥','✨','💫','🎉','🌟','🌈','🌸','❤️','💙','💜','🖤','🤍'];
@@ -91,14 +91,19 @@ function renderChatList() {
   chatListEl.innerHTML = '';
   const sorted = [...chats].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
   sorted.forEach(chat => {
+    const char = characters[chat.char] || characters.rooftop;
     const last = chat.messages?.[chat.messages.length - 1];
     const preview = last ? last.content.slice(0, 40) : 'محادثة جديدة';
     const unread = chat.unread || 0;
     const div = document.createElement('div');
     div.className = 'chat-item' + (chat.id === currentChatId ? ' active' : '') + (chat.pinned ? ' pinned' : '') + (chat.muted ? ' muted' : '');
+    const avatarHtml = char.image 
+      ? `<div class="chat-avatar" style="background-image:url(${char.image})"></div>`
+      : `<div class="chat-avatar">${char.avatar}</div>`;
     div.innerHTML = `
+      ${avatarHtml}
       <div style="flex:1;min-width:0;">
-        <div style="font-weight:600;">${chat.pinned ? '📌 ' : ''}${chat.muted ? '🔕 ' : ''}${chat.title || 'محادثة'}</div>
+        <div style="font-weight:600;">${chat.pinned ? '📌 ' : ''}${chat.muted ? '🔕 ' : ''}${chat.title || char.name}</div>
         <div class="preview">${preview}</div>
       </div>
       ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}
@@ -229,6 +234,16 @@ function msgAction(action) {
     replyTo = msg.content;
     updateReplyBar();
     inputEl.focus();
+  } else if (action === 'edit') {
+    if (msg.role === 'user') {
+      inputEl.value = msg.content;
+      chat.messages.splice(currentMsgIndex, 1);
+      saveAll();
+      renderMessages();
+      showToast('تم تحميل الرسالة للتعديل');
+    } else {
+      showToast('تقدر تعدل رسائلك بس');
+    }
   } else if (action === 'react') {
     const r = prompt('اختر تفاعل: ' + reactions.join(' '), '❤️');
     if (r && reactions.includes(r)) {
@@ -307,7 +322,9 @@ function updateHeader() {
   const char = characters[chat?.char || selectedChar] || characters.rooftop;
   const nameEl = document.getElementById('charName');
   const avatarEl = document.getElementById('avatar');
+  const statusEl = document.getElementById('charStatus');
   if (nameEl) nameEl.textContent = chat?.customName || char.name;
+  if (statusEl) statusEl.textContent = 'متصل';
   if (avatarEl) {
     if (char.image) {
       avatarEl.style.backgroundImage = `url(${char.image})`;
@@ -324,7 +341,13 @@ function openProfile() {
   const char = characters[chat?.char || selectedChar] || characters.rooftop;
   document.getElementById('profileName').textContent = char.name;
   const img = char.image ? `<img src="${char.image}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin:10px auto;display:block;">` : `<div class="avatar" style="width:80px;height:80px;margin:10px auto;font-size:40px;">${char.avatar}</div>`;
-  document.getElementById('profileInfo').innerHTML = img + `<p>${char.info || char.bio}</p>`;
+  const tags = (char.tags || []).map(t => `<span class="tag">${t}</span>`).join(' ');
+  document.getElementById('profileInfo').innerHTML = `
+    ${img}
+    <p style="text-align:center;margin:8px 0;"><strong>${char.age || ''} سنة</strong></p>
+    <div style="text-align:center;margin:8px 0;">${tags}</div>
+    <p>${char.info || char.bio}</p>
+  `;
   document.getElementById('profileModal').classList.add('show');
 }
 
@@ -384,6 +407,10 @@ async function generateReply() {
   }
 }
 
+function generateImageInChat() {
+  showToast('توليد الصور قيد التطوير - هيتضاف قريب');
+}
+
 function doSend() {
   if (isGenerating) {
     showToast('انتظر الرد السابق');
@@ -410,7 +437,8 @@ function openCharSelect() {
     const avatarHtml = c.image 
       ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>`
       : `<div class="avatar">${c.avatar}</div>`;
-    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div><div class="char-bio">${c.bio || ''}</div>`;
+    const tags = (c.tags || []).slice(0,2).map(t => `<span class="tag-small">${t}</span>`).join('');
+    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div><div class="char-bio">${c.bio || ''}</div><div>${tags}</div>`;
     card.onclick = () => {
       selectedChar = key;
       document.querySelectorAll('.char-card').forEach(el => el.classList.remove('selected'));
@@ -531,7 +559,6 @@ function toggleEmojiPicker() {
   });
   modal.classList.add('show');
 }
-function uploadImage() { showToast('إرسال الصور قيد التطوير'); }
 function changeFontSize(delta) {
   fontSize = Math.max(12, Math.min(22, fontSize + delta));
   settings.fontSize = fontSize;
@@ -674,4 +701,4 @@ if (chatEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
-console.log('نور تشات - نسخة موبايل v67');
+console.log('نور تشات - نسخة موبايل v68');

@@ -12,6 +12,10 @@ let isGenerating = false;
 let replyTo = null;
 let isDark = localStorage.getItem('theme') !== 'light';
 let memory = JSON.parse(localStorage.getItem('memory') || '{}');
+let fontSize = settings.fontSize || 15;
+let focusMode = false;
+
+const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','😡','😱','😭','😈','💖','💗','💕','💋','👍','👎','👌','🙏','👏','💯','🔥','✨','💫','🎉','🌟','🌈','🌸'];
 
 const characters = {
   rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة. عايشة في حي شعبي. المستخدم جارها المقابل.", bio: "بنشر الغسيل 💜", location: "القاهرة", intro: "هلا، أنا نور. بنشر الغسيل على السطح.", imgStyle: "A young Egyptian woman in her late twenties standing on a Cairo rooftop, wearing a flowing black abaya and elegant hijab, hanging white laundry on a line" },
@@ -46,7 +50,7 @@ function archiveChat(id) { const chat = getChatById(id); if (chat) { chat.archiv
 function pinChat(id) { const chat = getChatById(id); if (chat) { chat.pinned = !chat.pinned; saveAll(); renderChatList(); } }
 function clearAllChats() { if (confirm('هل تريد مسح جميع المحادثات؟')) { chats = []; currentChatId = null; saveAll(); openCharSelect(); } }
 function showEmptyState() { if (!chatEl) return; chatEl.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;opacity:0.5;text-align:center;padding:20px;"><div style="font-size:48px;margin-bottom:16px;">💬</div><div style="font-size:18px;margin-bottom:8px;">لا توجد محادثة</div><div style="font-size:14px;">اختر شخصية وابدأ محادثة جديدة</div><button onclick="openCharSelect()" style="margin-top:16px;padding:10px 20px;border:none;border-radius:8px;background:#2c3e50;color:#fff;cursor:pointer;">+ محادثة جديدة</button></div>`; }
-async function renderMessages() { if (!chatEl) return; const chat = getCurrentChat(); if (!chat) { showEmptyState(); return; } chatEl.innerHTML = ''; for (let i = 0; i < chat.messages.length; i++) await addMessage(chat.messages[i].content, chat.messages[i].role, false, i, null, chat.messages[i].pinned); chatEl.scrollTop = chatEl.scrollHeight; }
+async function renderMessages() { if (!chatEl) return; const chat = getCurrentChat(); if (!chat) { showEmptyState(); return; } chatEl.innerHTML = ''; for (let i = 0; i < chat.messages.length; i++) await addMessage(chat.messages[i].content, chat.messages[i].role, false, i, null, chat.messages[i].pinned, chat.messages[i].reactions); chatEl.scrollTop = chatEl.scrollHeight; }
 async function generateImageWithXAI(description) {
   const apiKey = settings.imageApiKey || settings.apiKey;
   const imageUrl = settings.imageApiUrl || 'https://api.x.ai/v1/images/generations';
@@ -83,22 +87,46 @@ async function processMessageContent(text) {
   return result.replace(/\n/g, '<br>');
 }
 function saveImage(url) { const a = document.createElement('a'); a.href = url; a.download = 'image_' + Date.now() + '.png'; a.target = '_blank'; a.click(); }
-async function addMessage(text, role, save = true, index = -1, targetChatId = null, pinned = false) {
+async function addMessage(text, role, save = true, index = -1, targetChatId = null, pinned = false, reactions = []) {
   const chatId = targetChatId || currentChatId;
   const isCurrent = chatId === currentChatId;
   if (isCurrent && chatEl) {
     const div = document.createElement('div');
     div.className = `message ${role}` + (pinned ? ' pinned' : '');
     div.dataset.index = index;
+    div.style.fontSize = fontSize + 'px';
     const quick = text.replace(/\[GENIMG:[^\]]+\]/g, '').replace(/\*([^*]+)\*/g, '<span class="narration">$1</span>').replace(/\n/g, '<br>');
-    const status = role === 'user' ? '<span class="status">✓</span>' : '';
+    const status = role === 'user' ? '<span class="status">✓✓</span>' : '';
     const editBtn = role === 'user' && index >= 0 ? `<button onclick="editMessage(${index})" title="تعديل">✏</button>` : '';
-    div.innerHTML = `<div class="message-actions"><button onclick="replyToMessage(${index})" title="رد">↩</button>${editBtn}<button onclick="copyMessage(this)">📋</button>${index >= 0 ? `<button onclick="pinMessage(${index})">📌</button><button onclick="deleteMessage(${index})">🗑️</button>` : ''}</div><div class="msg-content">${quick}</div><div class="time">${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})} ${status}</div>`;
+    const reactionHtml = reactions.length ? `<div class="reactions">${reactions.map(r => `<span>${r}</span>`).join('')}</div>` : '';
+    div.innerHTML = `<div class="message-actions"><button onclick="replyToMessage(${index})" title="رد">↩</button><button onclick="addReaction(${index})" title="رياكشن">😊</button>${editBtn}<button onclick="copyMessage(this)">📋</button><button onclick="forwardMessage(${index})" title="توجيه">➡</button>${index >= 0 ? `<button onclick="pinMessage(${index})">📌</button><button onclick="deleteMessage(${index})">🗑️</button>` : ''}</div><div class="msg-content">${quick}</div>${reactionHtml}<div class="time">${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})} ${status}</div>`;
     chatEl.appendChild(div);
     chatEl.scrollTop = chatEl.scrollHeight;
     processMessageContent(text).then(p => { const c = div.querySelector('.msg-content'); if (c) c.innerHTML = p; });
   }
-  if (save) { const chat = getChatById(chatId); if (chat) { chat.messages.push({ role, content: text, pinned: false }); if (chat.messages.length === 1) chat.title = chat.customName || text.slice(0, 30); saveAll(); renderChatList(); } }
+  if (save) { const chat = getChatById(chatId); if (chat) { chat.messages.push({ role, content: text, pinned: false, reactions: [] }); if (chat.messages.length === 1) chat.title = chat.customName || text.slice(0, 30); saveAll(); renderChatList(); } }
+}
+function addReaction(index) {
+  const chat = getCurrentChat();
+  if (!chat || !chat.messages[index]) return;
+  const emoji = prompt('اختر رياكشن: 😊 😂 😍 😘 😉 💖 🔥 👍');
+  if (emoji) {
+    if (!chat.messages[index].reactions) chat.messages[index].reactions = [];
+    chat.messages[index].reactions.push(emoji);
+    saveAll();
+    renderMessages();
+  }
+}
+function forwardMessage(index) {
+  const chat = getCurrentChat();
+  if (!chat || !chat.messages[index]) return;
+  const msg = chat.messages[index].content;
+  const targets = chats.filter(c => c.id !== currentChatId).map(c => c.title).join('\n');
+  const target = prompt('انسخ اسم المحادثة:\n' + targets);
+  if (target) {
+    const dest = chats.find(c => c.title === target);
+    if (dest) { dest.messages.push({ role: 'user', content: '[مُحوّل] ' + msg, pinned: false, reactions: [] }); saveAll(); alert('تم التوجيه'); }
+  }
 }
 function editMessage(index) { const chat = getCurrentChat(); if (chat && chat.messages[index]) { const newText = prompt('عدّل الرسالة:', chat.messages[index].content); if (newText !== null && newText.trim()) { chat.messages[index].content = newText.trim(); chat.messages[index].edited = true; saveAll(); renderMessages(); } } }
 function replyToMessage(index) { const chat = getCurrentChat(); if (chat && chat.messages[index]) { replyTo = chat.messages[index].content.slice(0, 50); inputEl.placeholder = 'رد على: ' + replyTo + '...'; inputEl.focus(); } }
@@ -211,6 +239,51 @@ function showApiWarning() {
   modal.classList.add('show');
 }
 function toggleTheme() { isDark = !isDark; document.body.classList.toggle('light', !isDark); saveAll(); }
+function toggleFocusMode() { focusMode = !focusMode; sidebar.style.display = focusMode ? 'none' : ''; }
+function changeFontSize(delta) { fontSize = Math.max(12, Math.min(22, fontSize + delta)); settings.fontSize = fontSize; saveAll(); document.querySelectorAll('.message').forEach(m => m.style.fontSize = fontSize + 'px'); }
+function toggleEmojiPicker() {
+  let picker = document.getElementById('emojiPicker');
+  if (!picker) {
+    picker = document.createElement('div');
+    picker.id = 'emojiPicker';
+    picker.style.cssText = 'position:absolute;bottom:70px;right:16px;background:#222;border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;z-index:50;box-shadow:0 4px 20px rgba(0,0,0,0.3);';
+    picker.innerHTML = emojis.map(e => `<span style="font-size:24px;cursor:pointer;" onclick="insertEmoji('${e}')">${e}</span>`).join('');
+    document.body.appendChild(picker);
+  }
+  picker.style.display = picker.style.display === 'none' ? 'grid' : 'none';
+}
+function insertEmoji(e) { inputEl.value += e; inputEl.focus(); document.getElementById('emojiPicker').style.display = 'none'; }
+function scrollToBottom() { if (chatEl) chatEl.scrollTop = chatEl.scrollHeight; }
+function backupData() {
+  const data = { chats, settings, memory };
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'backup_' + Date.now() + '.json';
+  a.click();
+}
+function restoreData() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.chats) chats = data.chats;
+        if (data.settings) settings = data.settings;
+        if (data.memory) memory = data.memory;
+        saveAll();
+        location.reload();
+      } catch(err) { alert('خطأ في الملف'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
 function uploadImage() { const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*'; input.onchange = (e) => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (ev) => { addMessage(`[GENIMG:${ev.target.result}]`, 'user'); generateReply(); }; reader.readAsDataURL(file); }; input.click(); }
 function handleDrop(e) { e.preventDefault(); const file = e.dataTransfer.files[0]; if (!file || !file.type.startsWith('image/')) return; const reader = new FileReader(); reader.onload = (ev) => { addMessage(`[GENIMG:${ev.target.result}]`, 'user'); generateReply(); }; reader.readAsDataURL(file); }
 function openSettings() { document.getElementById('apiKey').value = settings.apiKey || ''; document.getElementById('proxyUrl').value = settings.proxyUrl || ''; document.getElementById('imageApiKey').value = settings.imageApiKey || ''; document.getElementById('imageApiUrl').value = settings.imageApiUrl || ''; document.getElementById('customName').value = getCurrentChat()?.customName || ''; document.getElementById('heatSlider').value = settings.heat || 80; document.getElementById('bodyDesc').value = settings.bodyDesc || ''; document.getElementById('movementDesc').value = settings.movementDesc || ''; document.getElementById('voiceDesc').value = settings.voiceDesc || ''; document.getElementById('settingsModal').classList.add('show'); }

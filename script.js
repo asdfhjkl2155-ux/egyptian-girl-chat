@@ -12,6 +12,7 @@ let isGenerating = false;
 let isDark = localStorage.getItem('theme') !== 'light';
 let fontSize = settings.fontSize || 15;
 let soundEnabled = settings.sound !== false;
+let focusMode = false;
 
 const characters = {
   rooftop: { name: "نور", avatar: "👩", system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. المستخدم جارك المقابل. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة.", bio: "بنشر الغسيل 💜", intro: "هلا، أنا نور." },
@@ -191,8 +192,10 @@ function startNewChat() {
 }
 
 function openSettings() {
-  document.getElementById('apiKey').value = settings.apiKey || '';
-  document.getElementById('proxyUrl').value = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
+  const el = document.getElementById('apiKey');
+  if (el) el.value = settings.apiKey || '';
+  const p = document.getElementById('proxyUrl');
+  if (p) p.value = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
   document.getElementById('settingsModal')?.classList.add('show');
 }
 
@@ -201,10 +204,14 @@ function closeSettings() {
 }
 
 function saveSettings() {
-  settings.apiKey = document.getElementById('apiKey').value.trim();
-  settings.proxyUrl = document.getElementById('proxyUrl').value.trim() || 'https://api.x.ai/v1/chat/completions';
-  settings.heat = parseInt(document.getElementById('heatSlider')?.value) || 80;
-  settings.temperature = parseFloat(document.getElementById('tempSlider')?.value) || 0.85;
+  const k = document.getElementById('apiKey');
+  if (k) settings.apiKey = k.value.trim();
+  const p = document.getElementById('proxyUrl');
+  if (p) settings.proxyUrl = p.value.trim() || 'https://api.x.ai/v1/chat/completions';
+  const h = document.getElementById('heatSlider');
+  if (h) settings.heat = parseInt(h.value) || 80;
+  const t = document.getElementById('tempSlider');
+  if (t) settings.temperature = parseFloat(t.value) || 0.85;
   settings.char = selectedChar;
   saveAll();
   closeSettings();
@@ -222,6 +229,19 @@ function toggleFocusMode() { focusMode = !focusMode; alert(focusMode ? 'وضع �
 function searchInChat() { alert('البحث قيد التطوير'); }
 function showGallery() { alert('المعرض قيد التطوير'); }
 function regenerateLast() { generateReply(); }
+function openCharSettings() { alert('إعدادات الشخصية قيد التطوير'); }
+function toggleEmojiPicker() { alert('الإيموجي قيد التطوير'); }
+function uploadImage() { alert('إرسال الصور قيد التطوير'); }
+function changeFontSize(delta) {
+  fontSize = Math.max(12, Math.min(22, fontSize + delta));
+  settings.fontSize = fontSize;
+  saveAll();
+  renderMessages();
+}
+function exportChat() { alert('التصدير قيد التطوير'); }
+function exportJSON() { alert('التصدير قيد التطوير'); }
+function printChat() { window.print(); }
+function scrollToBottom() { if (chatEl) chatEl.scrollTop = chatEl.scrollHeight; }
 
 function runDiagnostics() {
   const results = [];
@@ -301,4 +321,4 @@ if (inputEl) {
 }
 renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); } else { showEmptyState(); }
-console.log('نور تشات جاهز');
+console.log('نور تشات جاهز - نسخة مستقرة');

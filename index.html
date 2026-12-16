@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>نور تشات</title>
-  <link rel="stylesheet" href="style.css?v=58">
+  <link rel="stylesheet" href="style.css?v=59">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -29,6 +29,7 @@
       </div>
     </div>
 
+    <div id="pinnedBar" class="pinned-bar" style="display:none;"></div>
     <div class="chat-container" id="chat"></div>
 
     <div id="quickReplies" class="quick-replies"></div>
@@ -70,6 +71,23 @@
       <button onclick="toggleTheme()">🌙 تغيير الوضع</button>
       <button onclick="regenerateLast()">↻ إعادة التوليد</button>
       <button class="close-btn" onclick="document.getElementById('moreModal').classList.remove('show')">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="modal" id="searchModal">
+    <div class="modal-content">
+      <h2>بحث في المحادثة</h2>
+      <input type="text" id="searchInput" placeholder="اكتب كلمة للبحث..." oninput="doSearch()">
+      <div id="searchResults" style="margin-top:12px;max-height:300px;overflow:auto;"></div>
+      <button class="close-btn" onclick="document.getElementById('searchModal').classList.remove('show')">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="modal" id="galleryModal">
+    <div class="modal-content">
+      <h2>معرض الصور</h2>
+      <div id="galleryGrid" class="gallery-grid"></div>
+      <button class="close-btn" onclick="document.getElementById('galleryModal').classList.remove('show')">إغلاق</button>
     </div>
   </div>
 
@@ -124,7 +142,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="images.js?v=58"></script>
-  <script src="script.js?v=58"></script>
+  <script src="images.js?v=59"></script>
+  <script src="script.js?v=59"></script>
 </body>
 </html>

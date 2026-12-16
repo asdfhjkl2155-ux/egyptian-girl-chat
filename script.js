@@ -52,7 +52,7 @@ async function generateImageWithXAI(description) {
   const heatExtra = heat >= 85 ? 'provocative pose, revealing, seductive expression, wet glistening skin, sheer transparent fabric clinging to body, suggestive' : 'attractive, elegant';
   const prompt = `${style}, ${description}, ${bodyDesc}, ${heatExtra}, photorealistic, cinematic lighting, high detail, sensual atmosphere`;
   try {
-    const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image', prompt, n: 1, response_format: 'url' }) });
+    const res = await fetch(imageUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model: 'grok-imagine-image-2.0', prompt, n: 1, response_format: 'url' }) });
     const data = await res.json();
     if (!res.ok) return { error: `HTTP ${res.status}: ${data.error?.message || data.message || 'Unknown error'}` };
     if (data.data && data.data[0] && data.data[0].url) return { url: data.data[0].url };

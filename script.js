@@ -59,10 +59,10 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "سكس شات", online: 21, members: 24652 },
-  { name: "هايجة شات", online: 5, members: 785 },
-  { name: "للملكات والفحول", online: 3, members: 1488 },
-  { name: "سمسم", online: 2, members: 15 }
+  { name: "سكس شات", char: "bus", online: 21, members: 24652 },
+  { name: "هايجة شات", char: "rooftop", online: 5, members: 785 },
+  { name: "للملكات والفحول", char: "neighbor", online: 3, members: 1488 },
+  { name: "سمسم", char: "cleaner", online: 2, members: 15 }
 ];
 
 const scenarios = [
@@ -109,12 +109,29 @@ function renderDiscover() {
 function renderRooms() {
   const list = document.getElementById('roomsList');
   if (!list) return;
-  list.innerHTML = rooms.map(r => `
-    <div style="padding:14px;border-bottom:1px solid #1e2a35;margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,0.05);">
+  list.innerHTML = rooms.map((r, i) => `
+    <div onclick="openRoom(${i})" style="padding:14px;border-bottom:1px solid #1e2a35;margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,0.05);cursor:pointer;">
       <div style="font-weight:600;font-size:16px;">${r.name}</div>
       <div style="font-size:13px;opacity:0.7;margin-top:4px;">متصل ${r.online} • عضو ${r.members}</div>
     </div>
   `).join('');
+}
+
+function openRoom(index) {
+  const room = rooms[index];
+  if (!room) return;
+  selectedChar = room.char;
+  const id = Date.now().toString();
+  const char = characters[room.char] || characters.rooftop;
+  chats.unshift({ id, char: room.char, title: room.name, messages: [], customName: room.name, unread: 0, pinned: false, muted: false });
+  currentChatId = id;
+  saveAll();
+  renderChatList();
+  renderMessages();
+  updateHeader();
+  showQuickReplies();
+  addMessage('هلا، أنا في غرفة ' + room.name, 'bot');
+  switchView('chats');
 }
 
 function renderStats() {
@@ -939,4 +956,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v88');
+console.log('نور تشات - نسخة موبايل v89');

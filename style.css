@@ -23,12 +23,18 @@ body.focus-mode .quick-replies {
 body.focus-mode .main {
   padding-bottom: 0;
 }
-.view { display: none; flex: 1; flex-direction: column; height: 100%; }
+.view { display: none; flex: 1; flex-direction: column; height: 100%; overflow: hidden; }
 .view.active { display: flex; }
+#homeContent {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .discover-content, .rooms-content, .profile-content {
   flex: 1;
   overflow-y: auto;
   padding: 16px;
+  -webkit-overflow-scrolling: touch;
 }
 .profile-content button {
   width: 100%;

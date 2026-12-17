@@ -59,10 +59,10 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم على سطح البيت، بتنشروا الغسيل وتتكلموا." },
-  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم في الباص العام، قاعدين جنب بعض." },
-  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم في فندق، ليلى بتنظف وياسمين بتستريح." },
-  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم في البيت، سارة الجارة ونور الخدامة." }
+  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم على سطح البيت، بتنشروا الغسيل وتتكلموا. المستخدم غريب ومش معروف." },
+  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم في الباص العام، قاعدين جنب بعض. المستخدم غريب ومش معروف." },
+  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم في فندق، ليلى بتنظف وياسمين بتستريح. المستخدم غريب ومش معروف." },
+  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم في البيت، سارة الجارة ونور الخدامة. المستخدم غريب ومش معروف." }
 ];
 
 const scenarios = [
@@ -499,9 +499,9 @@ function buildSystemPrompt() {
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "ردي باختصار باسمك في الأول مرة واحدة فقط. مثال: نور: هلا.\n";
-    prompt += "متكرريش كلام أي شخصية تانية. قولي حاجة من عندك.\n";
-    prompt += "خليك في سياق الغرفة.\n";
+    prompt += "المستخدم غريب ومش معروف. متكونيش ودودة أوي من الأول. ردي باختصار وبحذر.\n";
+    prompt += "لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها بس.\n";
+    prompt += "ابدأي ردك باسمك مرة واحدة بس.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -575,7 +575,7 @@ async function generateSecondReply(chat) {
   if (!apiKey) return;
   try {
     const otherNames = chat.roomChars.filter(c => c !== secondKey).map(c => characters[c]?.name).filter(Boolean).join(' و ');
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nردي باختصار باسمك في الأول مرة واحدة فقط. متكرريش كلام الشخصية التانية. قولي حاجة مختلفة أو ردي عليها باختصار. خليك في سياق الغرفة.";
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nالمستخدم غريب ومش معروف. متكونيش ودودة أوي من الأول. ردي باختصار وبحذر. لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها بس. ابدأي ردك باسمك مرة واحدة بس.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
@@ -998,4 +998,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v97');
+console.log('نور تشات - نسخة موبايل v98');

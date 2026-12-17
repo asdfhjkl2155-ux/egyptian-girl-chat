@@ -499,8 +499,8 @@ function buildSystemPrompt() {
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "ردي باختصار باسمك في الأول (مثال: مروة: هلا). متكتبيش اسمك مرتين.\n";
-    prompt += "لو الشخصية التانية قالت حاجة، ردي عليها باختصار.\n";
+    prompt += "ردي باختصار. ابدأي ردك باسمك مرة واحدة بس (مثال: ليلى: هلا).\n";
+    prompt += "متكرريش كلام الشخصية التانية. قولي حاجة مختلفة.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -574,14 +574,14 @@ async function generateSecondReply(chat) {
   if (!apiKey) return;
   try {
     const otherNames = chat.roomChars.filter(c => c !== secondKey).map(c => characters[c]?.name).filter(Boolean).join(' و ');
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nردي باختصار باسمك في الأول (مثال: هدى: تمام). متكتبيش اسمك مرتين. لو الشخصية التانية قالت حاجة، ردي عليها باختصار.";
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nردي باختصار. ابدأي ردك باسمك مرة واحدة بس. متكرريش كلام الشخصية التانية. قولي حاجة مختلفة أو ردي عليها باختصار.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model: settings.model || 'grok-4',
         messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
-        temperature: 0.85
+        temperature: 0.9
       })
     });
     const data = await res.json();
@@ -997,4 +997,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v95');
+console.log('نور تشات - نسخة موبايل v96');

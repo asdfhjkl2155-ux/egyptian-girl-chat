@@ -606,43 +606,76 @@ async function generateSecondReply(chat) {
   } catch (e) {}
 }
 
-function generateImageInChat() {
-  const key = settings.imageApiKey;
-  const url = settings.imageApiUrl;
-  if (!key || !url) {
-    showToast('محتاج مفتاح ورابط API للصور في الإعدادات');
+async function generateImageInChat() {
+  const apiKey = settings.apiKey;
+  if (!apiKey) {
+    showToast('أدخل مفتاح Grok API في الإعدادات');
     openSettings();
     return;
   }
-  const prompt = inputEl.value.trim() || 'صورة للشخصية';
-  showToast('جاري توليد الصورة... (محتاج API شغال)');
-  addMessage('جاري توليد الصورة: ' + prompt + '\n(لو مش ظاهر، تأكد من مفتاح API)', 'bot');
+  const prompt = inputEl.value.trim() || 'صورة للشخصية المصرية';
+  showToast('جاري توليد الصورة...');
+  addMessage('جاري توليد الصورة...', 'bot');
+  try {
+    const res = await fetch('https://api.x.ai/v1/images/generations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+      body: JSON.stringify({
+        model: 'grok-2-image',
+        prompt: prompt,
+        n: 1,
+        response_format: 'url'
+      })
+    });
+    const data = await res.json();
+    if (data.data && data.data[0] && data.data[0].url) {
+      addMessage(data.data[0].url, 'bot');
+    } else if (data.error) {
+      addMessage('خطأ في توليد الصورة: ' + (data.error.message || 'غير معروف'), 'bot');
+    } else {
+      addMessage('الصورة مش متاحة حاليًا من Grok. جرب لاحقًا.', 'bot');
+    }
+  } catch (e) {
+    addMessage('خطأ في الاتصال: ' + e.message, 'bot');
+  }
 }
 
-function generateVideoInChat() {
-  const key = settings.videoApiKey;
-  const url = settings.videoApiUrl;
-  if (!key || !url) {
-    showToast('محتاج مفتاح ورابط API للفيديو في الإعدادات');
-    openSettings();
-    return;
-  }
-  const prompt = inputEl.value.trim() || 'فيديو للشخصية';
-  showToast('جاري توليد الفيديو... (محتاج API شغال)');
-  addMessage('جاري توليد الفيديو: ' + prompt + '\n(لو مش ظاهر، تأكد من مفتاح API)', 'bot');
+async function generateVideoInChat() {
+  showToast('توليد الفيديو مش متاح من Grok حاليًا');
+  addMessage('توليد الفيديو مش متاح من Grok حاليًا. جرب الصور أو الصوت.', 'bot');
 }
 
-function generateAudioInChat() {
-  const key = settings.audioApiKey;
-  const url = settings.audioApiUrl;
-  if (!key || !url) {
-    showToast('محتاج مفتاح ورابط API للصوت في الإعدادات');
+async function generateAudioInChat() {
+  const apiKey = settings.apiKey;
+  if (!apiKey) {
+    showToast('أدخل مفتاح Grok API في الإعدادات');
     openSettings();
     return;
   }
-  const prompt = inputEl.value.trim() || 'صوت للشخصية';
-  showToast('جاري توليد الصوت... (محتاج API شغال)');
-  addMessage('جاري توليد الصوت: ' + prompt + '\n(لو مش ظاهر، تأكد من مفتاح API)', 'bot');
+  const text = inputEl.value.trim() || 'هلا، أنا نور';
+  showToast('جاري توليد الصوت...');
+  addMessage('جاري توليد الصوت...', 'bot');
+  try {
+    // Grok TTS endpoint (if available)
+    const res = await fetch('https://api.x.ai/v1/audio/speech', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+      body: JSON.stringify({
+        model: 'tts-1',
+        input: text,
+        voice: 'alloy'
+      })
+    });
+    if (res.ok) {
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      addMessage(url, 'bot');
+    } else {
+      addMessage('توليد الصوت مش متاح من Grok حاليًا. جرب لاحقًا.', 'bot');
+    }
+  } catch (e) {
+    addMessage('توليد الصوت مش متاح من Grok حاليًا.', 'bot');
+  }
 }
 
 function doSend() {
@@ -1008,4 +1041,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v102');
+console.log('نور تشات - نسخة موبايل v103');

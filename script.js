@@ -89,18 +89,22 @@ function switchView(view) {
 function renderHome() {
   const homeEl = document.getElementById('homeContent');
   if (!homeEl) return;
-  const recent = chats.slice(0, 4);
+  const recent = chats.slice(0, 5);
   homeEl.innerHTML = `
-    <div style="padding:20px;">
-      <div style="text-align:center;margin-bottom:24px;">
-        <div style="font-size:48px;margin-bottom:8px;">💜</div>
-        <h2 style="margin:0;">أهلين في نور</h2>
-        <p style="opacity:0.7;margin:8px 0 0;">ابدأ محادثة أو افتح غرفة</p>
+    <div style="padding:16px;">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="font-size:40px;margin-bottom:8px;">💜</div>
+        <h2 style="margin:0;font-size:22px;">أهلين في نور</h2>
       </div>
-      <button onclick="openCharSelect()" style="width:100%;padding:16px;font-size:18px;margin-bottom:20px;background:#1d9e75;">+ ابدأ محادثة جديدة</button>
-      ${recent.length > 0 ? '<h3 style="margin:16px 0 8px;">آخر المحادثات</h3>' + recent.map(c => `<div onclick="openChat('${c.id}')" style="padding:14px;background:rgba(255,255,255,0.05);border-radius:10px;margin-bottom:8px;cursor:pointer;">${c.title || 'محادثة'}</div>`).join('') : ''}
-      <h3 style="margin:20px 0 8px;">الغرف</h3>
-      ${rooms.map((r, i) => `<div onclick="openRoom(${i})" style="padding:14px;background:rgba(255,255,255,0.05);border-radius:10px;margin-bottom:8px;cursor:pointer;"><div style="font-weight:600;">${r.name}</div><div style="font-size:12px;opacity:0.6;margin-top:4px;">${r.intro}</div></div>`).join('')}
+      <button onclick="openCharSelect()" style="width:100%;padding:14px;font-size:16px;margin-bottom:16px;background:#1d9e75;border:none;border-radius:10px;color:#fff;">+ ابدأ محادثة جديدة</button>
+      ${recent.length > 0 ? '<div style="font-weight:600;margin:16px 0 8px;">آخر المحادثات</div>' + recent.map(c => {
+        const char = characters[c.char] || characters.rooftop;
+        const last = c.messages?.[c.messages.length - 1];
+        const preview = last ? last.content.slice(0, 35) : 'محادثة جديدة';
+        return `<div onclick="openChat('${c.id}')" style="padding:12px;background:rgba(255,255,255,0.05);border-radius:10px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:10px;"><div style="width:40px;height:40px;border-radius:50%;background:#1d9e75;display:flex;align-items:center;justify-content:center;font-size:20px;">${char.avatar}</div><div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:14px;">${c.title || char.name}</div><div style="font-size:12px;opacity:0.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview}</div></div></div>`;
+      }).join('') : ''}
+      <div style="font-weight:600;margin:20px 0 8px;">الغرف</div>
+      ${rooms.map((r, i) => `<div onclick="openRoom(${i})" style="padding:12px;background:rgba(255,255,255,0.05);border-radius:10px;margin-bottom:8px;cursor:pointer;"><div style="font-weight:600;font-size:14px;">${r.name}</div><div style="font-size:12px;opacity:0.6;margin-top:2px;">${r.intro}</div></div>`).join('')}
     </div>
   `;
 }
@@ -1081,4 +1085,4 @@ if (currentChatId && getCurrentChat()) {
 }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v113');
+console.log('نور تشات - نسخة موبايل v114');

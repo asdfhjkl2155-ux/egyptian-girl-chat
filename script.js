@@ -499,8 +499,9 @@ function buildSystemPrompt() {
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "ردي باختصار. ابدأي ردك باسمك مرة واحدة بس (مثال: ليلى: هلا).\n";
-    prompt += "متكرريش كلام الشخصية التانية. قولي حاجة مختلفة.\n";
+    prompt += "ردي باختصار باسمك في الأول مرة واحدة فقط. مثال: نور: هلا.\n";
+    prompt += "متكرريش كلام أي شخصية تانية. قولي حاجة من عندك.\n";
+    prompt += "خليك في سياق الغرفة.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -574,7 +575,7 @@ async function generateSecondReply(chat) {
   if (!apiKey) return;
   try {
     const otherNames = chat.roomChars.filter(c => c !== secondKey).map(c => characters[c]?.name).filter(Boolean).join(' و ');
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nردي باختصار. ابدأي ردك باسمك مرة واحدة بس. متكرريش كلام الشخصية التانية. قولي حاجة مختلفة أو ردي عليها باختصار.";
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nردي باختصار باسمك في الأول مرة واحدة فقط. متكرريش كلام الشخصية التانية. قولي حاجة مختلفة أو ردي عليها باختصار. خليك في سياق الغرفة.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
@@ -997,4 +998,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v96');
+console.log('نور تشات - نسخة موبايل v97');

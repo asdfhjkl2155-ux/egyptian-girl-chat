@@ -59,10 +59,10 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "سكس شات", char: "bus", online: 21, members: 24652 },
-  { name: "هايجة شات", char: "rooftop", online: 5, members: 785 },
-  { name: "للملكات والفحول", char: "neighbor", online: 3, members: 1488 },
-  { name: "سمسم", char: "cleaner", online: 2, members: 15 }
+  { name: "سكس شات", chars: ["bus", "rooftop"], online: 21, members: 24652, intro: "الغرفة فيها مروة ونور. ادخل وشارك." },
+  { name: "هايجة شات", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة. ادخل وشارك." },
+  { name: "للملكات والفحول", chars: ["neighbor", "teacher"], online: 3, members: 1488, intro: "الغرفة فيها سارة وهدى. ادخل وشارك." },
+  { name: "سمسم", chars: ["cleaner", "nurse"], online: 2, members: 15, intro: "الغرفة فيها ليلى وياسمين. ادخل وشارك." }
 ];
 
 const scenarios = [
@@ -113,6 +113,7 @@ function renderRooms() {
     <div onclick="openRoom(${i})" style="padding:14px;border-bottom:1px solid #1e2a35;margin-bottom:8px;border-radius:12px;background:rgba(255,255,255,0.05);cursor:pointer;">
       <div style="font-weight:600;font-size:16px;">${r.name}</div>
       <div style="font-size:13px;opacity:0.7;margin-top:4px;">متصل ${r.online} • عضو ${r.members}</div>
+      <div style="font-size:12px;opacity:0.5;margin-top:4px;">${r.intro}</div>
     </div>
   `).join('');
 }
@@ -120,17 +121,15 @@ function renderRooms() {
 function openRoom(index) {
   const room = rooms[index];
   if (!room) return;
-  selectedChar = room.char;
   const id = Date.now().toString();
-  const char = characters[room.char] || characters.rooftop;
-  chats.unshift({ id, char: room.char, title: room.name, messages: [], customName: room.name, unread: 0, pinned: false, muted: false });
+  chats.unshift({ id, char: room.chars[0], title: room.name, messages: [], customName: room.name, unread: 0, pinned: false, muted: false, isRoom: true, roomChars: room.chars });
   currentChatId = id;
   saveAll();
   renderChatList();
   renderMessages();
   updateHeader();
   showQuickReplies();
-  addMessage('هلا، أنا في غرفة ' + room.name, 'bot');
+  addMessage(room.intro, 'bot');
   switchView('chats');
 }
 
@@ -453,7 +452,7 @@ function updateHeader() {
   const avatarEl = document.getElementById('avatar');
   const statusEl = document.getElementById('charStatus');
   if (nameEl) nameEl.textContent = chat?.customName || char.name;
-  if (statusEl) statusEl.textContent = 'متصل';
+  if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';
   if (avatarEl) {
     if (char.image) {
       avatarEl.style.backgroundImage = `url(${char.image})`;
@@ -537,9 +536,12 @@ async function generateReply() {
     });
     const data = await res.json();
     if (loading.parentNode) loading.remove();
-    if (statusEl) statusEl.textContent = 'متصل';
+    if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';
     if (data.choices && data.choices[0] && data.choices[0].message) {
       addMessage(data.choices[0].message.content.trim(), 'bot');
+      if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
+        setTimeout(() => generateRoomReply(chat), 1500);
+      }
     } else if (data.error) {
       addMessage('خطأ من API: ' + (data.error.message || JSON.stringify(data.error)), 'bot');
     } else {
@@ -547,11 +549,36 @@ async function generateReply() {
     }
   } catch (e) {
     if (loading.parentNode) loading.remove();
-    if (statusEl) statusEl.textContent = 'متصل';
+    if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';
     addMessage('خطأ في الاتصال: ' + e.message, 'bot');
   } finally {
     isGenerating = false;
   }
+}
+
+async function generateRoomReply(chat) {
+  if (!chat.roomChars || chat.roomChars.length < 2) return;
+  const secondChar = chat.roomChars[1];
+  const char = characters[secondChar];
+  if (!char) return;
+  const apiKey = settings.apiKey;
+  const proxyUrl = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
+  if (!apiKey) return;
+  try {
+    const res = await fetch(proxyUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+      body: JSON.stringify({
+        model: settings.model || 'grok-4',
+        messages: [{ role: 'system', content: char.system + "\nاتكلمي بعامية مصرية. ردي باختصار." }, ...(chat.messages || []).slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
+        temperature: 0.85
+      })
+    });
+    const data = await res.json();
+    if (data.choices && data.choices[0] && data.choices[0].message) {
+      addMessage(char.name + ': ' + data.choices[0].message.content.trim(), 'bot');
+    }
+  } catch (e) {}
 }
 
 function generateImageInChat() {
@@ -956,4 +983,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v89');
+console.log('نور تشات - نسخة موبايل v90');

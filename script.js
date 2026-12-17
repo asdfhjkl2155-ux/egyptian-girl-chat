@@ -519,11 +519,10 @@ function cleanReply(reply, name) {
   reply = reply.trim();
   const names = Object.values(characters).map(c => c.name);
   for (const n of names) {
-    if (reply.startsWith(n + ':')) {
-      reply = reply.slice(n.length + 1).trim();
-    }
+    const pattern = new RegExp('^' + n + '[:：]\s*', 'i');
+    reply = reply.replace(pattern, '');
   }
-  return name + ': ' + reply;
+  return name + ': ' + reply.trim();
 }
 
 async function generateReply() {
@@ -587,14 +586,14 @@ async function generateSecondReply(chat, firstReply) {
   if (!apiKey) return;
   try {
     const firstName = characters[chat.char]?.name || 'الأولى';
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + firstName + ". " + (chat.scenario || '') + "\nالمستخدم غريب ومش معروف. كوني محترمة وهادية. ردي باختصار.\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\nردي عليها أو أضيفي حاجة، متكرريش نفس كلامها. لو هي ردت كويس، ممكن توافق أو تكملي. متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.";
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + firstName + ". " + (chat.scenario || '') + "\nالمستخدم غريب ومش معروف. كوني محترمة وهادية. ردي باختصار.\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nمهم جدًا:\n- متكرريش كلامها خالص.\n- ردي عليها أو أضيفي حاجة مختلفة.\n- لو هي رفضت، ممكن توافق بس بطريقة تانية أو تقولي رأيك.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- خلي ردك قصير ومختلف.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model: settings.model || 'grok-4',
-        messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
-        temperature: 0.9
+        messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
+        temperature: 0.95
       })
     });
     const data = await res.json();
@@ -1049,4 +1048,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v105');
+console.log('نور تشات - نسخة موبايل v106');

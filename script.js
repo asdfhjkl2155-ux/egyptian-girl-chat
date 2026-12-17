@@ -641,14 +641,14 @@ async function generateImageInChat() {
 }
 
 async function generateVideoInChat() {
-  showToast('توليد الفيديو مش متاح من Grok حاليًا');
-  addMessage('توليد الفيديو مش متاح من Grok حاليًا. جرب الصور أو الصوت.', 'bot');
+  showToast('توليد الفيديو مش متاح حاليًا');
+  addMessage('توليد الفيديو مش متاح حاليًا.', 'bot');
 }
 
 async function generateAudioInChat() {
-  const apiKey = settings.apiKey;
-  if (!apiKey) {
-    showToast('أدخل مفتاح Grok API في الإعدادات');
+  const elKey = settings.elevenlabsKey;
+  if (!elKey) {
+    showToast('أدخل مفتاح ElevenLabs في الإعدادات');
     openSettings();
     return;
   }
@@ -656,14 +656,17 @@ async function generateAudioInChat() {
   showToast('جاري توليد الصوت...');
   addMessage('جاري توليد الصوت...', 'bot');
   try {
-    // Grok TTS endpoint (if available)
-    const res = await fetch('https://api.x.ai/v1/audio/speech', {
+    const voiceId = settings.elevenlabsVoice || '21m00Tcm4TlvDq8ikWAM';
+    const res = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + voiceId, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+      headers: {
+        'Content-Type': 'application/json',
+        'xi-api-key': elKey
+      },
       body: JSON.stringify({
-        model: 'tts-1',
-        input: text,
-        voice: 'alloy'
+        text: text,
+        model_id: 'eleven_multilingual_v2',
+        voice_settings: { stability: 0.5, similarity_boost: 0.75 }
       })
     });
     if (res.ok) {
@@ -671,10 +674,11 @@ async function generateAudioInChat() {
       const url = URL.createObjectURL(blob);
       addMessage(url, 'bot');
     } else {
-      addMessage('توليد الصوت مش متاح من Grok حاليًا. جرب لاحقًا.', 'bot');
+      const err = await res.text();
+      addMessage('خطأ في توليد الصوت: ' + err.slice(0, 100), 'bot');
     }
   } catch (e) {
-    addMessage('توليد الصوت مش متاح من Grok حاليًا.', 'bot');
+    addMessage('خطأ في الاتصال: ' + e.message, 'bot');
   }
 }
 
@@ -752,6 +756,8 @@ function openSettings() {
   if (ak) ak.value = settings.audioApiKey || '';
   const au = document.getElementById('audioApiUrl');
   if (au) au.value = settings.audioApiUrl || '';
+  const elk = document.getElementById('elevenlabsKey');
+  if (elk) elk.value = settings.elevenlabsKey || '';
   const h = document.getElementById('heatSlider');
   if (h) h.value = settings.heat || 80;
   const t = document.getElementById('tempSlider');
@@ -780,6 +786,8 @@ function saveSettings() {
   if (ak) settings.audioApiKey = ak.value.trim();
   const au = document.getElementById('audioApiUrl');
   if (au) settings.audioApiUrl = au.value.trim();
+  const elk = document.getElementById('elevenlabsKey');
+  if (elk) settings.elevenlabsKey = elk.value.trim();
   const h = document.getElementById('heatSlider');
   if (h) settings.heat = parseInt(h.value) || 80;
   const t = document.getElementById('tempSlider');
@@ -1041,4 +1049,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v103');
+console.log('نور تشات - نسخة موبايل v104');

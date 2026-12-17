@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="نور">
-  <link rel="manifest" href="manifest.json?v=103">
+  <link rel="manifest" href="manifest.json?v=104">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور</title>
-  <link rel="stylesheet" href="style.css?v=103">
+  <link rel="stylesheet" href="style.css?v=104">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -112,7 +112,7 @@
 
   <div class="modal" id="emojiModal">
     <div class="modal-content">
-      <h2>إيموجي</h2>
+      <h2>إيمواجي</h2>
       <div class="emoji-grid" id="emojiGrid"></div>
       <button class="close-btn" onclick="document.getElementById('emojiModal').classList.remove('show')">إغلاق</button>
     </div>
@@ -192,6 +192,9 @@
       <label>رابط API (للردود)</label>
       <input type="text" id="proxyUrl" placeholder="https://api.x.ai/v1/chat/completions">
       <hr style="margin:16px 0;border-color:#1e2a35;">
+      <label>مفتاح ElevenLabs (للصوت)</label>
+      <input type="password" id="elevenlabsKey" placeholder="xi-...">
+      <hr style="margin:16px 0;border-color:#1e2a35;">
       <label>مفتاح API للصور</label>
       <input type="password" id="imageApiKey" placeholder="مفتاح الصور">
       <label>رابط API للصور</label>
@@ -202,7 +205,7 @@
       <label>رابط API للفيديو</label>
       <input type="text" id="videoApiUrl" placeholder="https://api.example.com/videos">
       <hr style="margin:16px 0;border-color:#1e2a35;">
-      <label>مفتاح API للصوت</label>
+      <label>مفتاح API للصوت (اختياري)</label>
       <input type="password" id="audioApiKey" placeholder="مفتاح الصوت">
       <label>رابط API للصوت</label>
       <input type="text" id="audioApiUrl" placeholder="https://api.example.com/audio">
@@ -240,10 +243,10 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js?v=103');
+      navigator.serviceWorker.register('/sw.js?v=104');
     }
   </script>
-  <script src="images.js?v=103"></script>
-  <script src="script.js?v=103"></script>
+  <script src="images.js?v=104"></script>
+  <script src="script.js?v=104"></script>
 </body>
 </html>

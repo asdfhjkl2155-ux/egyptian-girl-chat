@@ -499,8 +499,8 @@ function buildSystemPrompt() {
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "ردي باختصار. لو الشخصية التانية قالت حاجة، ردي عليها أو اكملي كلامها.\n";
-    prompt += "متكرريش نفس الكلام. تفاعلي مع اللي بيحصل في الغرفة.\n";
+    prompt += "ردي باختصار باسمك في الأول (مثال: مروة: هلا). متكتبيش اسمك مرتين.\n";
+    prompt += "لو الشخصية التانية قالت حاجة، ردي عليها باختصار.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -541,8 +541,12 @@ async function generateReply() {
     if (loading.parentNode) loading.remove();
     if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';
     if (data.choices && data.choices[0] && data.choices[0].message) {
+      let reply = data.choices[0].message.content.trim();
       const firstChar = characters[chat.char] || characters.rooftop;
-      addMessage(firstChar.name + ': ' + data.choices[0].message.content.trim(), 'bot');
+      if (!reply.startsWith(firstChar.name)) {
+        reply = firstChar.name + ': ' + reply;
+      }
+      addMessage(reply, 'bot');
       if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
         setTimeout(() => generateSecondReply(chat), 2500);
       }
@@ -570,7 +574,7 @@ async function generateSecondReply(chat) {
   if (!apiKey) return;
   try {
     const otherNames = chat.roomChars.filter(c => c !== secondKey).map(c => characters[c]?.name).filter(Boolean).join(' و ');
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nردي باختصار. لو الشخصية التانية قالت حاجة، ردي عليها أو اكملي كلامها. متكرريش نفس الكلام.";
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nردي باختصار باسمك في الأول (مثال: هدى: تمام). متكتبيش اسمك مرتين. لو الشخصية التانية قالت حاجة، ردي عليها باختصار.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
@@ -582,7 +586,11 @@ async function generateSecondReply(chat) {
     });
     const data = await res.json();
     if (data.choices && data.choices[0] && data.choices[0].message) {
-      addMessage(secondChar.name + ': ' + data.choices[0].message.content.trim(), 'bot');
+      let reply = data.choices[0].message.content.trim();
+      if (!reply.startsWith(secondChar.name)) {
+        reply = secondChar.name + ': ' + reply;
+      }
+      addMessage(reply, 'bot');
     }
   } catch (e) {}
 }
@@ -989,4 +997,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v94');
+console.log('نور تشات - نسخة موبايل v95');

@@ -59,10 +59,10 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "سكس شات", chars: ["bus", "rooftop"], online: 21, members: 24652, intro: "الغرفة فيها مروة ونور." },
-  { name: "هايجة شات", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة." },
-  { name: "للملكات والفحول", chars: ["neighbor", "teacher"], online: 3, members: 1488, intro: "الغرفة فيها سارة وهدى." },
-  { name: "سمسم", chars: ["cleaner", "nurse"], online: 2, members: 15, intro: "الغرفة فيها ليلى وياسمين." }
+  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة." },
+  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى." },
+  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين." },
+  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور." }
 ];
 
 const scenarios = [
@@ -986,4 +986,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v91');
+console.log('نور تشات - نسخة موبايل v92');

@@ -517,7 +517,6 @@ function buildSystemPrompt() {
 function cleanReply(reply, name) {
   if (!reply) return '';
   reply = reply.trim();
-  // Remove any name prefixes at the start
   const names = Object.values(characters).map(c => c.name);
   for (const n of names) {
     if (reply.startsWith(n + ':')) {
@@ -556,8 +555,10 @@ async function generateReply() {
     if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';
     if (data.choices && data.choices[0] && data.choices[0].message) {
       let reply = data.choices[0].message.content.trim();
-      const firstChar = characters[chat.char] || characters.rooftop;
-      reply = cleanReply(reply, firstChar.name);
+      if (chat.isRoom) {
+        const firstChar = characters[chat.char] || characters.rooftop;
+        reply = cleanReply(reply, firstChar.name);
+      }
       addMessage(reply, 'bot');
       if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
         setTimeout(() => generateSecondReply(chat), 2500);
@@ -609,39 +610,39 @@ function generateImageInChat() {
   const key = settings.imageApiKey;
   const url = settings.imageApiUrl;
   if (!key || !url) {
-    showToast('أدخل مفتاح ورابط API للصور في الإعدادات');
+    showToast('محتاج مفتاح ورابط API للصور في الإعدادات');
     openSettings();
     return;
   }
   const prompt = inputEl.value.trim() || 'صورة للشخصية';
-  showToast('جاري توليد الصورة...');
-  addMessage('جاري توليد الصورة: ' + prompt, 'bot');
+  showToast('جاري توليد الصورة... (محتاج API شغال)');
+  addMessage('جاري توليد الصورة: ' + prompt + '\n(لو مش ظاهر، تأكد من مفتاح API)', 'bot');
 }
 
 function generateVideoInChat() {
   const key = settings.videoApiKey;
   const url = settings.videoApiUrl;
   if (!key || !url) {
-    showToast('أدخل مفتاح ورابط API للفيديو في الإعدادات');
+    showToast('محتاج مفتاح ورابط API للفيديو في الإعدادات');
     openSettings();
     return;
   }
   const prompt = inputEl.value.trim() || 'فيديو للشخصية';
-  showToast('جاري توليد الفيديو...');
-  addMessage('جاري توليد الفيديو: ' + prompt, 'bot');
+  showToast('جاري توليد الفيديو... (محتاج API شغال)');
+  addMessage('جاري توليد الفيديو: ' + prompt + '\n(لو مش ظاهر، تأكد من مفتاح API)', 'bot');
 }
 
 function generateAudioInChat() {
   const key = settings.audioApiKey;
   const url = settings.audioApiUrl;
   if (!key || !url) {
-    showToast('أدخل مفتاح ورابط API للصوت في الإعدادات');
+    showToast('محتاج مفتاح ورابط API للصوت في الإعدادات');
     openSettings();
     return;
   }
   const prompt = inputEl.value.trim() || 'صوت للشخصية';
-  showToast('جاري توليد الصوت...');
-  addMessage('جاري توليد الصوت: ' + prompt, 'bot');
+  showToast('جاري توليد الصوت... (محتاج API شغال)');
+  addMessage('جاري توليد الصوت: ' + prompt + '\n(لو مش ظاهر، تأكد من مفتاح API)', 'bot');
 }
 
 function doSend() {
@@ -1007,4 +1008,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v101');
+console.log('نور تشات - نسخة موبايل v102');

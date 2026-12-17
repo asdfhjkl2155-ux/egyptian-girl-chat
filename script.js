@@ -144,7 +144,7 @@ function renderStats() {
       <div>عدد المحادثات: <strong>${chats.length}</strong></div>
       <div>إجمالي الرسائل: <strong>${totalMsgs}</strong></div>
       <div>أطول محادثة: <strong>${longest}</strong> رسالة</div>
-      <div style="margin-top:8px;font-size:13px;opacity:0.7;">آخر نسخة احتياطية: ${localStorage.getItem('lastBackup') || 'لم يتم'}</div>
+      <div style="margin-top:8px;opacity:0.7;">آخر نسخة احتياطية: ${localStorage.getItem('lastBackup') || 'لم يتم'}</div>
     </div>
   `;
 }
@@ -561,7 +561,7 @@ async function generateReply() {
       }
       addMessage(reply, 'bot');
       if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
-        setTimeout(() => generateSecondReply(chat), 2500);
+        setTimeout(() => generateSecondReply(chat, reply), 2500);
       }
     } else if (data.error) {
       addMessage('خطأ من API: ' + (data.error.message || JSON.stringify(data.error)), 'bot');
@@ -577,7 +577,7 @@ async function generateReply() {
   }
 }
 
-async function generateSecondReply(chat) {
+async function generateSecondReply(chat, firstReply) {
   if (!chat.roomChars || chat.roomChars.length < 2) return;
   const secondKey = chat.roomChars[1];
   const secondChar = characters[secondKey];
@@ -586,14 +586,14 @@ async function generateSecondReply(chat) {
   const proxyUrl = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
   if (!apiKey) return;
   try {
-    const otherNames = chat.roomChars.filter(c => c !== secondKey).map(c => characters[c]?.name).filter(Boolean).join(' و ');
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nالمستخدم غريب ومش معروف. كوني محترمة وهادية في البداية. متكونيش قاسية أو رافضة أوي. ردي باختصار. لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها. متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة بدون أسماء.";
+    const firstName = characters[chat.char]?.name || 'الأولى';
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + firstName + ". " + (chat.scenario || '') + "\nالمستخدم غريب ومش معروف. كوني محترمة وهادية. ردي باختصار.\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\nردي عليها أو أضيفي حاجة، متكرريش نفس كلامها. لو هي ردت كويس، ممكن توافق أو تكملي. متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model: settings.model || 'grok-4',
-        messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
+        messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
         temperature: 0.9
       })
     });
@@ -1049,4 +1049,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v104');
+console.log('نور تشات - نسخة موبايل v105');

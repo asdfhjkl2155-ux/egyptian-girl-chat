@@ -59,10 +59,10 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة." },
-  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى." },
-  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين." },
-  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور." }
+  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم على سطح البيت، بتنشروا الغسيل وتتكلموا." },
+  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم في الباص العام، قاعدين جنب بعض." },
+  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم في فندق، ليلى بتنظف وياسمين بتستريح." },
+  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم في البيت، سارة الجارة ونور الخدامة." }
 ];
 
 const scenarios = [
@@ -122,7 +122,7 @@ function openRoom(index) {
   const room = rooms[index];
   if (!room) return;
   const id = Date.now().toString();
-  chats.unshift({ id, char: room.chars[0], title: room.name, messages: [], customName: room.name, unread: 0, pinned: false, muted: false, isRoom: true, roomChars: room.chars });
+  chats.unshift({ id, char: room.chars[0], title: room.name, messages: [], customName: room.name, unread: 0, pinned: false, muted: false, isRoom: true, roomChars: room.chars, scenario: room.scenario });
   currentChatId = id;
   saveAll();
   renderChatList();
@@ -130,7 +130,7 @@ function openRoom(index) {
   updateHeader();
   showQuickReplies();
   const names = room.chars.map(c => characters[c]?.name || c).join(' و ');
-  addMessage('الغرفة فيها ' + names + '. ادخل وشارك.', 'bot');
+  addMessage('الغرفة فيها ' + names + '. ' + room.scenario, 'bot');
   switchView('chats');
 }
 
@@ -498,7 +498,8 @@ function buildSystemPrompt() {
   let prompt = char.system + "\n\n";
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
-    prompt += "أنت في غرفة مع " + otherNames + ". ردي باختصار كشخصية في الغرفة.\n";
+    prompt += "أنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\n";
+    prompt += "ردي باختصار، وتفاعلي مع الشخصيات التانية لو مناسب.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -567,7 +568,8 @@ async function generateSecondReply(chat) {
   const proxyUrl = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
   if (!apiKey) return;
   try {
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع شخصيات تانية. ردي باختصار بعامية مصرية.";
+    const otherNames = chat.roomChars.filter(c => c !== secondKey).map(c => characters[c]?.name).filter(Boolean).join(' و ');
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nردي باختصار وتفاعلي مع الشخصيات التانية لو مناسب.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
@@ -986,4 +988,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v92');
+console.log('نور تشات - نسخة موبايل v93');

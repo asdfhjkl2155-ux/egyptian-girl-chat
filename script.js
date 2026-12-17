@@ -499,9 +499,9 @@ function buildSystemPrompt() {
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "المستخدم غريب ومش معروف. متكونيش ودودة أوي من الأول. ردي باختصار وبحذر.\n";
+    prompt += "المستخدم غريب تماماً ومش معروف. متكونيش ودودة. ردي باختصار وبحذر شديد. متقوليش 'يا حبيبي' أو كلام ودود من الأول.\n";
     prompt += "لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها بس.\n";
-    prompt += "ابدأي ردك باسمك مرة واحدة بس.\n";
+    prompt += "ابدأي ردك باسمك مرة واحدة فقط.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -575,7 +575,7 @@ async function generateSecondReply(chat) {
   if (!apiKey) return;
   try {
     const otherNames = chat.roomChars.filter(c => c !== secondKey).map(c => characters[c]?.name).filter(Boolean).join(' و ');
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nالمستخدم غريب ومش معروف. متكونيش ودودة أوي من الأول. ردي باختصار وبحذر. لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها بس. ابدأي ردك باسمك مرة واحدة بس.";
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nالمستخدم غريب تماماً ومش معروف. متكونيش ودودة. ردي باختصار وبحذر شديد. متقوليش 'يا حبيبي' أو كلام ودود من الأول. لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها بس. ابدأي ردك باسمك مرة واحدة فقط.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
@@ -998,4 +998,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v98');
+console.log('نور تشات - نسخة موبايل v99');

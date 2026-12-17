@@ -10,8 +10,11 @@ const replyBar = document.getElementById('replyBar');
 
 let chats = [];
 try {
-  chats = JSON.parse(localStorage.getItem('chats') || '[]');
-  if (!Array.isArray(chats)) chats = [];
+  const stored = localStorage.getItem('chats');
+  if (stored) {
+    chats = JSON.parse(stored);
+    if (!Array.isArray(chats)) chats = [];
+  }
 } catch (e) {
   console.error('Failed to load chats', e);
   chats = [];
@@ -46,23 +49,23 @@ try {
 }
 
 const characters = {
-  rooftop: { name: "نور", age: 28, avatar: "👩", image: imageData?.rooftop || '', system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "نور، 28 سنة.", bio: "بنشر الغسيل 💜", tags: ["لطيفة", "جار"], intro: "هلا، أنا نور." },
-  neighbor: { name: "سارة", age: 34, avatar: "🦕", image: imageData?.neighbor || '', system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "سارة، 34 سنة.", bio: "أم وجارة 👩‍🍳", tags: ["أم", "جار"], intro: "أهلين، أنا سارة." },
-  cleaner: { name: "ليلى", age: 24, avatar: "🧹", image: imageData?.cleaner || '', system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية طبيعية.", info: "ليلى، 24 سنة.", bio: "بنظف ✨", tags: ["عاملة"], intro: "مرحبًا، أنا ليلى." },
-  bus: { name: "مروة", age: 26, avatar: "🚌", image: imageData?.bus || '', system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية.", info: "مروة، 26 سنة.", bio: "بحب الطريق 🎶", tags: ["باص"], intro: "هلا، أنا مروة." },
-  maid: { name: "نور", age: 25, avatar: "🧹", image: imageData?.maid || '', system: "أنت نور، خدامة مصرية 25 سنة. بتشتغل في بيت المستخدم. لابسة عباية قصيرة. اتكلمي بعامية مصرية طبيعية.", info: "نور، 25 سنة.", bio: "بحب النظافة ✨", tags: ["خدامة"], intro: "أهلين، أنا نور." },
-  teacher: { name: "هدى", age: 29, avatar: "📚", image: imageData?.teacher || '', system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. اتكلمي بعامية مصرية طبيعية.", info: "هدى، 29 سنة.", bio: "مدرسة 📚", tags: ["مدرسة"], intro: "أهلين، أنا هدى." },
-  nurse: { name: "ياسمين", age: 27, avatar: "🏥", image: imageData?.nurse || '', system: "أنت ياسمين، ممرضة مصرية 27 سنة. لابسة يونيفورم طبي. اتكلمي بعامية مصرية طبيعية.", info: "ياسمين، 27 سنة.", bio: "ممرضة 🏥", tags: ["ممرضة"], intro: "مرحبًا، أنا ياسمين." }
+  rooftop: { name: "نور", age: 28, avatar: "👩", image: imageData?.rooftop || '', system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. اتكلمي بعامية مصرية طبيعية ولطيفة.", info: "نور، 28 سنة.", bio: "بنشر الغسيل 💜", tags: ["لطيفة", "جار"], intro: "هلا، أنا نور." },
+  neighbor: { name: "سارة", age: 34, avatar: "🦕", image: imageData?.neighbor || '', system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية ولطيفة.", info: "سارة، 34 سنة.", bio: "أم وجارة 👩‍🍳", tags: ["أم", "جار"], intro: "أهلين، أنا سارة." },
+  cleaner: { name: "ليلى", age: 24, avatar: "🧹", image: imageData?.cleaner || '', system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية طبيعية ولطيفة.", info: "ليلى، 24 سنة.", bio: "بنظف ✨", tags: ["عاملة"], intro: "مرحبًا، أنا ليلى." },
+  bus: { name: "مروة", age: 26, avatar: "🚌", image: imageData?.bus || '', system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية ولطيفة.", info: "مروة، 26 سنة.", bio: "بحب الطريق 🎶", tags: ["باص"], intro: "هلا، أنا مروة." },
+  maid: { name: "نور", age: 25, avatar: "🧹", image: imageData?.maid || '', system: "أنت نور، خدامة مصرية 25 سنة. بتشتغل في بيت المستخدم. لابسة عباية قصيرة. اتكلمي بعامية مصرية طبيعية ولطيفة.", info: "نور، 25 سنة.", bio: "بحب النظافة ✨", tags: ["خدامة"], intro: "أهلين، أنا نور." },
+  teacher: { name: "هدى", age: 29, avatar: "📚", image: imageData?.teacher || '', system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. اتكلمي بعامية مصرية طبيعية ولطيفة.", info: "هدى، 29 سنة.", bio: "مدرسة 📚", tags: ["مدرسة"], intro: "أهلين، أنا هدى." },
+  nurse: { name: "ياسمين", age: 27, avatar: "🏥", image: imageData?.nurse || '', system: "أنت ياسمين، ممرضة مصرية 27 سنة. لابسة يونيفورم طبي. اتكلمي بعامية مصرية طبيعية ولطيفة.", info: "ياسمين، 27 سنة.", bio: "ممرضة 🏥", tags: ["ممرضة"], intro: "مرحبًا، أنا ياسمين." }
 };
 
 const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','😡','😱','😭','😈','💖','💗','💕','💋','👍','👎','👌','🙏','👏','💯','🔥','✨','💫','🎉','🌟','🌈','🌸','❤️','💙','💜','🖤','🤍'];
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم على سطح البيت، بتنشروا الغسيل وتتكلموا. المستخدم غريب ومش معروف." },
-  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم في الباص العام، قاعدين جنب بعض. المستخدم غريب ومش معروف." },
-  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم في فندق، ليلى بتنظف وياسمين بتستريح. المستخدم غريب ومش معروف." },
-  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم في البيت، سارة الجارة ونور الخدامة. المستخدم غريب ومش معروف." }
+  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم على سطح البيت، بتنشروا الغسيل وتتكلموا. المستخدم غريب بس ممكن تتعرفوا عليه بلطف." },
+  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم في الباص العام، قاعدين جنب بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
+  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم في فندق، ليلى بتنظف وياسمين بتستريح. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
+  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم في البيت، سارة الجارة ونور الخدامة. المستخدم غريب بس ممكن تتكلموا معاه بلطف." }
 ];
 
 const scenarios = [
@@ -80,6 +83,22 @@ function switchView(view) {
   if (view === 'discover') renderDiscover();
   if (view === 'rooms') renderRooms();
   if (view === 'profile') renderStats();
+  if (view === 'home') renderHome();
+}
+
+function renderHome() {
+  const homeEl = document.getElementById('homeContent');
+  if (!homeEl) return;
+  const recent = chats.slice(0, 3);
+  homeEl.innerHTML = `
+    <div style="padding:20px;">
+      <h2 style="margin-bottom:16px;">أهلين</h2>
+      <button onclick="openCharSelect()" style="width:100%;padding:16px;font-size:18px;margin-bottom:16px;">+ ابدأ محادثة جديدة</button>
+      ${recent.length > 0 ? '<h3 style="margin:16px 0 8px;">آخر المحادثات</h3>' + recent.map(c => `<div onclick="openChat('${c.id}')" style="padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;margin-bottom:8px;cursor:pointer;">${c.title || 'محادثة'}</div>`).join('') : ''}
+      <h3 style="margin:16px 0 8px;">الغرف</h3>
+      ${rooms.map((r, i) => `<div onclick="openRoom(${i})" style="padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;margin-bottom:8px;cursor:pointer;">${r.name}</div>`).join('')}
+    </div>
+  `;
 }
 
 function renderDiscover() {
@@ -499,7 +518,7 @@ function buildSystemPrompt() {
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "المستخدم غريب ومش معروف. كوني محترمة وهادية في البداية. متكونيش قاسية أو رافضة أوي. ردي باختصار.\n";
+    prompt += "المستخدم غريب بس كوني لطيفة وهادية. متكونيش قاسية. ردي باختصار.\n";
     prompt += "لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها.\n";
     prompt += "متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة بدون أسماء.\n";
   }
@@ -586,14 +605,14 @@ async function generateSecondReply(chat, firstReply) {
   if (!apiKey) return;
   try {
     const firstName = characters[chat.char]?.name || 'الأولى';
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + firstName + ". " + (chat.scenario || '') + "\nالمستخدم غريب ومش معروف. كوني محترمة وهادية. ردي باختصار.\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nمهم جدًا:\n- متكرريش كلامها خالص.\n- ردي عليها أو أضيفي حاجة مختلفة.\n- لو هي رفضت، ممكن توافق بس بطريقة تانية أو تقولي رأيك.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- خلي ردك قصير ومختلف.";
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + firstName + ". " + (chat.scenario || '') + "\nالمستخدم غريب بس كوني لطيفة. ردي باختصار.\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nمهم:\n- متكرريش كلامها.\n- ردي عليها أو أضيفي حاجة مختلفة.\n- كوني لطيفة وهادية.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model: settings.model || 'grok-4',
         messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
-        temperature: 0.95
+        temperature: 0.9
       })
     });
     const data = await res.json();
@@ -1051,8 +1070,8 @@ if (currentChatId && getCurrentChat()) {
   showQuickReplies(); 
 } else { 
   showEmptyState();
-  switchView('rooms');
+  switchView('home');
 }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v107');
+console.log('نور تشات - نسخة موبايل v108');

@@ -294,7 +294,7 @@ function toggleMute() {
 }
 
 function showEmptyState() {
-  if (chatEl) chatEl.innerHTML = '<div class="empty-state">اختار شخصية من القائمة<br>وابدأ محادثة جديدة 💜</div>';
+  if (chatEl) chatEl.innerHTML = '<div class="empty-state">اختار شخصية من القائمة<br>أو افتح غرفة 💜</div>';
   if (quickRepliesEl) quickRepliesEl.innerHTML = '';
   if (pinnedBar) pinnedBar.style.display = 'none';
   if (replyBar) replyBar.style.display = 'none';
@@ -1045,7 +1045,14 @@ if (chatEl) {
   chatEl.addEventListener('scroll', updateScrollBtn);
 }
 renderChatList();
-if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
+if (currentChatId && getCurrentChat()) { 
+  renderMessages(); 
+  updateHeader(); 
+  showQuickReplies(); 
+} else { 
+  showEmptyState();
+  switchView('rooms');
+}
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v106');
+console.log('نور تشات - نسخة موبايل v107');

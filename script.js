@@ -901,7 +901,9 @@ function searchAllChats() {
   }
 }
 
-function toggleSidebar() { sidebar?.classList.toggle('show'); }
+function toggleSidebar() { 
+  if (sidebar) sidebar.classList.toggle('show'); 
+}
 function toggleTheme() {
   isDark = !isDark;
   document.body.classList.toggle('light', !isDark);
@@ -1058,6 +1060,15 @@ if (Notification.permission === 'default') {
   Notification.requestPermission();
 }
 initSend();
+
+document.addEventListener('click', function(e) {
+  if (sidebar && sidebar.classList.contains('show')) {
+    if (!sidebar.contains(e.target) && !e.target.closest('.menu-btn')) {
+      sidebar.classList.remove('show');
+    }
+  }
+});
+
 if (inputEl) {
   inputEl.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSend(); }
@@ -1085,4 +1096,4 @@ if (currentChatId && getCurrentChat()) {
 }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v114');
+console.log('نور تشات - نسخة موبايل v115');

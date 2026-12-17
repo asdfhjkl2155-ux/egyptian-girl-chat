@@ -499,9 +499,9 @@ function buildSystemPrompt() {
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "المستخدم غريب تماماً ومش معروف. متكونيش ودودة. ردي باختصار وبحذر شديد. متقوليش 'يا حبيبي' أو كلام ودود من الأول.\n";
-    prompt += "لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها بس.\n";
-    prompt += "متكتبيش اسمك في الرد. ابدأي الكلام مباشرة.\n";
+    prompt += "المستخدم غريب ومش معروف. كوني محترمة وهادية في البداية. متكونيش قاسية أو رافضة أوي. ردي باختصار.\n";
+    prompt += "لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها.\n";
+    prompt += "متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة بدون أسماء.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -517,8 +517,12 @@ function buildSystemPrompt() {
 function cleanReply(reply, name) {
   if (!reply) return '';
   reply = reply.trim();
-  if (reply.startsWith(name + ':')) {
-    reply = reply.slice(name.length + 1).trim();
+  // Remove any name prefixes at the start
+  const names = Object.values(characters).map(c => c.name);
+  for (const n of names) {
+    if (reply.startsWith(n + ':')) {
+      reply = reply.slice(n.length + 1).trim();
+    }
   }
   return name + ': ' + reply;
 }
@@ -582,7 +586,7 @@ async function generateSecondReply(chat) {
   if (!apiKey) return;
   try {
     const otherNames = chat.roomChars.filter(c => c !== secondKey).map(c => characters[c]?.name).filter(Boolean).join(' و ');
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nالمستخدم غريب تماماً ومش معروف. متكونيش ودودة. ردي باختصار وبحذر شديد. متقوليش 'يا حبيبي' أو كلام ودود من الأول. لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها بس. متكتبيش اسمك في الرد. ابدأي الكلام مباشرة.";
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nالمستخدم غريب ومش معروف. كوني محترمة وهادية في البداية. متكونيش قاسية أو رافضة أوي. ردي باختصار. لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها. متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة بدون أسماء.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
@@ -612,7 +616,6 @@ function generateImageInChat() {
   const prompt = inputEl.value.trim() || 'صورة للشخصية';
   showToast('جاري توليد الصورة...');
   addMessage('جاري توليد الصورة: ' + prompt, 'bot');
-  // هنا تقدر تضيف استدعاء API حقيقي لو عندك endpoint
 }
 
 function generateVideoInChat() {
@@ -1004,4 +1007,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v100');
+console.log('نور تشات - نسخة موبايل v101');

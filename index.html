@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="نور">
-  <link rel="manifest" href="manifest.json?v=107">
+  <link rel="manifest" href="manifest.json?v=108">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور</title>
-  <link rel="stylesheet" href="style.css?v=107">
+  <link rel="stylesheet" href="style.css?v=108">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -23,6 +23,16 @@
   </div>
 
   <div class="main">
+    <div id="view-home" class="view">
+      <div class="header">
+        <div class="header-info">
+          <h1>نور</h1>
+          <p>أهلين</p>
+        </div>
+      </div>
+      <div id="homeContent"></div>
+    </div>
+
     <div id="view-chats" class="view active">
       <div class="header">
         <button class="menu-btn" onclick="toggleSidebar()">☰</button>
@@ -95,9 +105,10 @@
   </div>
 
   <div class="bottom-nav">
+    <button class="nav-btn" data-view="home" onclick="switchView('home')">🏠 <span>الرئيسية</span></button>
     <button class="nav-btn" data-view="chats" onclick="switchView('chats')">💬 <span>المحادثات</span></button>
     <button class="nav-btn" data-view="discover" onclick="switchView('discover')">🔍 <span>اكتشف</span></button>
-    <button class="nav-btn active" data-view="rooms" onclick="switchView('rooms')">🏠 <span>الغرف</span></button>
+    <button class="nav-btn" data-view="rooms" onclick="switchView('rooms')">🏠 <span>الغرف</span></button>
     <button class="nav-btn" data-view="profile" onclick="switchView('profile')">👤 <span>حسابي</span></button>
   </div>
 
@@ -243,10 +254,10 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js?v=107');
+      navigator.serviceWorker.register('/sw.js?v=108');
     }
   </script>
-  <script src="images.js?v=107"></script>
-  <script src="script.js?v=107"></script>
+  <script src="images.js?v=108"></script>
+  <script src="script.js?v=108"></script>
 </body>
 </html>

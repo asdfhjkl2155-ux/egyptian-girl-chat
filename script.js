@@ -499,12 +499,13 @@ function buildSystemPrompt() {
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "ردي باختصار، وتفاعلي مع الشخصيات التانية لو مناسب.\n";
+    prompt += "ردي باختصار. لو الشخصية التانية قالت حاجة، ردي عليها أو اكملي كلامها.\n";
+    prompt += "متكرريش نفس الكلام. تفاعلي مع اللي بيحصل في الغرفة.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
   prompt += "حطي إيموجي مناسب.\n";
-  prompt += "خلي الرد قصير ومتماسك.\n";
+  prompt += "خلي الرد قصير (جملة أو اتنين).\n";
   const heat = (charSettings[chat?.char] && charSettings[chat.char].heat) || settings.heat || 80;
   if (heat < 50) prompt += "كوني محتشمة.\n";
   else if (heat < 75) prompt += "كوني لطيفة.\n";
@@ -543,7 +544,7 @@ async function generateReply() {
       const firstChar = characters[chat.char] || characters.rooftop;
       addMessage(firstChar.name + ': ' + data.choices[0].message.content.trim(), 'bot');
       if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
-        setTimeout(() => generateSecondReply(chat), 2000);
+        setTimeout(() => generateSecondReply(chat), 2500);
       }
     } else if (data.error) {
       addMessage('خطأ من API: ' + (data.error.message || JSON.stringify(data.error)), 'bot');
@@ -569,13 +570,13 @@ async function generateSecondReply(chat) {
   if (!apiKey) return;
   try {
     const otherNames = chat.roomChars.filter(c => c !== secondKey).map(c => characters[c]?.name).filter(Boolean).join(' و ');
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nردي باختصار وتفاعلي مع الشخصيات التانية لو مناسب.";
+    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\nردي باختصار. لو الشخصية التانية قالت حاجة، ردي عليها أو اكملي كلامها. متكرريش نفس الكلام.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model: settings.model || 'grok-4',
-        messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-10).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
+        messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
         temperature: 0.85
       })
     });
@@ -988,4 +989,4 @@ renderChatList();
 if (currentChatId) { renderMessages(); updateHeader(); showQuickReplies(); } else { showEmptyState(); }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v93');
+console.log('نور تشات - نسخة موبايل v94');

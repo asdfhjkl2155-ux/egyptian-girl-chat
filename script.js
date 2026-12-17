@@ -62,10 +62,10 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم قاعدين جنب بعض على سطح البيت، بتنشروا الغسيل وتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
+  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم قاعدين جنب بعض على سطح البيت. بتتكلموا مع بعض وبينكم وبين بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
   { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم قاعدين جنب بعض في الباص. بتتكلموا مع بعض وبينكم وبين بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
-  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم في فندق، قاعدين جنب بعض. ليلى بتنظف وياسمين بتستريح. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
-  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم في البيت، قاعدين جنب بعض. سارة الجارة ونور الخدامة. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." }
+  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم قاعدين جنب بعض في الفندق. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
+  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم قاعدين جنب بعض في البيت. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." }
 ];
 
 const scenarios = [
@@ -90,11 +90,6 @@ function renderHome() {
   const homeEl = document.getElementById('homeContent');
   if (!homeEl) return;
   const recent = chats.slice(0, 4);
-  const charCards = Object.keys(characters).slice(0, 4).map(key => {
-    const c = characters[key];
-    const img = c.image ? `<div style="width:50px;height:50px;border-radius:50%;background-image:url(${c.image});background-size:cover;margin:0 auto 6px;"></div>` : `<div style="width:50px;height:50px;border-radius:50%;background:#1d9e75;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:24px;">${c.avatar}</div>`;
-    return `<div onclick="selectedChar='${key}';openCharSelect();" style="text-align:center;cursor:pointer;">${img}<div style="font-size:13px;">${c.name}</div></div>`;
-  }).join('');
   homeEl.innerHTML = `
     <div style="padding:20px;">
       <div style="text-align:center;margin-bottom:24px;">
@@ -103,8 +98,6 @@ function renderHome() {
         <p style="opacity:0.7;margin:8px 0 0;">ابدأ محادثة أو افتح غرفة</p>
       </div>
       <button onclick="openCharSelect()" style="width:100%;padding:16px;font-size:18px;margin-bottom:20px;background:#1d9e75;">+ ابدأ محادثة جديدة</button>
-      <h3 style="margin:16px 0 12px;">الشخصيات</h3>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">${charCards}</div>
       ${recent.length > 0 ? '<h3 style="margin:16px 0 8px;">آخر المحادثات</h3>' + recent.map(c => `<div onclick="openChat('${c.id}')" style="padding:14px;background:rgba(255,255,255,0.05);border-radius:10px;margin-bottom:8px;cursor:pointer;">${c.title || 'محادثة'}</div>`).join('') : ''}
       <h3 style="margin:20px 0 8px;">الغرف</h3>
       ${rooms.map((r, i) => `<div onclick="openRoom(${i})" style="padding:14px;background:rgba(255,255,255,0.05);border-radius:10px;margin-bottom:8px;cursor:pointer;"><div style="font-weight:600;">${r.name}</div><div style="font-size:12px;opacity:0.6;margin-top:4px;">${r.intro}</div></div>`).join('')}
@@ -531,7 +524,7 @@ function buildSystemPrompt() {
     prompt += "أنت قاعد جنب " + otherNames + ". " + (chat.scenario || '') + "\n";
     prompt += "المستخدم غريب بس كوني لطيفة. ردي باختصار.\n";
     prompt += "ممكن تتكلمي معاها أو تردي على كلامه.\n";
-    prompt += "متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n";
+    prompt += "متكتبيش أي اسم خالص في الرد. ابدأي الكلام مباشرة.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -547,12 +540,14 @@ function buildSystemPrompt() {
 function cleanReply(reply, name) {
   if (!reply) return '';
   reply = reply.trim();
-  const names = Object.values(characters).map(c => c.name);
-  for (const n of names) {
-    reply = reply.replace(new RegExp('^' + n + '[:：]\s*', 'gi'), '');
-    reply = reply.replace(new RegExp(n + '[:：]\s*', 'gi'), '');
+  const allNames = Object.values(characters).map(c => c.name);
+  for (const n of allNames) {
+    const pattern1 = new RegExp('^' + n + '[:：]\s*', 'gi');
+    const pattern2 = new RegExp('\n' + n + '[:：]\s*', 'gi');
+    reply = reply.replace(pattern1, '');
+    reply = reply.replace(pattern2, '\n');
   }
-  reply = reply.replace(/^[:：\s]+/, '');
+  reply = reply.replace(/^[\s\n]+/, '');
   return name + ': ' + reply.trim();
 }
 
@@ -617,14 +612,14 @@ async function generateSecondReply(chat, firstReply) {
   if (!apiKey) return;
   try {
     const firstName = characters[chat.char]?.name || 'الأولى';
-    const systemPrompt = secondChar.system + "\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\nالمستخدم غريب بس كوني لطيفة. ردي باختصار.\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nمهم:\n- متكرريش كلامها خالص.\n- ردي عليها أو أضيفي حاجة مختلفة.\n- ممكن تقوليها حاجة أو توافق.\n- كوني لطيفة.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- خلي ردك مختلف عن ردها.";
+    const systemPrompt = secondChar.system + "\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\nالمستخدم غريب بس كوني لطيفة. ردي باختصار.\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nمهم جدًا:\n- متكرريش كلامها خالص.\n- ردي عليها أو قوليها حاجة.\n- ممكن توافق أو تضيف حاجة مختلفة.\n- كوني لطيفة.\n- متكتبيش أي اسم خالص في الرد. ابدأي الكلام مباشرة.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model: settings.model || 'grok-4',
         messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
-        temperature: 0.95
+        temperature: 0.92
       })
     });
     const data = await res.json();

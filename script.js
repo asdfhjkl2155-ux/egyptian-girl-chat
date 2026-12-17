@@ -62,10 +62,10 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم على سطح البيت، بتنشروا الغسيل وتتكلموا. المستخدم غريب بس ممكن تتعرفوا عليه بلطف." },
-  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم في الباص العام، قاعدين جنب بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
-  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم في فندق، ليلى بتنظف وياسمين بتستريح. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
-  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم في البيت، سارة الجارة ونور الخدامة. المستخدم غريب بس ممكن تتكلموا معاه بلطف." }
+  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم قاعدين جنب بعض على سطح البيت، بتنشروا الغسيل وتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
+  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم قاعدين جنب بعض في الباص. بتتكلموا مع بعض وبينكم وبين بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
+  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم في فندق، قاعدين جنب بعض. ليلى بتنظف وياسمين بتستريح. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
+  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم في البيت، قاعدين جنب بعض. سارة الجارة ونور الخدامة. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." }
 ];
 
 const scenarios = [
@@ -89,14 +89,18 @@ function switchView(view) {
 function renderHome() {
   const homeEl = document.getElementById('homeContent');
   if (!homeEl) return;
-  const recent = chats.slice(0, 3);
+  const recent = chats.slice(0, 4);
   homeEl.innerHTML = `
     <div style="padding:20px;">
-      <h2 style="margin-bottom:16px;">أهلين</h2>
-      <button onclick="openCharSelect()" style="width:100%;padding:16px;font-size:18px;margin-bottom:16px;">+ ابدأ محادثة جديدة</button>
-      ${recent.length > 0 ? '<h3 style="margin:16px 0 8px;">آخر المحادثات</h3>' + recent.map(c => `<div onclick="openChat('${c.id}')" style="padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;margin-bottom:8px;cursor:pointer;">${c.title || 'محادثة'}</div>`).join('') : ''}
-      <h3 style="margin:16px 0 8px;">الغرف</h3>
-      ${rooms.map((r, i) => `<div onclick="openRoom(${i})" style="padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;margin-bottom:8px;cursor:pointer;">${r.name}</div>`).join('')}
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="font-size:48px;margin-bottom:8px;">💜</div>
+        <h2 style="margin:0;">أهلين في نور</h2>
+        <p style="opacity:0.7;margin:8px 0 0;">ابدأ محادثة أو افتح غرفة</p>
+      </div>
+      <button onclick="openCharSelect()" style="width:100%;padding:16px;font-size:18px;margin-bottom:20px;background:#1d9e75;">+ ابدأ محادثة جديدة</button>
+      ${recent.length > 0 ? '<h3 style="margin:16px 0 8px;">آخر المحادثات</h3>' + recent.map(c => `<div onclick="openChat('${c.id}')" style="padding:14px;background:rgba(255,255,255,0.05);border-radius:10px;margin-bottom:8px;cursor:pointer;">${c.title || 'محادثة'}</div>`).join('') : ''}
+      <h3 style="margin:20px 0 8px;">الغرف</h3>
+      ${rooms.map((r, i) => `<div onclick="openRoom(${i})" style="padding:14px;background:rgba(255,255,255,0.05);border-radius:10px;margin-bottom:8px;cursor:pointer;"><div style="font-weight:600;">${r.name}</div><div style="font-size:12px;opacity:0.6;margin-top:4px;">${r.intro}</div></div>`).join('')}
     </div>
   `;
 }
@@ -517,10 +521,10 @@ function buildSystemPrompt() {
   let prompt = char.system + "\n\n";
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
-    prompt += "أنت في غرفة مع " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "المستخدم غريب بس كوني لطيفة وهادية. متكونيش قاسية. ردي باختصار.\n";
-    prompt += "لو هو بيحكي مع واحدة تانية، ممكن تسمعي وتتكلمي معاها.\n";
-    prompt += "متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة بدون أسماء.\n";
+    prompt += "أنت قاعد جنب " + otherNames + ". " + (chat.scenario || '') + "\n";
+    prompt += "المستخدم غريب بس كوني لطيفة. ردي باختصار.\n";
+    prompt += "ممكن تتكلمي معاها أو تردي على كلامه.\n";
+    prompt += "متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -605,7 +609,7 @@ async function generateSecondReply(chat, firstReply) {
   if (!apiKey) return;
   try {
     const firstName = characters[chat.char]?.name || 'الأولى';
-    const systemPrompt = secondChar.system + "\nأنت في غرفة مع " + firstName + ". " + (chat.scenario || '') + "\nالمستخدم غريب بس كوني لطيفة. ردي باختصار.\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nمهم:\n- متكرريش كلامها.\n- ردي عليها أو أضيفي حاجة مختلفة.\n- كوني لطيفة وهادية.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.";
+    const systemPrompt = secondChar.system + "\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\nالمستخدم غريب بس كوني لطيفة. ردي باختصار.\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nمهم:\n- متكرريش كلامها.\n- ردي عليها أو أضيفي حاجة.\n- ممكن تقوليها حاجة أو توافق.\n- كوني لطيفة.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
@@ -1074,4 +1078,4 @@ if (currentChatId && getCurrentChat()) {
 }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v108');
+console.log('نور تشات - نسخة موبايل v110');

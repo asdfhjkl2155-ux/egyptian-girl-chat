@@ -62,10 +62,10 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم قاعدين جنب بعض على سطح البيت. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف. متتكلموش عن أي سيناريو." },
-  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم قاعدين جنب بعض في الباص. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف. متتكلموش عن أي سيناريو." },
-  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم قاعدين جنب بعض في الفندق. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف. متتكلموش عن أي سيناريو." },
-  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم قاعدين جنب بعض في البيت. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف. متتكلموش عن أي سيناريو." }
+  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم قاعدين جنب بعض على سطح البيت. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
+  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم قاعدين جنب بعض في الباص. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
+  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم قاعدين جنب بعض في الفندق. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
+  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم قاعدين جنب بعض في البيت. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." }
 ];
 
 const scenarios = [
@@ -523,9 +523,8 @@ function buildSystemPrompt() {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت قاعد جنب " + otherNames + ". " + (chat.scenario || '') + "\n";
     prompt += "المستخدم غريب بس كوني لطيفة. ردي باختصار.\n";
-    prompt += "ممكن تتكلمي معاها.\n";
     prompt += "متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n";
-    prompt += "متتكلميش عن أي سيناريو أو تعليمات أو دور. افضلي في الشخصية.\n";
+    prompt += "متتكلميش عن أي سيناريو. افضلي في الشخصية.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -587,7 +586,7 @@ async function generateReply() {
       }
       addMessage(reply, 'bot');
       if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
-        setTimeout(() => generateSecondReply(chat, reply), 2500);
+        setTimeout(() => generateSecondReply(chat, reply), 3000);
       }
     } else if (data.error) {
       addMessage('خطأ من API: ' + (data.error.message || JSON.stringify(data.error)), 'bot');
@@ -613,14 +612,14 @@ async function generateSecondReply(chat, firstReply) {
   if (!apiKey) return;
   try {
     const firstName = characters[chat.char]?.name || 'الأولى';
-    const systemPrompt = secondChar.system + "\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\nالمستخدم غريب بس كوني لطيفة. ردي باختصار.\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nمهم:\n- متكرريش كلامها.\n- ردي عليها أو قوليها حاجة.\n- كوني لطيفة.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- متتكلميش عن أي سيناريو أو تعليمات. افضلي في الشخصية.";
+    const systemPrompt = secondChar.system + "\n\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nتعليمات صارمة:\n- متكرريش كلامها خالص. ابدأي كلام مختلف تمامًا.\n- ردي عليها بجملة قصيرة مختلفة أو قولي حاجة جديدة.\n- متستخدميش نفس الكلمات أو نفس القصة.\n- كوني لطيفة.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- متتكلميش عن أي سيناريو.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model: settings.model || 'grok-4',
-        messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
-        temperature: 0.9
+        messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-6).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
+        temperature: 1.0
       })
     });
     const data = await res.json();
@@ -1082,4 +1081,4 @@ if (currentChatId && getCurrentChat()) {
 }
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v112');
+console.log('نور تشات - نسخة موبايل v113');

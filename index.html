@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="نور">
+  <link rel="manifest" href="manifest.json?v=117">
+  <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
+  <title>نور</title>
+  <link rel="stylesheet" href="style.css?v=117">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="app-title">نور</div>
+      <button class="sidebar-close" onclick="toggleSidebar()">×</button>
+    </div>
+    <button class="new-chat-btn" onclick="openCharSelect()">+ محادثة جديدة</button>
+    <div class="chat-list" id="chatList"></div>
+  </div>
+
+  <div class="main">
+    <div id="view-home" class="view active">
+      <div class="header">
+        <div class="header-info">
+          <h1>نور</h1>
+          <p>أهلين</p>
+        </div>
+      </div>
+      <div id="homeContent"></div>
+    </div>
+
+    <div id="view-chats" class="view">
+      <div class="header">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="avatar" id="avatar" onclick="openProfile()">👩</div>
+        <div class="header-info">
+          <h1 id="charName">اختر شخصية</h1>
+          <p id="charStatus">متصل</p>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" onclick="startCall()" title="مكالمة">📞</button>
+          <button class="icon-btn keep" onclick="openSettings()" title="الإعدادات">⚙</button>
+          <button class="icon-btn more-btn" onclick="toggleMoreMenu()" title="المزيد">⋮</button>
+        </div>
+      </div>
+      <div id="pinnedBar" class="pinned-bar" style="display:none;"></div>
+      <div class="chat-container" id="chat"></div>
+      <div id="quickReplies" class="quick-replies"></div>
+      <div id="replyBar" class="reply-bar" style="display:none;"></div>
+      <button id="scrollBtn" class="scroll-btn" onclick="scrollToBottom()">↓</button>
+      <div class="input-area">
+        <button class="icon-btn" onclick="toggleEmojiPicker()" title="إيموجي">😊</button>
+        <button class="icon-btn" onclick="generateImageInChat()" title="توليد صورة">📷</button>
+        <button class="icon-btn" onclick="generateVideoInChat()" title="توليد فيديو">🎬</button>
+        <button class="icon-btn" onclick="generateAudioInChat()" title="توليد صوت">🎤</button>
+        <textarea id="messageInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="doSend()">➤</button>
+      </div>
+    </div>
+
+    <div id="view-discover" class="view">
+      <div class="header">
+        <div class="header-info">
+          <h1>اكتشف</h1>
+          <p id="onlineCount">شخصيات أونلاين</p>
+        </div>
+      </div>
+      <div class="discover-content">
+        <div id="discoverGrid" class="char-grid"></div>
+      </div>
+    </div>
+
+    <div id="view-rooms" class="view">
+      <div class="header">
+        <div class="header-info">
+          <h1>الغرف</h1>
+          <p>غرف نشطة</p>
+        </div>
+      </div>
+      <div class="rooms-content" id="roomsList"></div>
+    </div>
+
+    <div id="view-profile" class="view">
+      <div class="header">
+        <div class="header-info">
+          <h1>حسابي</h1>
+          <p>الإعدادات</p>
+        </div>
+      </div>
+      <div class="profile-content">
+        <div id="statsBox"></div>
+        <button onclick="openSettings()">⚙ الإعدادات</button>
+        <button onclick="backupData()">💾 نسخة احتياطية</button>
+        <button onclick="restoreData()">📥 استرجاع</button>
+        <button onclick="exportAllChats()">📄 تصدير كل المحادثات</button>
+        <button onclick="searchAllChats()">🔍 بحث في كل المحادثات</button>
+        <button onclick="toggleTheme()">🌙 تغيير الوضع</button>
+        <button onclick="clearAllChats()" class="danger-btn">مسح المحادثات</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" data-view="home" onclick="switchView('home')">🏠 <span>الرئيسية</span></button>
+    <button class="nav-btn" data-view="chats" onclick="switchView('chats')">💬 <span>المحادثات</span></button>
+    <button class="nav-btn" data-view="discover" onclick="switchView('discover')">🔍 <span>اكتشف</span></button>
+    <button class="nav-btn" data-view="rooms" onclick="switchView('rooms')">🏠 <span>الغرف</span></button>
+    <button class="nav-btn" data-view="profile" onclick="switchView('profile')">👤 <span>حسابي</span></button>
+  </div>
+
+  <!-- modals truncated for brevity in this example, but full in real call -->
+  <script src="script.js?v=117"></script>
+</body>
+</html>

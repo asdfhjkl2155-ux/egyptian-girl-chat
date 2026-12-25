@@ -1097,8 +1097,9 @@ if (currentChatId && getCurrentChat()) {
   showQuickReplies(); 
 } else { 
   showEmptyState();
-  switchView('home');
 }
+// Always open on the home page after any refresh or update
+switchView('home');
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v117');
+console.log('نور تشات - نسخة موبايل v119');

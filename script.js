@@ -177,6 +177,7 @@ function openRoom(index) {
   showQuickReplies();
   const names = room.chars.map(c => characters[c]?.name || c).join(' و ');
   addMessage('الغرفة فيها ' + names + '. ' + room.scenario, 'bot');
+  if (sidebar) sidebar.classList.remove('show');
   switchView('chats');
 }
 
@@ -746,9 +747,15 @@ function doSend() {
 
 function openCharSelect() {
   const modal = document.getElementById('charSelectModal');
+  if (!modal) {
+    // No old modal: go to Discover characters
+    switchView('discover');
+    switchDiscoverTab('chars');
+    return;
+  }
   const grid = document.getElementById('charGrid');
   const preview = document.getElementById('selectedCharPreview');
-  if (!modal || !grid) return;
+  if (!grid) return;
   grid.innerHTML = '';
   const updatePreview = () => {
     const c = characters[selectedChar];
@@ -791,6 +798,7 @@ function startNewChat() {
   updateHeader();
   showQuickReplies();
   addMessage(char.intro || 'هلا', 'bot');
+  if (sidebar) sidebar.classList.remove('show');
   switchView('chats');
 }
 
@@ -1179,7 +1187,7 @@ function renderHome() {
       <h1>نور</h1>
       <p style="color:var(--text-dim);margin-top:8px;">منصة محادثات مصرية مع شخصيات وغرف</p>
     </div>
-    <button class="btn btn-mint" onclick="openCharSelect()">+ ابدأ محادثة جديدة</button>
+    <button class="btn btn-mint" onclick="switchView('discover'); switchDiscoverTab('chars');">+ ابدأ محادثة جديدة</button>
     ${last ? `<button class="btn" onclick="openChat('${last.id}')">متابعة آخر محادثة</button>` : ''}
     <div style="margin-top:24px;font-weight:600;">اكتشف شخصيات</div>
     <div class="char-grid" style="margin-top:12px;">
@@ -1224,7 +1232,7 @@ function renderDiscover(filter = '') {
   });
   if (count === 0) grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>مفيش نتائج</h3><p>جرب كلمة تانية</p></div>';
   const online = document.getElementById('onlineCount');
-  if (online) online.textContent = Object.keys(characters).length + ' شخصيات';
+  if (online && discoverTab === 'chars') online.textContent = Object.keys(characters).length + ' شخصيات';
 }
 
 function renderRoomsGrid(filter = '') {
@@ -1232,14 +1240,19 @@ function renderRoomsGrid(filter = '') {
   if (!grid) return;
   grid.innerHTML = '';
   const q = (filter || '').trim().toLowerCase();
+  let count = 0;
   rooms.forEach((r, i) => {
     if (q && !r.name.toLowerCase().includes(q)) return;
+    count++;
     const card = document.createElement('div');
     card.className = 'room-card';
     card.innerHTML = `<div class="avatar">🏠</div><div class="name">${r.name}</div><div class="char-bio">${r.intro}</div>`;
     card.onclick = () => showRoomDetail(i);
     grid.appendChild(card);
   });
+  if (count === 0) grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>مفيش غرف</h3><p>جرب كلمة تانية</p></div>';
+  const online = document.getElementById('onlineCount');
+  if (online && discoverTab === 'rooms') online.textContent = rooms.length + ' غرف';
 }
 
 function showCharDetail(key) {
@@ -1275,21 +1288,26 @@ function showRoomDetail(index) {
 
 function closeDetail() {
   document.getElementById('detailModal').classList.remove('show');
-  // return to previous place
-  if (previousView && previousView !== 'chats') switchView(previousView);
+  // stay in current view (usually Discover) to preserve tab and search
 }
 
 function confirmDetailStart() {} // overridden per detail
 
 function openChatsList() {
   switchView('chats');
-  if (sidebar) sidebar.classList.add('show');
-  renderChatList();
+  if (sidebar) {
+    sidebar.classList.add('show');
+    renderChatList();
+  }
 }
 
 function backFromChat() {
-  if (sidebar) sidebar.classList.add('show');
-  else switchView('home');
+  if (sidebar) {
+    sidebar.classList.add('show');
+    renderChatList();
+  } else {
+    switchView('home');
+  }
 }
 
 function filterChatList(q) {

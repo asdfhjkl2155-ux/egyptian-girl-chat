@@ -67,7 +67,7 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "غرفة السطح", icon: "☀️", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "نور وسارة على السطح بينشروا الغسيل ويتكلموا.", scenario: "أنتِ نور وأنتِ سارة، قاعدتين على السطح. اتكلموا مع بعض ومع المستخدم بعامية مصرية طبيعية. كل واحدة ترد بصوتها." },
+  { name: "غرفة السطح", icon: "☀️", image: "", images: [], bg: "", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "نور وسارة على السطح بينشروا الغسيل ويتكلموا.", scenario: "أنتِ نور وأنتِ سارة، قاعدتين على السطح. اتكلموا مع بعض ومع المستخدم بعامية مصرية طبيعية. كل واحدة ترد بصوتها." },
   { name: "غرفة الباص", icon: "🚌", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "مروة وهدى في الباص.", scenario: "أنتِ مروة وأنتِ هدى في الباص. اتكلموا بهدوء. كل واحدة ترد بصوتها." },
   { name: "غرفة الفندق", icon: "🏨", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "ليلى وياسمين في الفندق.", scenario: "أنتِ ليلى وأنتِ ياسمين في الفندق. اتكلموا عن الشغل. كل واحدة ترد بصوتها." },
   { name: "غرفة الجيران", icon: "🚪", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "سارة ونور في البيت.", scenario: "أنتِ سارة وأنتِ نور (البيت). اتكلموا عن الجيرة. كل واحدة ترد بصوتها." }
@@ -1415,4 +1415,33 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', safeBoot);
 } else {
   safeBoot();
+}
+
+function showProfile(chat) {
+  const sheet = document.getElementById('detailSheet');
+  const content = document.getElementById('detailContent');
+  const actions = document.getElementById('detailActions');
+  if (!sheet || !content) return;
+  if (chat.isRoom) {
+    const room = rooms.find(r => r.name === chat.title) || {};
+    const imgs = (room.images || [room.image]).filter(Boolean);
+    content.innerHTML = `
+      <div class="avatar-lg" style="${room.image ? 'background-image:url('+room.image+');background-size:cover;' : ''}">${room.image ? '' : (room.icon||'🏠')}</div>
+      <h2>${room.name || 'غرفة'}</h2>
+      <p>${room.intro || ''}</p>
+      ${imgs.length ? '<div style="display:flex;gap:8px;overflow-x:auto;margin-top:12px;">' + imgs.map(i => `<img src="${i}" style="width:120px;height:160px;object-fit:cover;border-radius:8px;">`).join('') + '</div>' : '<p style="opacity:0.6;margin-top:12px;">صور الغرفة ستُضاف لاحقاً</p>'}
+    `;
+  } else {
+    const c = characters[chat.char] || {};
+    const imgs = (c.images || [c.image]).filter(Boolean);
+    content.innerHTML = `
+      <div class="avatar-lg" style="${c.image ? 'background-image:url('+c.image+');background-size:cover;' : ''}">${c.image ? '' : c.avatar}</div>
+      <h2>${c.name}</h2>
+      <p>${c.info || ''}</p>
+      <p style="margin-top:8px;">${c.bio || ''}</p>
+      ${imgs.length > 1 ? '<div style="display:flex;gap:8px;overflow-x:auto;margin-top:12px;">' + imgs.map(i => `<img src="${i}" style="width:100px;height:140px;object-fit:cover;border-radius:8px;">`).join('') + '</div>' : ''}
+    `;
+  }
+  if (actions) actions.innerHTML = '<button class="btn" onclick="closeDetail()">إغلاق</button>';
+  sheet.classList.add('show');
 }

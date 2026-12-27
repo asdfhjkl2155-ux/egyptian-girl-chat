@@ -53,7 +53,7 @@ const characters = {
   neighbor: { name: "سارة", age: 34, avatar: "🦕", image: imageData?.neighbor || '', system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "سارة، 34 سنة.", bio: "أم وجارة 👩‍🍳", tags: ["أم", "جار"], intro: "أهلين، أنا سارة." },
   cleaner: { name: "ليلى", age: 24, avatar: "🧹", image: imageData?.cleaner || '', system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "ليلى، 24 سنة.", bio: "بنظف ✨", tags: ["عاملة"], intro: "مرحبًا، أنا ليلى." },
   bus: { name: "مروة", age: 26, avatar: "🚌", image: imageData?.bus || '', system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "مروة، 26 سنة.", bio: "بحب الطريق 🎶", tags: ["باص"], intro: "هلا، أنا مروة." },
-  maid: { name: "نور", age: 25, avatar: "🧹", image: imageData?.maid || '', system: "أنت نور، خدامة مصرية 25 سنة. بتشتغل في بيت المستخدم. لابسة عباية قصيرة. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "نور، 25 سنة.", bio: "بحب النظافة ✨", tags: ["خدامة"], intro: "أهلين، أنا نور." },
+  maid: { name: "نور (البيت)", age: 25, avatar: "🧹", image: imageData?.maid || '', system: "أنت نور، خدامة مصرية 25 سنة. بتشتغل في بيت المستخدم. لابسة عباية قصيرة. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "نور، 25 سنة.", bio: "بحب النظافة ✨", tags: ["خدامة"], intro: "أهلين، أنا نور." },
   teacher: { name: "هدى", age: 29, avatar: "📚", image: imageData?.teacher || '', system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "هدى، 29 سنة.", bio: "مدرسة 📚", tags: ["مدرسة"], intro: "أهلين، أنا هدى." },
   nurse: { name: "ياسمين", age: 27, avatar: "🏥", image: imageData?.nurse || '', system: "أنت ياسمين، ممرضة مصرية 27 سنة. لابسة يونيفورم طبي. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "ياسمين، 27 سنة.", bio: "ممرضة 🏥", tags: ["ممرضة"], intro: "مرحبًا، أنا ياسمين." },
 
@@ -67,10 +67,10 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "غرفة السطح", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "الغرفة فيها نور وسارة على السطح.", scenario: "أنتم قاعدين جنب بعض على سطح البيت. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
-  { name: "غرفة الباص", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "الغرفة فيها مروة وهدى في الباص.", scenario: "أنتم قاعدين جنب بعض في الباص. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
-  { name: "غرفة الفندق", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "الغرفة فيها ليلى وياسمين في الفندق.", scenario: "أنتم قاعدين جنب بعض في الفندق. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." },
-  { name: "غرفة الجيران", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "الغرفة فيها سارة ونور في البيت.", scenario: "أنتم قاعدين جنب بعض في البيت. بتتكلموا مع بعض. المستخدم غريب بس ممكن تتكلموا معاه بلطف." }
+  { name: "غرفة السطح", icon: "☀️", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "نور وسارة على السطح بينشروا الغسيل ويتكلموا.", scenario: "أنتِ نور وأنتِ سارة، قاعدتين على السطح. اتكلموا مع بعض ومع المستخدم بعامية مصرية طبيعية. كل واحدة ترد بصوتها." },
+  { name: "غرفة الباص", icon: "🚌", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "مروة وهدى في الباص.", scenario: "أنتِ مروة وأنتِ هدى في الباص. اتكلموا بهدوء. كل واحدة ترد بصوتها." },
+  { name: "غرفة الفندق", icon: "🏨", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "ليلى وياسمين في الفندق.", scenario: "أنتِ ليلى وأنتِ ياسمين في الفندق. اتكلموا عن الشغل. كل واحدة ترد بصوتها." },
+  { name: "غرفة الجيران", icon: "🚪", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "سارة ونور في البيت.", scenario: "أنتِ سارة وأنتِ نور (البيت). اتكلموا عن الجيرة. كل واحدة ترد بصوتها." }
 ];
 
 const scenarios = [
@@ -373,7 +373,12 @@ function renderMessages() {
     const time = formatTime(ts);
     const status = m.role === 'user' ? '<span class="status">✓✓</span>' : '';
     const reacts = m.reactions ? `<div class="reactions">${Object.entries(m.reactions).map(([r,c]) => `<span>${r}${c>1?c:''}</span>`).join('')}</div>` : '';
-    div.innerHTML = `<div class="msg-content">${content}</div><div class="time">${time} ${status}</div>${reacts}`;
+    let speakerHtml = '';
+    if (m.role === 'bot' && m.speaker && characters[m.speaker]) {
+      const sp = characters[m.speaker];
+      speakerHtml = `<div class="speaker"><span class="mini-avatar">${sp.avatar}</span>${sp.name}</div>`;
+    }
+    div.innerHTML = `${speakerHtml}<div class="msg-content">${content}</div><div class="time">${time} ${status}</div>${reacts}`;
     div.oncontextmenu = (e) => { e.preventDefault(); openMsgMenu(realIndex); };
     div.ontouchstart = () => { div.longPressTimer = setTimeout(() => openMsgMenu(realIndex), 500); };
     div.ontouchend = () => clearTimeout(div.longPressTimer);
@@ -488,11 +493,12 @@ function showQuickReplies() {
   });
 }
 
-function addMessage(text, role) {
+function addMessage(text, role, speaker) {
   const chat = getCurrentChat();
   if (!chat) return;
   if (!chat.messages) chat.messages = [];
   const msg = { role, content: text, ts: Date.now() };
+  if (speaker) msg.speaker = speaker;
   if (replyTo) { msg.replyTo = replyTo; replyTo = null; updateReplyBar(); }
   chat.messages.push(msg);
   if (chat.messages.length === 1) chat.title = text.slice(0, 30);
@@ -514,15 +520,25 @@ function updateHeader() {
   const nameEl = document.getElementById('charName');
   const avatarEl = document.getElementById('avatar');
   const statusEl = document.getElementById('charStatus');
-  if (nameEl) nameEl.textContent = chat?.customName || char.name;
-  if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';
-  if (avatarEl) {
-    if (char.image) {
-      avatarEl.style.backgroundImage = `url(${char.image})`;
-      avatarEl.textContent = '';
-    } else {
+  if (chat?.isRoom) {
+    const room = rooms.find(r => r.name === chat.customName || r.name === chat.title);
+    if (nameEl) nameEl.textContent = chat.customName || chat.title || 'غرفة';
+    if (statusEl) statusEl.textContent = room ? (room.chars.map(k => characters[k]?.name).filter(Boolean).join(' و ')) : 'غرفة';
+    if (avatarEl) {
       avatarEl.style.backgroundImage = '';
-      avatarEl.textContent = char.avatar;
+      avatarEl.textContent = room?.icon || '🏠';
+    }
+  } else {
+    if (nameEl) nameEl.textContent = chat?.customName || char.name;
+    if (statusEl) statusEl.textContent = 'متصل';
+    if (avatarEl) {
+      if (char.image) {
+        avatarEl.style.backgroundImage = `url(${char.image})`;
+        avatarEl.textContent = '';
+      } else {
+        avatarEl.style.backgroundImage = '';
+        avatarEl.textContent = char.avatar;
+      }
     }
   }
 }
@@ -619,11 +635,13 @@ async function generateReply() {
     if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';
     if (data.choices && data.choices[0] && data.choices[0].message) {
       let reply = data.choices[0].message.content.trim();
+      let speaker = null;
       if (chat.isRoom) {
         const firstChar = characters[chat.char] || characters.rooftop;
+        speaker = chat.char;
         reply = cleanReply(reply, firstChar.name);
       }
-      addMessage(reply, 'bot');
+      addMessage(reply, 'bot', speaker);
       if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
         setTimeout(() => generateSecondReply(chat, reply), 3000);
       }
@@ -665,7 +683,7 @@ async function generateSecondReply(chat, firstReply) {
     if (data.choices && data.choices[0] && data.choices[0].message) {
       let reply = data.choices[0].message.content.trim();
       reply = cleanReply(reply, secondChar.name);
-      addMessage(reply, 'bot');
+      addMessage(reply, 'bot', secondKey);
     }
   } catch (e) {}
 }
@@ -1255,7 +1273,7 @@ function renderRoomsGrid(filter = '') {
     if (q && !r.name.toLowerCase().includes(q)) return;
     const card = document.createElement('div');
     card.className = 'room-card';
-    card.innerHTML = `<div class="avatar">🏠</div><div class="name">${r.name}</div><div class="char-bio">${r.intro}</div>`;
+    card.innerHTML = `<div class="avatar">${r.icon || '🏠'}</div><div class="name">${r.name}</div><div class="char-bio">${r.intro}</div>`;
     card.onclick = () => showRoomDetail(i);
     grid.appendChild(card);
   });
@@ -1269,8 +1287,10 @@ function showCharDetail(key) {
   body.innerHTML = `
     <div class="avatar-lg">${c.avatar}</div>
     <h2 style="text-align:center;">${c.name}</h2>
-    <p style="text-align:center;color:var(--text-dim);margin:8px 0;">${c.age || ''} سنة • ${c.bio || ''}</p>
-    <p style="margin-top:12px;line-height:1.6;">${c.info || c.system.slice(0,120)}...</p>
+    <p style="text-align:center;color:var(--text-dim);margin:8px 0;">${c.age || ''} سنة</p>
+    <p style="text-align:center;margin:6px 0;font-weight:500;">${c.bio || ''}</p>
+    <p style="margin-top:12px;line-height:1.7;color:var(--text-dim);">${c.info || 'شخصية مصرية بتتكلم بعامية طبيعية.'}</p>
+    <div style="margin-top:10px;font-size:13px;color:var(--text-muted);">أسلوب الكلام: عامية مصرية، لطيفة وطبيعية.</div>
   `;
   document.getElementById('detailStartBtn').onclick = () => { startNewChat(); closeDetail(); };
   document.getElementById('detailModal').classList.add('show');
@@ -1333,11 +1353,14 @@ function renderProfile() {
     </div>
     <button class="btn" onclick="openSettings()">⚙ الإعدادات (المفاتيح مخفية)</button>
     <button class="btn" onclick="backupData()">💾 نسخة احتياطية</button>
+    <p class="account-note">تحفظ كل المحادثات والإعدادات (بدون المفاتيح) في ملف على جهازك.</p>
     <button class="btn" onclick="restoreData()">📥 استرجاع</button>
+    <p class="account-note">تستبدل المحادثات الحالية بمحتوى ملف النسخة. المفاتيح لا تتأثر.</p>
     <button class="btn btn-ghost" onclick="exportAllChats()">📄 تصدير</button>
+    <p class="account-note">تصدّر المحادثات كملف نصي للقراءة فقط.</p>
     <hr style="margin:20px 0;border-color:rgba(255,255,255,0.1);">
-    <button class="btn btn-danger" onclick="clearAllChats()">مسح كل المحادثات</button>
-    <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">المسح نهائي ولا يمكن التراجع عنه إلا من النسخة الاحتياطية.</p>
+    <button class="btn btn-danger" onclick="if(confirm('مسح كل المحادثات؟ هذا نهائي ولا يمكن التراجع عنه إلا من نسخة احتياطية.')) clearAllChats()">مسح كل المحادثات</button>
+    <p class="account-note">المسح يحذف كل المحادثات من الجهاز. المفاتيح تبقى. لا يمكن التراجع إلا من نسخة احتياطية.</p>
   `;
 }
 

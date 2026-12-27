@@ -1132,18 +1132,18 @@ if (inputEl) {
 if (chatEl) {
   chatEl.addEventListener('scroll', updateScrollBtn);
 }
-renderChatList();
-if (currentChatId && getCurrentChat()) { 
-  renderMessages(); 
-  updateHeader(); 
-  showQuickReplies(); 
-} else { 
-  showEmptyState();
-}
-// Always open on the home page after any refresh or update
-switchView('home');
-renderDiscover();
-renderRooms();
+try {
+  renderChatList();
+  if (currentChatId && getCurrentChat()) { 
+    renderMessages(); 
+    updateHeader(); 
+    showQuickReplies(); 
+  } else { 
+    showEmptyState();
+  }
+  switchView('home');
+  if (typeof renderDiscover === 'function') renderDiscover();
+} catch(e) { console.error('Old init error', e); }
 console.log('نور - منصة v130');
 // UX: open chats list clearly
 function openChatsList() {

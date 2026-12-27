@@ -623,7 +623,7 @@ async function generateReply() {
   if (!chat) { showToast('افتح محادثة أولاً'); return; }
   const apiKey = settings.apiKey;
   const proxyUrl = settings.proxyUrl || 'https://api.x.ai/v1/chat/completions';
-  if (!apiKey) { showToast('أدخل مفتاح API في الإعدادات'); openSettings(); return; }
+  if (!apiKey) { showToast('أدخل مفتاح API في الإعدادات. لو الفلتر بيرفض، استخدم بروكسي.'); openSettings(); return; }
   isGenerating = true;
   const statusEl = document.getElementById('charStatus');
   if (statusEl) statusEl.textContent = 'بتكتب...';
@@ -660,7 +660,12 @@ async function generateReply() {
         if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';
       }
     } else if (data.error) {
-      addMessage('خطأ من API: ' + (data.error.message || JSON.stringify(data.error)), 'bot');
+      const msg = data.error.message || JSON.stringify(data.error);
+      if (msg.toLowerCase().includes('filter') || msg.toLowerCase().includes('content') || msg.toLowerCase().includes('policy')) {
+        addMessage('الفلتر رفض الرد. جرّب رسالة أخف أو غيّر المفتاح/البروكسي في الإعدادات.', 'bot');
+      } else {
+        addMessage('خطأ من API: ' + msg, 'bot');
+      }
     } else {
       addMessage('حدث خطأ في الرد.\n' + JSON.stringify(data).slice(0, 200), 'bot');
     }

@@ -10,3 +10,4 @@ self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => c
 /* 1798405470 */
 /* 1798405805 */
 /* 1798405818 */
+/* 1798406286 */

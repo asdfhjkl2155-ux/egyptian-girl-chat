@@ -1290,14 +1290,17 @@ function renderRoomsGrid(filter = '') {
   if (!grid) return;
   grid.innerHTML = '';
   const q = (filter || '').trim().toLowerCase();
+  let count = 0;
   rooms.forEach((r, i) => {
     if (q && !r.name.toLowerCase().includes(q)) return;
+    count++;
     const card = document.createElement('div');
     card.className = 'room-card';
     card.innerHTML = `<div class="avatar">${r.icon || '🏠'}</div><div class="name">${r.name}</div><div class="char-bio">${r.intro}</div>`;
     card.onclick = () => showRoomDetail(i);
     grid.appendChild(card);
   });
+  if (count === 0) grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>لا نتائج</h3><p>جرب كلمة تانية أو امسح البحث</p></div>';
 }
 
 function showCharDetail(key) {

@@ -442,3 +442,5 @@ body { display: flex; flex-direction: column; }
 
 /* Account separation */
 .account-note { background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 8px; margin: 4px 0 10px; }
+.char-card .avatar { background-size: cover; background-position: center; }
+.detail-sheet .avatar-lg { background-size: cover; background-position: center; }

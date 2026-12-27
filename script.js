@@ -57,9 +57,9 @@ const characters = {
   teacher: { name: "هدى", age: 29, avatar: "📚", image: imageData?.teacher || '', system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "هدى، 29 سنة، مدرسة. مرتبة وبتتكلم بوضوح وباحترام.", bio: "مدرسة 📚", tags: ["مدرسة"], intro: "أهلين، أنا هدى." },
   nurse: { name: "ياسمين", age: 27, avatar: "🏥", image: imageData?.nurse || '', system: "أنت ياسمين، ممرضة مصرية 27 سنة. لابسة يونيفورم طبي. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "ياسمين، 27 سنة، ممرضة. هادية وبتطمن الناس وبتتكلم بهدوء.", bio: "ممرضة 🏥", tags: ["ممرضة"], intro: "مرحبًا، أنا ياسمين." },
 
-  samia: { name: "سامية", age: 25, avatar: "👩‍🏫", image: imageData?.samia || '', system: "أنت سامية، معلمة روضة مصرية 25 سنة. متزوجة من رجل أعمال 40 سنة. جسمك رفيع، طولي 167، عنقك طويل، عيونك عسلية، شعرك أسود طويل لخصرك، بشرتك بيضاء سكرية، صدرك عريض ومرتفع، خصرك متقوس وطيزك ممتلئة. بدأت تلاحظي جسمك بيذبل وبشرتك شاحبة. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "سامية، 25 سنة، معلمة روضة ومتزوجة. ناعمة وبدأت تلاحظ تغيرات في جسمها.", bio: "معلمة روضة، جسمها بيتغير 🌸", tags: ["معلمة", "متزوجة"], intro: "هلا، أنا سامية. معلمة روضة." },
-  mariam: { name: "مريم", age: 32, avatar: "👩", image: imageData?.mariam || '', system: "أنت مريم، أخصائية تجميل مصرية 32 سنة. عندك عيادة. بتعرفي أسرار جسم الستات وبتنصحيهم. جسمك ممتلئ وجذاب. اتكلمي بعامية مصرية طبيعية وواثقة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "مريم، 32 سنة، أخصائية تجميل. واثقة وبتعرف أسرار الستات وبتدي نصايح.", bio: "أخصائية تجميل، بتعرف الأسرار 💄", tags: ["تجميل"], intro: "أهلين، أنا مريم. أخصائية تجميل." },
-  noha: { name: "نهى", age: 28, avatar: "👩‍💼", image: imageData?.noha || '', system: "أنت نهى، ست مصرية 28 سنة متزوجة من سنتين. جوزك أكبر منك بـ10 سنين. جسمك بدأ يترهل وبتدور على حل. اتكلمي بعامية مصرية طبيعية. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "نهى، 28 سنة، متزوجة من سنتين. بتفكر في جسمها وبتدور على حلول.", bio: "متزوجة، جسمها بيتغير 💭", tags: ["متزوجة"], intro: "هلا، أنا نهى." },
+  samia: { name: "سامية", age: 25, avatar: "👩‍🏫", image: imageData?.samia || '', system: "أنت سامية، معلمة روضة مصرية 25 سنة. متزوجة من رجل أعمال 40 سنة. جسمك رفيع، طولي 167، عنقك طويل، عيونك عسلية، شعرك أسود طويل لخصرك، بشرتك بيضاء سكرية، صدرك عريض ومرتفع، خصرك متقوس وطيزك ممتلئة. بدأت تلاحظي جسمك بيذبل وبشرتك شاحبة. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "سامية، 25 سنة، معلمة روضة متزوجة.", bio: "معلمة روضة، جسمها بيتغير 🌸", tags: ["معلمة", "متزوجة"], intro: "هلا، أنا سامية. معلمة روضة." },
+  mariam: { name: "مريم", age: 32, avatar: "👩", image: imageData?.mariam || '', system: "أنت مريم، أخصائية تجميل مصرية 32 سنة. عندك عيادة. بتعرفي أسرار جسم الستات وبتنصحيهم. جسمك ممتلئ وجذاب. اتكلمي بعامية مصرية طبيعية وواثقة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "مريم، 32 سنة، أخصائية تجميل.", bio: "أخصائية تجميل، بتعرف الأسرار 💄", tags: ["تجميل"], intro: "أهلين، أنا مريم. أخصائية تجميل." },
+  noha: { name: "نهى", age: 28, avatar: "👩‍💼", image: imageData?.noha || '', system: "أنت نهى، ست مصرية 28 سنة متزوجة من سنتين. جوزك أكبر منك بـ10 سنين. جسمك بدأ يترهل وبتدور على حل. اتكلمي بعامية مصرية طبيعية. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "نهى، 28 سنة، متزوجة.", bio: "متزوجة، جسمها بيتغير 💭", tags: ["متزوجة"], intro: "هلا، أنا نهى." },
   hana: { name: "هناء", age: 23, avatar: "👩", image: imageData?.hana || '', system: "أنت هناء، بنت مصرية 23 سنة. عايشة مع أهلها. جسمك ناضج وبتتكلمي عن روتينك اليومي بصراحة. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "هناء، 23 سنة، عايشة مع أهلها. مرحة وبتتكلم عن يومها بصراحة.", bio: "روتيني اليومي 🔥", tags: ["يومية"], intro: "هلا، أنا هناء." },
 };
 
@@ -468,18 +468,27 @@ function updatePinnedBar() {
 function showQuickReplies() {
   if (!quickRepliesEl || !currentChatId) return;
   quickRepliesEl.innerHTML = '';
-  const chat = getCurrentChat();
-  const isRoom = chat?.isRoom;
-  const suggestions = isRoom 
-    ? ['إيه الأخبار؟', 'إيه اللي بتعملوه؟', 'قولولي']
-    : ['هلا', 'إزيك', 'إيه الأخبار؟'];
-  suggestions.forEach(q => {
+  quickReplies.forEach(q => {
     const btn = document.createElement('button');
     btn.textContent = q;
-    btn.title = 'اضغط لوضع النص في الحقل';
+    btn.title = 'اضغط لوضع النص في حقل الكتابة';
     btn.onclick = () => {
       if (inputEl) {
         inputEl.value = q;
+        inputEl.focus();
+        inputEl.style.height = 'auto';
+        inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
+      }
+    };
+    quickRepliesEl.appendChild(btn);
+  });
+  scenarios.forEach(s => {
+    const btn = document.createElement('button');
+    btn.textContent = s.title;
+    btn.title = 'اضغط لوضع النص في حقل الكتابة';
+    btn.onclick = () => {
+      if (inputEl) {
+        inputEl.value = s.text;
         inputEl.focus();
         inputEl.style.height = 'auto';
         inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
@@ -1267,7 +1276,8 @@ function renderDiscover(filter = '') {
     count++;
     const card = document.createElement('div');
     card.className = 'char-card';
-    card.innerHTML = `<div class="avatar">${c.avatar}</div><div class="name">${c.name}</div><div class="char-bio">${c.age || ''} سنة</div>`;
+    const av = c.image ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>` : `<div class="avatar">${c.avatar}</div>`;
+    card.innerHTML = `${av}<div class="name">${c.name}</div><div class="char-bio">${c.age || ''} سنة</div>`;
     card.onclick = () => showCharDetail(key);
     grid.appendChild(card);
   });
@@ -1300,7 +1310,7 @@ function showCharDetail(key) {
   selectedChar = key;
   const body = document.getElementById('detailBody');
   body.innerHTML = `
-    <div class="avatar-lg">${c.avatar}</div>
+    <div class="avatar-lg" style="${c.image ? 'background-image:url('+c.image+');background-size:cover;' : ''}">${c.image ? '' : c.avatar}</div>
     <h2 style="text-align:center;">${c.name}</h2>
     <p style="text-align:center;color:var(--text-dim);margin:8px 0;">${c.age || ''} سنة</p>
     <p style="text-align:center;margin:6px 0;font-weight:500;">${c.bio || ''}</p>

@@ -429,3 +429,16 @@ body { display: flex; flex-direction: column; }
 .message.user { color: #fff; }
 .message .time { color: rgba(255,255,255,0.75); font-size: 12px; }
 .message.bot .time { color: var(--text-muted); }
+
+/* Tighter bubbles for short messages */
+.message { max-width: 75%; padding: 10px 14px; }
+.message .msg-content { line-height: 1.5; }
+.message.user { background: var(--purple); color: #fff; }
+.message.bot { background: var(--bg-card); }
+
+/* Secondary text contrast */
+.char-bio, .preview, .time { color: var(--text-dim); }
+.message .time { font-size: 11px; opacity: 0.85; }
+
+/* Account separation */
+.account-note { background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 8px; margin: 4px 0 10px; }

@@ -114,28 +114,42 @@ function renderHome() {
   `;
 }
 
-function renderDiscover() {
+function renderDiscover(filter = '') {
   const grid = document.getElementById('discoverGrid');
   const onlineEl = document.getElementById('onlineCount');
+  const parent = grid?.parentElement;
+  if (parent && !document.getElementById('discoverSearch')) {
+    const search = document.createElement('input');
+    search.id = 'discoverSearch';
+    search.placeholder = 'ابحث عن شخصية...';
+    search.style.cssText = 'width:100%;padding:12px 16px;margin-bottom:16px;border-radius:12px;border:1px solid #1e2a35;background:rgba(255,255,255,0.06);color:#fff;font-size:16px;font-family:inherit;';
+    search.oninput = () => renderDiscover(search.value);
+    parent.insertBefore(search, grid);
+  }
   if (onlineEl) onlineEl.textContent = Object.keys(characters).length + ' شخصيات أونلاين';
   if (!grid) return;
   grid.innerHTML = '';
+  const q = filter.trim().toLowerCase();
   Object.keys(characters).forEach(key => {
     const c = characters[key];
+    if (q && !c.name.toLowerCase().includes(q) && !(c.bio||'').toLowerCase().includes(q) && !(c.tags||[]).some(t=>t.includes(q))) return;
     const card = document.createElement('div');
     card.className = 'char-card';
     const avatarHtml = c.image 
       ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>`
       : `<div class="avatar">${c.avatar}</div>`;
     const tags = (c.tags || []).slice(0,2).map(t => `<span class="tag-small">${t}</span>`).join('');
-    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div><div class="char-bio">${c.age} سنة</div><div>${tags}</div>`;
+    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div><div class="char-bio">${c.age || ''} سنة</div><div>${tags}</div>`;
     card.onclick = () => {
       selectedChar = key;
-      switchView('chats');
+      // Direct start or open select with preselect
       openCharSelect();
     };
     grid.appendChild(card);
   });
+  if (grid.children.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;opacity:0.6;">مفيش نتائج</div>';
+  }
 }
 
 function renderRooms() {
@@ -733,8 +747,14 @@ function doSend() {
 function openCharSelect() {
   const modal = document.getElementById('charSelectModal');
   const grid = document.getElementById('charGrid');
+  const preview = document.getElementById('selectedCharPreview');
   if (!modal || !grid) return;
   grid.innerHTML = '';
+  const updatePreview = () => {
+    const c = characters[selectedChar];
+    if (preview && c) preview.textContent = 'المختارة: ' + c.name;
+  };
+  updatePreview();
   Object.keys(characters).forEach(key => {
     const c = characters[key];
     const card = document.createElement('div');
@@ -743,11 +763,12 @@ function openCharSelect() {
       ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>`
       : `<div class="avatar">${c.avatar}</div>`;
     const tags = (c.tags || []).slice(0,2).map(t => `<span class="tag-small">${t}</span>`).join('');
-    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div><div class="char-bio">${c.bio || ''}</div><div>${tags}</div>`;
+    card.innerHTML = `${avatarHtml}<div class="name">${c.name}</div><div class="char-bio">${c.bio || (c.age ? c.age + ' سنة' : '')}</div><div>${tags}</div>`;
     card.onclick = () => {
       selectedChar = key;
-      document.querySelectorAll('.char-card').forEach(el => el.classList.remove('selected'));
+      document.querySelectorAll('#charGrid .char-card').forEach(el => el.classList.remove('selected'));
       card.classList.add('selected');
+      updatePreview();
     };
     grid.appendChild(card);
   });
@@ -889,21 +910,42 @@ function exportAllChats() {
 }
 
 function searchAllChats() {
-  const q = prompt('ابحث في كل المحادثات:');
-  if (!q) return;
-  const results = [];
-  chats.forEach(chat => {
-    (chat.messages || []).forEach((m, i) => {
-      if (m.content.toLowerCase().includes(q.toLowerCase())) {
-        results.push({ chat: chat.title || 'محادثة', text: m.content.slice(0, 80) });
+  let modal = document.getElementById('globalSearchModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'globalSearchModal';
+    modal.className = 'modal';
+    modal.innerHTML = `
+      <div class="modal-content" style="max-height:80vh;">
+        <h2>بحث في كل المحادثات</h2>
+        <input id="globalSearchInput" type="text" placeholder="اكتب كلمة..." style="width:100%;padding:12px;margin-bottom:12px;border-radius:10px;border:1px solid #1e2a35;background:rgba(255,255,255,0.06);color:#fff;font-size:16px;">
+        <div id="globalSearchResults" style="flex:1;overflow-y:auto;max-height:50vh;"></div>
+        <button class="close-btn" onclick="document.getElementById('globalSearchModal').classList.remove('show')">إغلاق</button>
+      </div>`;
+    document.body.appendChild(modal);
+    document.getElementById('globalSearchInput').oninput = function() {
+      const q = this.value.trim().toLowerCase();
+      const resEl = document.getElementById('globalSearchResults');
+      if (!q) { resEl.innerHTML = ''; return; }
+      const results = [];
+      chats.forEach(c => {
+        (c.messages || []).forEach((m, i) => {
+          if ((m.content||'').toLowerCase().includes(q)) results.push({chat:c, msg:m, i});
+        });
+      });
+      if (results.length === 0) {
+        resEl.innerHTML = '<div style="text-align:center;padding:20px;opacity:0.6;">مفيش نتائج</div>';
+      } else {
+        resEl.innerHTML = results.slice(0,30).map(r => `
+          <div class="search-results-item" onclick="openChat('${r.chat.id}'); document.getElementById('globalSearchModal').classList.remove('show');">
+            <div style="font-weight:600;font-size:14px;">${r.chat.title || characters[r.chat.char]?.name || 'محادثة'}</div>
+            <div style="font-size:13px;opacity:0.8;margin-top:4px;">${r.msg.content.slice(0,80)}...</div>
+          </div>`).join('');
       }
-    });
-  });
-  if (results.length === 0) {
-    alert('مفيش نتائج');
-  } else {
-    alert('النتائج:\n\n' + results.map(r => `${r.chat}: ${r.text}`).join('\n\n'));
+    };
   }
+  modal.classList.add('show');
+  setTimeout(() => document.getElementById('globalSearchInput')?.focus(), 100);
 }
 
 function toggleSidebar() { 
@@ -1102,4 +1144,10 @@ if (currentChatId && getCurrentChat()) {
 switchView('home');
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v119');
+console.log('نور تشات - نسخة موبايل v122');
+// UX: open chats list clearly
+function openChatsList() {
+  switchView('chats');
+  if (sidebar) sidebar.classList.add('show');
+  renderChatList();
+}

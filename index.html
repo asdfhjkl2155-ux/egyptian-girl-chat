@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="نور">
-  <link rel="manifest" href="manifest.json?v=121">
+  <link rel="manifest" href="manifest.json?v=122">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور</title>
-  <link rel="stylesheet" href="style.css?v=121">
+  <link rel="stylesheet" href="style.css?v=122">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -106,7 +106,7 @@
 
   <div class="bottom-nav">
     <button class="nav-btn active" data-view="home" onclick="switchView('home')">🏠 <span>الرئيسية</span></button>
-    <button class="nav-btn" data-view="chats" onclick="switchView('chats')">💬 <span>المحادثات</span></button>
+    <button class="nav-btn" data-view="chats" onclick="openChatsList()">💬 <span>المحادثات</span></button>
     <button class="nav-btn" data-view="discover" onclick="switchView('discover')">🔍 <span>اكتشف</span></button>
     <button class="nav-btn" data-view="rooms" onclick="switchView('rooms')">🏠 <span>الغرف</span></button>
     <button class="nav-btn" data-view="profile" onclick="switchView('profile')">👤 <span>حسابي</span></button>
@@ -115,9 +115,12 @@
   <div class="modal" id="charSelectModal">
     <div class="modal-content">
       <h2>اختر الشخصية</h2>
-      <div id="charGrid" class="char-grid"></div>
-      <button onclick="startNewChat()">بدء المحادثة</button>
-      <button class="close-btn" onclick="closeCharSelect()">إلغاء</button>
+      <div id="selectedCharPreview" style="text-align:center;margin-bottom:12px;font-size:16px;font-weight:600;color:#14b8a6;"></div>
+      <div id="charGrid" class="char-grid" style="flex:1;overflow-y:auto;max-height:55vh;"></div>
+      <div class="modal-actions">
+        <button onclick="startNewChat()" style="background:#14b8a6;">بدء المحادثة</button>
+        <button class="close-btn" onclick="closeCharSelect()">إلغاء</button>
+      </div>
     </div>
   </div>
 
@@ -254,10 +257,10 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js?v=121');
+      navigator.serviceWorker.register('sw.js?v=122');
     }
   </script>
-  <script src="images.js?v=121"></script>
-  <script src="script.js?v=121"></script>
+  <script src="images.js?v=122"></script>
+  <script src="script.js?v=122"></script>
 </body>
 </html>

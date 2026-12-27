@@ -60,21 +60,25 @@ body.focus-mode .main {
   right: 0;
   z-index: 100;
 }
+
 .nav-btn {
   flex: 1;
   background: none;
   border: none;
-  color: #888;
-  font-size: 11px;
+  color: #aaa;
+  font-size: 13px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   cursor: pointer;
   font-family: inherit;
+  padding: 6px 2px;
+  min-height: 56px;
 }
+
 .nav-btn.active { color: #14b8a6; }
-.nav-btn span { font-size: 10px; }
+.nav-btn span { font-size: 12px; font-weight: 500; }
 .main { flex: 1; display: flex; flex-direction: column; min-height: 0; padding-bottom: 70px; }
 
 .chat-image {
@@ -102,15 +106,18 @@ mark { background: #14b8a6; color: #000; padding: 0 2px; border-radius: 3px; }
   font-size: 12px;
   margin: 2px;
 }
+
 .tag-small {
   display: inline-block;
-  background: rgba(255,255,255,0.1);
-  color: #ccc;
-  padding: 2px 6px;
-  border-radius: 8px;
-  font-size: 10px;
-  margin: 1px;
+  background: rgba(20,184,166,0.25);
+  color: #a0f0e0;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  margin: 2px 1px;
+  font-weight: 500;
 }
+
 .chat-avatar {
   width: 42px;
   height: 42px;
@@ -346,15 +353,17 @@ mark { background: #14b8a6; color: #000; padding: 0 2px; border-radius: 3px; }
   margin-right: auto;
   border-bottom-right-radius: 6px;
 }
+
 .message .time {
-  font-size: 10px;
-  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
   text-align: left;
-  margin-top: 4px;
+  margin-top: 6px;
   display: flex;
   align-items: center;
   gap: 4px;
 }
+
 .message .status { color: #4ade80; }
 .date-separator {
   text-align: center;
@@ -526,13 +535,18 @@ mark { background: #14b8a6; color: #000; padding: 0 2px; border-radius: 3px; }
   margin-bottom: 12px;
 }
 .char-card {
-  background: rgba(255,255,255,0.05);
-  border-radius: 12px;
-  padding: 10px 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 14px 8px;
   text-align: center;
   cursor: pointer;
   border: 2px solid transparent;
   transition: all 0.2s;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 .char-card:active { transform: scale(0.96); }
 .char-card.selected {
@@ -547,8 +561,8 @@ mark { background: #14b8a6; color: #000; padding: 0 2px; border-radius: 3px; }
   border: 2px solid #14b8a6;
 }
 .char-card .avatar::after { display: none; }
-.char-card .name { font-size: 13px; font-weight: 600; }
-.char-card .char-bio { font-size: 10px; opacity: 0.65; margin-top: 2px; }
+.char-card .name { font-size: 15px; font-weight: 600; margin-top: 6px; color: #fff; }
+.char-card .char-bio { font-size: 13px; opacity: 0.85; margin-top: 4px; color: #ddd; }
 .emoji-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -663,3 +677,51 @@ mark { background: #14b8a6; color: #000; padding: 0 2px; border-radius: 3px; }
   .send-btn { width: 46px; height: 46px; }
   .char-card .avatar { width: 42px; height: 42px; }
 }
+
+/* UX improvements */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+}
+.modal-actions {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent 0%, #0c1218 30%);
+  padding: 12px 0 4px;
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+.modal-actions button {
+  flex: 1;
+  margin: 0 !important;
+}
+.char-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 12px !important;
+}
+@media (min-width: 480px) {
+  .char-grid { grid-template-columns: repeat(3, 1fr) !important; }
+}
+.quick-replies {
+  padding-bottom: 8px;
+  mask-image: linear-gradient(to left, transparent 0%, black 24px);
+}
+.quick-replies::after {
+  content: "← مرر";
+  position: absolute;
+  left: 8px;
+  font-size: 11px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.search-results-item {
+  padding: 12px;
+  border-bottom: 1px solid #1e2a35;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  background: rgba(255,255,255,0.04);
+}
+.search-results-item:active { background: rgba(20,184,166,0.2); }

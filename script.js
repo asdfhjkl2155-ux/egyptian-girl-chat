@@ -1233,7 +1233,8 @@ function renderHome() {
     <div class="char-grid" style="margin-top:12px;">
       ${Object.keys(characters).slice(0,4).map(k => {
         const c = characters[k];
-        return `<div class="char-card" onclick="showCharDetail('${k}')"><div class="avatar">${c.avatar}</div><div class="name">${c.name}</div></div>`;
+        const av = c.image ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>` : `<div class="avatar">${c.avatar}</div>`;
+        return `<div class="char-card" onclick="showCharDetail('${k}')">${av}<div class="name">${c.name}</div></div>`;
       }).join('')}
     </div>
     <button class="btn btn-ghost" onclick="switchView('discover')" style="margin-top:12px;">عرض الكل</button>

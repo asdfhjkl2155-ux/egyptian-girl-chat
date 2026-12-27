@@ -1,7 +1,7 @@
 const imageData = {
   rooftop: "images/noor.jpg",
   neighbor: "images/sarah.jpg",
-  cleaner: "",
+  cleaner: "images/layla.jpg",
   bus: "images/marwa.jpg",
   maid: "images/noor-home.jpg",
   teacher: "images/huda.jpg",

@@ -1144,10 +1144,190 @@ if (currentChatId && getCurrentChat()) {
 switchView('home');
 renderDiscover();
 renderRooms();
-console.log('نور تشات - نسخة موبايل v122');
+console.log('نور - منصة v130');
 // UX: open chats list clearly
 function openChatsList() {
   switchView('chats');
   if (sidebar) sidebar.classList.add('show');
   renderChatList();
 }
+
+// ===== New Platform UX =====
+let discoverTab = 'chars';
+let previousView = 'home';
+
+function switchView(view) {
+  previousView = document.querySelector('.view.active')?.id?.replace('view-','') || 'home';
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + view)?.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.nav-btn[data-view="${view}"]`)?.classList.add('active');
+  if (view === 'home') renderHome();
+  if (view === 'discover') { renderDiscover(); renderRoomsGrid(); }
+  if (view === 'profile') renderProfile();
+  if (view === 'chats' && sidebar) sidebar.classList.remove('show');
+}
+
+function renderHome() {
+  const el = document.getElementById('homeContent');
+  if (!el) return;
+  const recent = chats.slice(0, 3);
+  const last = recent[0];
+  el.innerHTML = `
+    <div class="home-hero">
+      <div class="logo">💬✨</div>
+      <h1>نور</h1>
+      <p style="color:var(--text-dim);margin-top:8px;">منصة محادثات مصرية مع شخصيات وغرف</p>
+    </div>
+    <button class="btn btn-mint" onclick="openCharSelect()">+ ابدأ محادثة جديدة</button>
+    ${last ? `<button class="btn" onclick="openChat('${last.id}')">متابعة آخر محادثة</button>` : ''}
+    <div style="margin-top:24px;font-weight:600;">اكتشف شخصيات</div>
+    <div class="char-grid" style="margin-top:12px;">
+      ${Object.keys(characters).slice(0,4).map(k => {
+        const c = characters[k];
+        return `<div class="char-card" onclick="showCharDetail('${k}')"><div class="avatar">${c.avatar}</div><div class="name">${c.name}</div></div>`;
+      }).join('')}
+    </div>
+    <button class="btn btn-ghost" onclick="switchView('discover')" style="margin-top:12px;">عرض الكل</button>
+  `;
+}
+
+function switchDiscoverTab(tab) {
+  discoverTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.getElementById('discoverGrid').style.display = tab === 'chars' ? 'grid' : 'none';
+  document.getElementById('roomsGrid').style.display = tab === 'rooms' ? 'grid' : 'none';
+  if (tab === 'chars') renderDiscover();
+  else renderRoomsGrid();
+}
+
+function onDiscoverSearch(q) {
+  if (discoverTab === 'chars') renderDiscover(q);
+  else renderRoomsGrid(q);
+}
+
+function renderDiscover(filter = '') {
+  const grid = document.getElementById('discoverGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const q = (filter || '').trim().toLowerCase();
+  let count = 0;
+  Object.keys(characters).forEach(key => {
+    const c = characters[key];
+    if (q && !c.name.toLowerCase().includes(q) && !(c.bio||'').toLowerCase().includes(q)) return;
+    count++;
+    const card = document.createElement('div');
+    card.className = 'char-card';
+    card.innerHTML = `<div class="avatar">${c.avatar}</div><div class="name">${c.name}</div><div class="char-bio">${c.age || ''} سنة</div>`;
+    card.onclick = () => showCharDetail(key);
+    grid.appendChild(card);
+  });
+  if (count === 0) grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>مفيش نتائج</h3><p>جرب كلمة تانية</p></div>';
+  const online = document.getElementById('onlineCount');
+  if (online) online.textContent = Object.keys(characters).length + ' شخصيات';
+}
+
+function renderRoomsGrid(filter = '') {
+  const grid = document.getElementById('roomsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const q = (filter || '').trim().toLowerCase();
+  rooms.forEach((r, i) => {
+    if (q && !r.name.toLowerCase().includes(q)) return;
+    const card = document.createElement('div');
+    card.className = 'room-card';
+    card.innerHTML = `<div class="avatar">🏠</div><div class="name">${r.name}</div><div class="char-bio">${r.intro}</div>`;
+    card.onclick = () => showRoomDetail(i);
+    grid.appendChild(card);
+  });
+}
+
+function showCharDetail(key) {
+  const c = characters[key];
+  if (!c) return;
+  selectedChar = key;
+  const body = document.getElementById('detailBody');
+  body.innerHTML = `
+    <div class="avatar-lg">${c.avatar}</div>
+    <h2 style="text-align:center;">${c.name}</h2>
+    <p style="text-align:center;color:var(--text-dim);margin:8px 0;">${c.age || ''} سنة • ${c.bio || ''}</p>
+    <p style="margin-top:12px;line-height:1.6;">${c.info || c.system.slice(0,120)}...</p>
+  `;
+  document.getElementById('detailStartBtn').onclick = () => { startNewChat(); closeDetail(); };
+  document.getElementById('detailModal').classList.add('show');
+}
+
+function showRoomDetail(index) {
+  const r = rooms[index];
+  if (!r) return;
+  const body = document.getElementById('detailBody');
+  const names = r.chars.map(k => characters[k]?.name || k).join(' و ');
+  body.innerHTML = `
+    <div class="avatar-lg">🏠</div>
+    <h2 style="text-align:center;">${r.name}</h2>
+    <p style="text-align:center;color:var(--text-dim);margin:8px 0;">${names}</p>
+    <p style="margin-top:12px;">${r.intro}</p>
+    <p style="margin-top:8px;font-size:14px;color:var(--text-muted);">${r.scenario}</p>
+  `;
+  document.getElementById('detailStartBtn').onclick = () => { openRoom(index); closeDetail(); };
+  document.getElementById('detailModal').classList.add('show');
+}
+
+function closeDetail() {
+  document.getElementById('detailModal').classList.remove('show');
+  // return to previous place
+  if (previousView && previousView !== 'chats') switchView(previousView);
+}
+
+function confirmDetailStart() {} // overridden per detail
+
+function openChatsList() {
+  switchView('chats');
+  if (sidebar) sidebar.classList.add('show');
+  renderChatList();
+}
+
+function backFromChat() {
+  if (sidebar) sidebar.classList.add('show');
+  else switchView('home');
+}
+
+function filterChatList(q) {
+  const items = document.querySelectorAll('.chat-item');
+  const lower = q.toLowerCase();
+  items.forEach(item => {
+    item.style.display = item.textContent.toLowerCase().includes(lower) ? '' : 'none';
+  });
+}
+
+function renderProfile() {
+  const el = document.getElementById('profileContent');
+  if (!el) return;
+  const total = chats.reduce((a,c) => a + (c.messages?.length||0), 0);
+  el.innerHTML = `
+    <div class="card">
+      <div style="font-weight:600;margin-bottom:8px;">البيانات</div>
+      <div>المحادثات: <strong>${chats.length}</strong></div>
+      <div>الرسائل: <strong>${total}</strong></div>
+      <div style="margin-top:8px;font-size:13px;color:var(--text-dim);">كل البيانات محفوظة محلياً على جهازك فقط (localStorage). لا يوجد مزامنة سحابية.</div>
+      <div style="margin-top:8px;font-size:13px;">آخر نسخة احتياطية: ${localStorage.getItem('lastBackup') || 'لم يتم'}</div>
+    </div>
+    <button class="btn" onclick="openSettings()">⚙ الإعدادات (المفاتيح مخفية)</button>
+    <button class="btn" onclick="backupData()">💾 نسخة احتياطية</button>
+    <button class="btn" onclick="restoreData()">📥 استرجاع</button>
+    <button class="btn btn-ghost" onclick="exportAllChats()">📄 تصدير</button>
+    <hr style="margin:20px 0;border-color:rgba(255,255,255,0.1);">
+    <button class="btn btn-danger" onclick="clearAllChats()">مسح كل المحادثات</button>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">المسح نهائي ولا يمكن التراجع عنه إلا من النسخة الاحتياطية.</p>
+  `;
+}
+
+// Ensure init calls new home
+const origInit = window.onload;
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    if (!document.querySelector('.view.active') || document.getElementById('view-home').classList.contains('active')) {
+      renderHome();
+    }
+  }, 100);
+});

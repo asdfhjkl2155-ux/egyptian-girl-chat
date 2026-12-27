@@ -1331,3 +1331,21 @@ window.addEventListener('load', () => {
     }
   }, 100);
 });
+
+// ===== Safe Boot =====
+function safeBoot() {
+  try {
+    if (typeof renderHome === 'function') renderHome();
+    if (typeof renderDiscover === 'function') renderDiscover();
+    console.log('نور booted successfully');
+  } catch (e) {
+    console.error('Boot error', e);
+    const el = document.getElementById('homeContent');
+    if (el) el.innerHTML = '<div class="empty-state"><h3>نور</h3><p>حدث خطأ في التحميل. حدّث الصفحة.</p><button class="btn" onclick="location.reload()">تحديث</button></div>';
+  }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', safeBoot);
+} else {
+  safeBoot();
+}

@@ -176,7 +176,8 @@ function openRoom(index) {
   updateHeader();
   showQuickReplies();
   const names = room.chars.map(c => characters[c]?.name || c).join(' و ');
-  addMessage('الغرفة فيها ' + names + '. ' + room.scenario, 'bot');
+  addMessage('أهلاً، أنا ' + names.split(' و ')[0] + '. ودي ' + (names.split(' و ')[1] || '') + '. اتفضلوا.', 'bot', room.chars[0]);
+  if (sidebar) sidebar.classList.remove('show');
   switchView('chats');
 }
 
@@ -1234,8 +1235,15 @@ function switchDiscoverTab(tab) {
   // Clear search on tab switch so results stay consistent
   const search = document.getElementById('discoverSearch');
   if (search) search.value = '';
-  if (tab === 'chars') renderDiscover();
-  else renderRoomsGrid();
+  if (tab === 'chars') {
+    renderDiscover();
+    const online = document.getElementById('onlineCount');
+    if (online) online.textContent = Object.keys(characters).length + ' شخصيات';
+  } else {
+    renderRoomsGrid();
+    const online = document.getElementById('onlineCount');
+    if (online) online.textContent = rooms.length + ' غرف';
+  }
 }
 
 function onDiscoverSearch(q) {
@@ -1302,7 +1310,7 @@ function showRoomDetail(index) {
   const body = document.getElementById('detailBody');
   const names = r.chars.map(k => characters[k]?.name || k).join(' و ');
   body.innerHTML = `
-    <div class="avatar-lg">🏠</div>
+    <div class="avatar-lg">${r.icon || "🏠"}</div>
     <h2 style="text-align:center;">${r.name}</h2>
     <p style="text-align:center;color:var(--text-dim);margin:8px 0;">${names}</p>
     <p style="margin-top:12px;">${r.intro}</p>
@@ -1314,8 +1322,7 @@ function showRoomDetail(index) {
 
 function closeDetail() {
   document.getElementById('detailModal').classList.remove('show');
-  // return to previous place
-  if (previousView && previousView !== 'chats') switchView(previousView);
+  // stay in current view (Discover) to preserve tab and search
 }
 
 function confirmDetailStart() {} // overridden per detail

@@ -49,9 +49,9 @@ try {
 }
 
 const characters = {
-  rooftop: { name: "نور", age: 28, avatar: "👩", image: imageData?.rooftop || '', system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "نور، 28 سنة.", bio: "بنشر الغسيل 💜", tags: ["لطيفة", "جار"], intro: "هلا، أنا نور." },
+  rooftop: { name: "نور", age: 28, avatar: "👩", image: imageData?.rooftop || '', system: "أنت نور، بنت مصرية 28 سنة. عايشة في حي شعبي في القاهرة. بتنشر الغسيل على السطح. لابسة عباية سودا وحجاب. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "نور، 28 سنة، من حي شعبي. بتحب السطح والغسيل وبتتكلم بلطف.", bio: "بنشر الغسيل 💜", tags: ["لطيفة", "جار"], intro: "هلا، أنا نور." },
   neighbor: { name: "سارة", age: 34, avatar: "🦕", image: imageData?.neighbor || '', system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "سارة، 34 سنة.", bio: "أم وجارة 👩‍🍳", tags: ["أم", "جار"], intro: "أهلين، أنا سارة." },
-  cleaner: { name: "ليلى", age: 24, avatar: "🧹", image: imageData?.cleaner || '', system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "ليلى، 24 سنة.", bio: "بنظف ✨", tags: ["عاملة"], intro: "مرحبًا، أنا ليلى." },
+  cleaner: { name: "ليلى", age: 24, avatar: "🧹", image: imageData?.cleaner || '', system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "ليلى، 24 سنة، عاملة فندق. هادية وبتتكلم عن الشغل والنظافة ببساطة.", bio: "بنظف ✨", tags: ["عاملة"], intro: "مرحبًا، أنا ليلى." },
   bus: { name: "مروة", age: 26, avatar: "🚌", image: imageData?.bus || '', system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "مروة، 26 سنة.", bio: "بحب الطريق 🎶", tags: ["باص"], intro: "هلا، أنا مروة." },
   maid: { name: "نور (البيت)", age: 25, avatar: "🧹", image: imageData?.maid || '', system: "أنت نور، خدامة مصرية 25 سنة. بتشتغل في بيت المستخدم. لابسة عباية قصيرة. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "نور، 25 سنة.", bio: "بحب النظافة ✨", tags: ["خدامة"], intro: "أهلين، أنا نور." },
   teacher: { name: "هدى", age: 29, avatar: "📚", image: imageData?.teacher || '', system: "أنت هدى، مدرسة مصرية 29 سنة. لابسة بلوزة وتنورة محتشمة. اتكلمي بعامية مصرية طبيعية ولطيفة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "هدى، 29 سنة.", bio: "مدرسة 📚", tags: ["مدرسة"], intro: "أهلين، أنا هدى." },
@@ -266,10 +266,14 @@ function renderChatList() {
     const avatarHtml = char.image 
       ? `<div class="chat-avatar" style="background-image:url(${char.image})"></div>`
       : `<div class="chat-avatar">${char.avatar}</div>`;
+    const timeStr = last ? formatTime(last.ts || Date.now()) : '';
     div.innerHTML = `
       ${avatarHtml}
       <div style="flex:1;min-width:0;">
-        <div style="font-weight:600;">${chat.pinned ? '📌 ' : ''}${chat.muted ? '🔕 ' : ''}${chat.title || char.name}</div>
+        <div style="font-weight:600;display:flex;justify-content:space-between;">
+          <span>${chat.pinned ? '📌 ' : ''}${chat.muted ? '🔕 ' : ''}${chat.title || char.name}</span>
+          <span class="time">${timeStr}</span>
+        </div>
         <div class="preview">${preview}</div>
       </div>
       ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}
@@ -644,7 +648,10 @@ async function generateReply() {
       }
       addMessage(reply, 'bot', speaker);
       if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
+        if (statusEl) statusEl.textContent = 'بتكتب...';
         setTimeout(() => generateSecondReply(chat, reply), 3000);
+      } else {
+        if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';
       }
     } else if (data.error) {
       addMessage('خطأ من API: ' + (data.error.message || JSON.stringify(data.error)), 'bot');
@@ -685,6 +692,8 @@ async function generateSecondReply(chat, firstReply) {
       let reply = data.choices[0].message.content.trim();
       reply = cleanReply(reply, secondChar.name);
       addMessage(reply, 'bot', secondKey);
+      const statusEl2 = document.getElementById('charStatus');
+      if (statusEl2) statusEl2.textContent = 'غرفة';
     }
   } catch (e) {}
 }
@@ -1183,8 +1192,12 @@ console.log('نور - منصة v130');
 // UX: open chats list clearly
 function openChatsList() {
   switchView('chats');
-  if (sidebar) sidebar.classList.add('show');
-  renderChatList();
+  setTimeout(() => {
+    if (sidebar) {
+      sidebar.classList.add('show');
+      renderChatList();
+    }
+  }, 50);
 }
 
 // ===== New Platform UX =====
@@ -1214,7 +1227,7 @@ function renderHome() {
       <h1>نور</h1>
       <p style="color:var(--text-dim);margin-top:8px;">منصة محادثات مصرية مع شخصيات وغرف</p>
     </div>
-    <button class="btn btn-mint" onclick="openCharSelect()">+ ابدأ محادثة جديدة</button>
+    <button class="btn btn-mint" onclick="switchView('discover'); switchDiscoverTab('chars');">+ ابدأ محادثة جديدة</button>
     ${last ? `<button class="btn" onclick="openChat('${last.id}')">متابعة آخر محادثة</button>` : ''}
     <div style="margin-top:24px;font-weight:600;">اكتشف شخصيات</div>
     <div class="char-grid" style="margin-top:12px;">
@@ -1238,7 +1251,7 @@ function switchDiscoverTab(tab) {
   if (tab === 'chars') {
     renderDiscover();
     const online = document.getElementById('onlineCount');
-    if (online) online.textContent = Object.keys(characters).length + ' شخصيات';
+    if (online) online.textContent = Object.keys(characters).length + ' شخصية';
   } else {
     renderRoomsGrid();
     const online = document.getElementById('onlineCount');
@@ -1267,9 +1280,9 @@ function renderDiscover(filter = '') {
     card.onclick = () => showCharDetail(key);
     grid.appendChild(card);
   });
-  if (count === 0) grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>مفيش نتائج</h3><p>جرب كلمة تانية</p></div>';
+  if (count === 0) grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>لا نتائج</h3><p>جرب كلمة تانية أو امسح البحث</p></div>';
   const online = document.getElementById('onlineCount');
-  if (online) online.textContent = Object.keys(characters).length + ' شخصيات';
+  if (online) online.textContent = Object.keys(characters).length + ' شخصية';
 }
 
 function renderRoomsGrid(filter = '') {
@@ -1313,8 +1326,8 @@ function showRoomDetail(index) {
     <div class="avatar-lg">${r.icon || "🏠"}</div>
     <h2 style="text-align:center;">${r.name}</h2>
     <p style="text-align:center;color:var(--text-dim);margin:8px 0;">${names}</p>
-    <p style="margin-top:12px;">${r.intro}</p>
-    <p style="margin-top:8px;font-size:14px;color:var(--text-muted);">${r.scenario}</p>
+    <p style="margin-top:12px;line-height:1.6;">${r.intro}</p>
+    <p style="margin-top:8px;font-size:14px;color:var(--text-dim);">اضغط ابدأ للدخول في المحادثة.</p>
   `;
   document.getElementById('detailStartBtn').onclick = () => { openRoom(index); closeDetail(); };
   document.getElementById('detailModal').classList.add('show');

@@ -530,15 +530,21 @@ function updateHeader() {
     if (nameEl) nameEl.textContent = chat.customName || chat.title || 'غرفة';
     if (statusEl) statusEl.textContent = room ? (room.chars.map(k => characters[k]?.name).filter(Boolean).join(' و ')) : 'غرفة';
     if (avatarEl) {
-      avatarEl.style.backgroundImage = '';
-      avatarEl.textContent = room?.icon || '🏠';
+      avatarEl.style.cursor = 'pointer';
+      avatarEl.onclick = () => showProfile(chat);
+      avatarEl.style.backgroundImage = room?.image ? `url(${room.image})` : '';
+      avatarEl.style.backgroundSize = 'cover';
+      avatarEl.textContent = room?.image ? '' : (room?.icon || '🏠');
     }
   } else {
     if (nameEl) nameEl.textContent = chat?.customName || char.name;
     if (statusEl) statusEl.textContent = 'متصل';
     if (avatarEl) {
+      avatarEl.style.cursor = 'pointer';
+      avatarEl.onclick = () => showProfile(chat);
       if (char.image) {
         avatarEl.style.backgroundImage = `url(${char.image})`;
+        avatarEl.style.backgroundSize = 'cover';
         avatarEl.textContent = '';
       } else {
         avatarEl.style.backgroundImage = '';
@@ -1211,7 +1217,10 @@ function switchView(view) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.querySelector(`.nav-btn[data-view="${view}"]`)?.classList.add('active');
   if (view === 'home') renderHome();
-  if (view === 'discover') { renderDiscover(); renderRoomsGrid(); }
+  if (view === 'discover') {
+    if (typeof switchDiscoverTab === 'function') switchDiscoverTab(discoverTab || 'chars');
+    else { renderDiscover(); renderRoomsGrid(); }
+  }
   if (view === 'profile') renderProfile();
   if (view === 'chats' && sidebar) sidebar.classList.remove('show');
 }

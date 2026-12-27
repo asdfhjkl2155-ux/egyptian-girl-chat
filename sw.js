@@ -9,3 +9,4 @@ self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => c
 /* force 1798405369 */
 /* 1798405470 */
 /* 1798405805 */
+/* 1798405818 */

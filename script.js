@@ -1416,14 +1416,25 @@ window.addEventListener('load', () => {
 // ===== Safe Boot =====
 function safeBoot() {
   try {
+    // Force home view active
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    const homeView = document.getElementById('view-home');
+    if (homeView) homeView.classList.add('active');
     if (typeof renderHome === 'function') renderHome();
     if (typeof renderDiscover === 'function') renderDiscover();
     console.log('نور booted successfully');
   } catch (e) {
     console.error('Boot error', e);
     const el = document.getElementById('homeContent');
-    if (el) el.innerHTML = '<div class="empty-state"><h3>نور</h3><p>حدث خطأ في التحميل. حدّث الصفحة.</p><button class="btn" onclick="location.reload()">تحديث</button></div>';
+    if (el) el.innerHTML = '<div style="padding:20px;text-align:center;"><h2>نور</h2><p>حدث خطأ. حدّث الصفحة.</p><button onclick="location.reload()" style="padding:12px 24px;margin-top:12px;">تحديث</button></div>';
   }
+  // Extra safety: if home is still empty after 500ms, show something
+  setTimeout(() => {
+    const el = document.getElementById('homeContent');
+    if (el && el.innerHTML.trim().length < 50) {
+      el.innerHTML = '<div style="padding:20px;text-align:center;"><h2>نور</h2><p>جاري التحميل...</p><button onclick="location.reload()" style="padding:12px 24px;margin-top:12px;">تحديث</button></div>';
+    }
+  }, 500);
 }
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', safeBoot);

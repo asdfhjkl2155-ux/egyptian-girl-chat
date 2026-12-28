@@ -171,14 +171,20 @@ function openRoom(index) {
   chats.unshift({ id, char: room.chars[0], title: room.name, messages: [], customName: room.name, unread: 0, pinned: false, muted: false, isRoom: true, roomChars: room.chars, scenario: room.scenario });
   currentChatId = id;
   saveAll();
+  try { closeDetail(); } catch(e) {}
   renderChatList();
   renderMessages();
   updateHeader();
   showQuickReplies();
   const names = room.chars.map(c => characters[c]?.name || c).join(' و ');
   addMessage('أهلاً، أنا ' + names.split(' و ')[0] + '. ودي ' + (names.split(' و ')[1] || '') + '. اتفضلوا.', 'bot', room.chars[0]);
+  // Force switch to chats view
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const chatsView = document.getElementById('view-chats');
+  if (chatsView) chatsView.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.nav-btn[data-view="chats"]')?.classList.add('active');
   if (sidebar) sidebar.classList.remove('show');
-  switchView('chats');
 }
 
 function renderStats() {
@@ -840,13 +846,20 @@ function startNewChat() {
   chats.unshift({ id, char: selectedChar, title: char.name, messages: [], customName: '', unread: 0, pinned: false, muted: false });
   currentChatId = id;
   saveAll();
-  closeCharSelect();
+  try { closeCharSelect(); } catch(e) {}
+  try { closeDetail(); } catch(e) {}
   renderChatList();
   renderMessages();
   updateHeader();
   showQuickReplies();
   addMessage(char.intro || 'هلا', 'bot');
-  switchView('chats');
+  // Force switch to chats view
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const chatsView = document.getElementById('view-chats');
+  if (chatsView) chatsView.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.nav-btn[data-view="chats"]')?.classList.add('active');
+  if (sidebar) sidebar.classList.remove('show');
 }
 
 function openSettings() {

@@ -1,3 +1,11 @@
+window.onerror = function(msg, url, line) {
+  console.error('JS Error:', msg, 'at', line);
+  const el = document.getElementById('homeContent');
+  if (el && !el.querySelector('.home-hero')) {
+    el.innerHTML = '<div style="padding:20px;text-align:center;"><h2>نور</h2><p>خطأ: ' + msg + '</p><button onclick="location.reload()">تحديث</button></div>';
+  }
+  return true;
+};
 const chatEl = document.getElementById('chat');
 const inputEl = document.getElementById('messageInput');
 const sendBtn = document.getElementById('sendBtn');

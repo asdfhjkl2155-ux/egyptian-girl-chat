@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="نور">
-  <link rel="manifest" href="manifest.json?v=152">
+  <link rel="manifest" href="manifest.json?v=153">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور</title>
-  <link rel="stylesheet" href="style.css?v=152">
+  <link rel="stylesheet" href="style.css?v=153">
 </head>
 <body>
   <div class="sidebar" id="sidebar">
@@ -115,7 +115,23 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="images.js?v=152"></script>
-  <script src="script.js?v=152"></script>
+  <script src="images.js?v=153"></script>
+  <script src="script.js?v=153"></script>
+
+<script>
+// Unregister any old service worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    regs.forEach(r => r.unregister());
+  });
+}
+// Force content if main script hasn't filled it
+setTimeout(() => {
+  const el = document.getElementById('homeContent');
+  if (el && el.innerHTML.includes('منصة محادثات مصرية') && typeof renderHome === 'function') {
+    try { renderHome(); } catch(e) { console.error(e); }
+  }
+}, 800);
+</script>
 </body>
 </html>

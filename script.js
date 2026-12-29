@@ -318,6 +318,7 @@ function openChat(id) {
     inputEl.value = '';
   }
   if (sidebar) sidebar.classList.remove('show');
+  if (typeof hideChatsPanel === 'function') hideChatsPanel();
   switchView('chats');
 }
 
@@ -851,6 +852,7 @@ function closeCharSelect() {
 }
 
 function startNewChat() {
+  if (typeof hideChatsPanel === "function") hideChatsPanel();
   const id = Date.now().toString();
   const char = characters[selectedChar] || characters.rooftop;
   chats.unshift({ id, char: selectedChar, title: char.name, messages: [], customName: '', unread: 0, pinned: false, muted: false });

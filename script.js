@@ -705,7 +705,7 @@ async function generateSecondReply(chat, firstReply) {
   if (!apiKey) return;
   try {
     const firstName = characters[chat.char]?.name || 'الأولى';
-    const systemPrompt = secondChar.system + "\n\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nتعليمات صارمة:\n- متكرريش كلامها خالص. ابدأي كلام مختلف تمامًا.\n- ردي عليها بجملة قصيرة مختلفة أو قولي حاجة جديدة.\n- متستخدميش نفس الكلمات أو نفس القصة.\n- كوني لطيفة.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.";
+    const systemPrompt = secondChar.system + "\n\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nتعليمات صارمة:\n- اتكلمي بصوتك أنتِ فقط. متكتبيش كلام يوحي إن فيه حد تاني بيتكلم جوا ردك (متستخدميش «وأنا كمان» أو «وأنا أحلى حاجة» كإنك بتكملين على حد).\n- متكرريش موضوعها أو كلماتها. قولي حاجة مختلفة من يومك.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- افضلي في شخصيتك.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
@@ -1851,3 +1851,20 @@ window.openChatsList = function() {
     inner.innerHTML = html;
   }
 };
+
+// Fix old chat titles that were set from greeting text
+(function migrateTitles() {
+  let changed = false;
+  chats.forEach(c => {
+    if (!c.title || c.title.length < 3 || /هلا|أنا|أهلا|دي /.test(c.title)) {
+      if (c.isRoom && c.customName) {
+        c.title = c.customName;
+        changed = true;
+      } else if (c.char && characters[c.char]) {
+        c.title = characters[c.char].name;
+        changed = true;
+      }
+    }
+  });
+  if (changed) saveAll();
+})();

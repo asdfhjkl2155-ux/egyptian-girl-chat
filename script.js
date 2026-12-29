@@ -592,7 +592,7 @@ function startCall() {
 function buildSystemPrompt() {
   const chat = getCurrentChat();
   const char = characters[chat?.char || selectedChar] || characters.rooftop;
-  let prompt = char.system + "\n\nردّي دايمًا بعامية مصرية طبيعية ومناسبة للسياق. متستخدميش فصحى. اتكلمي زي بنت مصرية حقيقية. متكتبيش أي اسم في بداية الرد.\n\n";
+  let prompt = char.system + "\n\nافتراضيًا اتكلمي بعامية مصرية طبيعية. لكن لو المستخدم طلب صراحة فصحى أو لغة تانية أو أسلوب معين، التزمي بطلبه. متكتبيش أي اسم في بداية الرد.\n\n";
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت قاعد جنب " + otherNames + ". " + (chat.scenario || '') + "\n";
@@ -1701,12 +1701,9 @@ function toggleHomeView() {
     lockScreen.style.display = 'none';
   }
 
+  // Always show lock on load until correct password or setup
   const stored = localStorage.getItem('noorLock');
-  if (!stored) {
-    showLock(true);
-  } else {
-    showLock(false);
-  }
+  showLock(!stored);
 
   function tryUnlock() {
     const val = lockInput.value.trim();

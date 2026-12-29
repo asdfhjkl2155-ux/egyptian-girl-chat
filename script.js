@@ -649,7 +649,13 @@ async function generateReply() {
         model: settings.model || 'grok-4',
         messages: (function() {
           let sys = buildSystemPrompt();
-          const msgs = (chat.messages || []).slice(-20).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }));
+          const msgs = (chat.messages || []).slice(-20).map(m => {
+            let content = m.content;
+            if (chat.isRoom && m.role === 'bot' && m.speaker && characters[m.speaker]) {
+              content = characters[m.speaker].name + ': ' + content;
+            }
+            return { role: m.role === 'user' ? 'user' : 'assistant', content };
+          });
           const lastUser = [...msgs].reverse().find(m => m.role === 'user');
           if (chat.isRoom && lastUser) {
             const myName = characters[chat.char]?.name || 'أنتِ';
@@ -718,7 +724,13 @@ async function generateSecondReply(chat, firstReply) {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model: settings.model || 'grok-4',
-        messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-6).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
+        messages: [{ role: 'system', content: systemPrompt }, ...(chat.messages || []).slice(-6).map(m => {
+            let content = m.content;
+            if (m.role === 'bot' && m.speaker && characters[m.speaker]) {
+              content = characters[m.speaker].name + ': ' + content;
+            }
+            return { role: m.role === 'user' ? 'user' : 'assistant', content };
+          })],
         temperature: 1.0
       })
     });

@@ -1383,30 +1383,35 @@ function closeDetail() {
 function confirmDetailStart() {} // overridden per detail
 
 function openChatsList() {
-  // Show list as primary; don't auto-enter last chat
   currentChatId = null;
   localStorage.removeItem('currentChatId');
-  if (sidebar) {
-    sidebar.classList.add('show');
-    renderChatList();
-  }
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const chatsView = document.getElementById('view-chats');
   if (chatsView) chatsView.classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.querySelector('.nav-btn[data-view="chats"]')?.classList.add('active');
-  // Update header to indicate list mode
   const nameEl = document.getElementById('charName');
   if (nameEl) nameEl.textContent = 'المحادثات';
   const statusEl = document.getElementById('charStatus');
   if (statusEl) statusEl.textContent = 'اختر محادثة';
   const chatEl = document.getElementById('chat');
-  if (chatEl) chatEl.innerHTML = '<div class="empty-state"><h3>اختر محادثة من القائمة</h3></div>';
+  if (chatEl) chatEl.innerHTML = '<div class="empty-state"><h3>اختر محادثة من القائمة</h3><p style="margin-top:8px;font-size:14px;">القائمة على اليمين</p></div>';
+  // Force sidebar visible
+  const sb = document.getElementById('sidebar');
+  if (sb) {
+    sb.classList.add('show');
+    renderChatList();
+  }
 }
 
 function backFromChat() {
-  if (sidebar) sidebar.classList.add('show');
-  else switchView('home');
+  const sb = document.getElementById('sidebar');
+  if (sb) {
+    sb.classList.add('show');
+    renderChatList();
+  } else {
+    switchView('home');
+  }
 }
 
 function filterChatList(q) {
@@ -1532,9 +1537,11 @@ function updateUnreadBadge() {
 }
 
 function showChatMenu() {
+  const existing = document.getElementById('chatMenu');
+  if (existing) existing.remove();
   const menu = document.createElement('div');
   menu.id = 'chatMenu';
-  menu.style.cssText = 'position:fixed;top:60px;left:12px;background:var(--bg-elev);border-radius:12px;padding:8px 0;z-index:250;box-shadow:0 4px 20px rgba(0,0,0,0.4);min-width:180px;';
+  menu.style.cssText = 'position:fixed;top:70px;left:16px;background:var(--bg-elev);border-radius:14px;padding:6px 0;z-index:300;box-shadow:0 6px 24px rgba(0,0,0,0.5);min-width:200px;border:1px solid rgba(167,137,237,0.3);';
   menu.innerHTML = `
     <div style="padding:12px 16px;cursor:pointer;" onclick="alert('دردشة جماعية - قيد التطوير'); document.getElementById('chatMenu')?.remove();">👥 دردشة جماعية</div>
     <div style="padding:12px 16px;cursor:pointer;color:var(--danger);" onclick="if(confirm('مسح تاريخ هذه المحادثة؟')) { clearCurrentHistory(); document.getElementById('chatMenu')?.remove(); }">🗑️ مسح التاريخ</div>

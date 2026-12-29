@@ -645,7 +645,15 @@ async function generateReply() {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model: settings.model || 'grok-4',
-        messages: [{ role: 'system', content: buildSystemPrompt() }, ...(chat.messages || []).slice(-20).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))],
+        messages: (function() {
+          const sys = buildSystemPrompt();
+          const msgs = (chat.messages || []).slice(-20).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }));
+          const lastUser = [...msgs].reverse().find(m => m.role === 'user');
+          if (lastUser && /تفصيل|يوم|مراحل|من الصبح|احكي|احكيلي|بالتفصيل/.test(lastUser.content)) {
+            msgs.push({ role: 'system', content: 'المستخدم طلب تفصيل. ردي بفقرة طويلة فيها مراحل اليوم بالترتيب (صباح، ضهر، عصر، مساء) مع تفاصيل واقعية. متختصريش.' });
+          }
+          return [{ role: 'system', content: sys }, ...msgs];
+        })(),
         temperature: parseFloat(settings.temperature) || 0.85
       })
     });
@@ -1827,7 +1835,7 @@ window.openChatsList = function() {
   if (panel && inner) {
     panel.style.display = 'block';
     if (chatEl) chatEl.style.display = 'none';
-    var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><b>المحادثات</b><button onclick="hideChatsPanel()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button></div>';
+    var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.1);"><b style="font-size:17px;">المحادثات</b><button onclick="hideChatsPanel()" style="background:#A789ED;border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;">✕</button></div>';
     if (!chats || !chats.length) {
       html += '<p style="color:#b0b0c0;">لا توجد محادثات بعد.</p>';
     } else {

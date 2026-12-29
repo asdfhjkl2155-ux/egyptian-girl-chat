@@ -68,7 +68,7 @@ const emojis = ['😊','😂','😍','😘','😉','😜','😏','😔','😢','
 const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام', 'قولي', 'كمان', 'حبيبي'];
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
-  { name: "غرفة السطح", icon: "☀️", image: "", images: [], bg: "", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "نور وسارة على السطح بينشروا الغسيل ويتكلموا.", scenario: "أنتِ نور وأنتِ سارة، قاعدتين على السطح. اتكلموا مع بعض ومع المستخدم بعامية مصرية طبيعية. كل واحدة ترد بصوتها." },
+  { name: "غرفة السطح", icon: "☀️", image: "images/room-rooftop.jpg", images: [], bg: "", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "نور وسارة على السطح بينشروا الغسيل ويتكلموا.", scenario: "أنتِ نور وأنتِ سارة، قاعدتين على السطح. اتكلموا مع بعض ومع المستخدم بعامية مصرية طبيعية. كل واحدة ترد بصوتها." },
   { name: "غرفة الباص", icon: "🚌", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "مروة وهدى في الباص.", scenario: "أنتِ مروة وأنتِ هدى في الباص. اتكلموا بهدوء. كل واحدة ترد بصوتها." },
   { name: "غرفة الفندق", icon: "🏨", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "ليلى وياسمين في الفندق.", scenario: "أنتِ ليلى وأنتِ ياسمين في الفندق. اتكلموا عن الشغل. كل واحدة ترد بصوتها." },
   { name: "غرفة الجيران", icon: "🚪", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "سارة ونور في البيت.", scenario: "أنتِ سارة وأنتِ نور (البيت). اتكلموا عن الجيرة. كل واحدة ترد بصوتها." }
@@ -1617,7 +1617,7 @@ function showProfile(chat) {
       <h2>${c.name}</h2>
       <p>${c.info || ''}</p>
       <p style="margin-top:8px;">${c.bio || ''}</p>
-      ${imgs.length > 1 ? '<div style="display:flex;gap:8px;overflow-x:auto;margin-top:12px;">' + imgs.map(i => `<img src="${i}" style="width:100px;height:140px;object-fit:cover;border-radius:8px;">`).join('') + '</div>' : ''}
+      ${imgs.length > 1 ? '<div style="display:flex;gap:8px;overflow-x:auto;margin-top:12px;">' + imgs.map(i => `<img src="${i}" style="width:100px;height:140px;object-fit:cover;border-radius:8px;">`).join('') + '</div>' : '<p style="opacity:0.7;margin-top:12px;font-size:14px;">معرض الصور الإضافية غير متوفر حالياً. الصورة الرئيسية فقط.</p>'}
     `;
   }
   if (actions) actions.innerHTML = '<button class="btn" onclick="closeDetail()">إغلاق</button>';
@@ -1644,7 +1644,7 @@ function showChatMenu() {
   menu.id = 'chatMenu';
   menu.style.cssText = 'position:fixed;top:70px;left:16px;background:var(--bg-elev);border-radius:14px;padding:6px 0;z-index:300;box-shadow:0 6px 24px rgba(0,0,0,0.5);min-width:200px;border:1px solid rgba(167,137,237,0.3);';
   menu.innerHTML = `
-    <div style="padding:12px 16px;cursor:pointer;" onclick="alert('دردشة جماعية - قيد التطوير'); document.getElementById('chatMenu')?.remove();">👥 دردشة جماعية</div>
+    <div style="padding:12px 16px;cursor:pointer;" onclick="showToast('الدردشة الجماعية قيد التطوير ولن تُفعّل الآن'); document.getElementById('chatMenu')?.remove();">👥 دردشة جماعية</div>
     <div style="padding:12px 16px;cursor:pointer;color:var(--danger);" onclick="if(confirm('مسح تاريخ هذه المحادثة؟')) { clearCurrentHistory(); document.getElementById('chatMenu')?.remove(); }">🗑️ مسح التاريخ</div>
     <div style="padding:12px 16px;cursor:pointer;" onclick="document.getElementById('chatMenu')?.remove();">إغلاق</div>
   `;
@@ -1762,7 +1762,7 @@ function toggleHomeView() {
       const c = characters[k] || {};
       const img = c.image ? 'background-image:url('+c.image+')' : '';
       html += '<div style="background:var(--bg-card);border-radius:16px;margin-bottom:16px;overflow:hidden;cursor:pointer;" onclick="showCharDetail(\''+k+'\')">';
-      html += '<div style="height:220px;'+img+';background-size:cover;background-position:center;"></div>';
+      html += '<div style="height:280px;'+img+';background-size:cover;background-position:center 20%;background-repeat:no-repeat;"></div>';
       html += '<div style="padding:12px;"><div style="font-weight:600;font-size:17px;">'+c.name+'</div><div style="color:var(--text-dim);font-size:14px;margin-top:4px;">'+(c.bio||'')+'</div><button class="btn btn-mint" style="margin-top:10px;" onclick="event.stopPropagation();showCharDetail(\''+k+'\')">ابدأ محادثة</button></div>';
       html += '</div>';
     });

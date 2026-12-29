@@ -1256,6 +1256,7 @@ function openChatsList() {
 let discoverTab = 'chars';
 
 function switchView(view) {
+  hideChatsPanel();
   try { previousView = document.querySelector('.view.active')?.id?.replace('view-','') || 'home'; } catch(e) { previousView = 'home'; }
   // Close sidebar so nav is never blocked
   const sb = document.getElementById('sidebar');
@@ -1769,6 +1770,14 @@ function toggleHomeView() {
 })();
 
 // Final override to guarantee list visibility
+
+function hideChatsPanel() {
+  var panel = document.getElementById('chatsListPanel');
+  var chatEl = document.getElementById('chat');
+  if (panel) panel.style.display = 'none';
+  if (chatEl) chatEl.style.display = '';
+}
+
 window.openChatsList = function() {
   currentChatId = null;
   localStorage.removeItem('currentChatId');
@@ -1818,15 +1827,15 @@ window.openChatsList = function() {
   if (panel && inner) {
     panel.style.display = 'block';
     if (chatEl) chatEl.style.display = 'none';
-    var html = '';
+    var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><b>المحادثات</b><button onclick="hideChatsPanel()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button></div>';
     if (!chats || !chats.length) {
-      html = '<p style="color:#b0b0c0;">لا توجد محادثات بعد.</p>';
+      html += '<p style="color:#b0b0c0;">لا توجد محادثات بعد.</p>';
     } else {
       chats.forEach(function(c) {
         var char = (typeof characters !== 'undefined' && characters[c.char]) || {};
         var last = c.messages && c.messages[c.messages.length-1];
         var preview = last ? (last.content || '').slice(0,40) : 'جديدة';
-        html += '<div onclick="openChat(\'' + c.id + '\');document.getElementById(\'chatsListPanel\').style.display=\'none\';document.getElementById(\'chat\').style.display=\'block\';" style="padding:14px;background:#252842;border-radius:12px;margin-bottom:10px;cursor:pointer;"><b>' + (c.title || char.name || 'محادثة') + '</b><br><span style="font-size:13px;color:#b0b0c0;">' + preview + '</span></div>';
+        html += '<div onclick="openChat(\'' + c.id + '\');hideChatsPanel();" style="padding:14px;background:#252842;border-radius:12px;margin-bottom:10px;cursor:pointer;"><b>' + (c.title || char.name || 'محادثة') + '</b><br><span style="font-size:13px;color:#b0b0c0;">' + preview + '</span></div>';
       });
     }
     inner.innerHTML = html;

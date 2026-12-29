@@ -683,18 +683,18 @@ async function generateReply() {
       addMessage(reply, 'bot', speaker);
       if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
         const lastUser = (chat.messages || []).slice().reverse().find(m => m.role === 'user');
-        const q = (lastUser?.content || '').toLowerCase();
-        const secondName = (characters[chat.roomChars[1]]?.name || '').toLowerCase();
-        const firstName = (characters[chat.char]?.name || '').toLowerCase();
-        // Reply second only if question seems general or directed at her, not solely at the first
-        const mentionsSecond = secondName && q.includes(secondName);
-        const mentionsFirstOnly = firstName && q.includes(firstName) && !mentionsSecond;
-        const seemsDirectedOnlyAtFirst = mentionsFirstOnly && /عن|ايه|إيه|قولي|احكي|تحب|بتحب/.test(q);
-        if (!seemsDirectedOnlyAtFirst) {
+        const q = (lastUser?.content || '');
+        const secondName = characters[chat.roomChars[1]]?.name || '';
+        const firstName = characters[chat.char]?.name || '';
+        const notForSecond = /مش سؤال (لها|ليها|لكِ)|ليس سؤالاً (لها|ليها)|متجاوبيش|لا تردي/.test(q) && q.includes(secondName);
+        const notForFirst = /مش سؤال (لها|ليها|لكِ)|ليس سؤالاً (لها|ليها)|متجاوبيش|لا تردي/.test(q) && q.includes(firstName);
+        const directedAtSecondOnly = secondName && q.includes(secondName) && !q.includes(firstName) && /عن|ايه|إيه|قولي|احكي|تحب|بتحب|ليه|لماذا/.test(q);
+        const directedAtFirstOnly = firstName && q.includes(firstName) && (!q.includes(secondName) || notForSecond) && /عن|ايه|إيه|قولي|احكي|تحب|بتحب|ليه|لماذا/.test(q);
+        if (directedAtFirstOnly || notForSecond) {
+          if (statusEl) statusEl.textContent = 'غرفة';
+        } else {
           if (statusEl) statusEl.textContent = 'بتكتب...';
           setTimeout(() => generateSecondReply(chat, reply), 3000);
-        } else {
-          if (statusEl) statusEl.textContent = 'غرفة';
         }
       } else {
         if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';

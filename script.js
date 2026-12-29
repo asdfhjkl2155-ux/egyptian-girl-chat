@@ -302,6 +302,7 @@ function openChat(id) {
   const chat = getCurrentChat();
   if (chat) chat.unread = 0;
   saveAll();
+  updateUnreadBadge();
   renderChatList();
   renderMessages();
   updateHeader();
@@ -1246,28 +1247,37 @@ function switchView(view) {
 function renderHome() {
   const el = document.getElementById('homeContent');
   if (!el) return;
-  const recent = chats.slice(0, 3);
-  const last = recent[0];
+  const recent = chats.slice(0, 4);
+  const featured = Object.keys(characters).slice(0, 6);
   el.innerHTML = `
-    <div class="home-hero">
-      <div class="logo">💬✨</div>
-      <h1>نور</h1>
-      <p style="color:var(--text-dim);margin-top:8px;">منصة محادثات مصرية مع شخصيات وغرف</p>
+    <div style="padding:8px 4px;">
+      <div style="font-weight:600;margin:8px 0 12px;font-size:17px;">توصيات لك</div>
+      <div class="char-grid">
+        ${featured.map(k => {
+          const c = characters[k];
+          const av = c.image ? `<div class="avatar" style="background-image:url(${c.image})"></div>` : `<div class="avatar">${c.avatar}</div>`;
+          return `<div class="char-card" onclick="showCharDetail('${k}')">
+            ${av}
+            <div class="name">${c.name}</div>
+            <div class="char-bio">${c.bio || c.info?.slice(0,40) || ''}</div>
+            <span class="live-badge">Live</span>
+          </div>`;
+        }).join('')}
+      </div>
+      ${recent.length ? '<div style="font-weight:600;margin:20px 0 10px;">متابعة</div>' + recent.map(c => {
+        const char = characters[c.char] || characters.rooftop;
+        const last = c.messages?.[c.messages.length-1];
+        const preview = last ? (last.content||'').slice(0,40) : 'محادثة جديدة';
+        const img = char.image ? `style="background-image:url(${char.image})"` : '';
+        return `<div onclick="openChat('${c.id}')" style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-card);border-radius:14px;margin-bottom:8px;cursor:pointer;">
+          <div class="avatar" ${img} style="width:48px;height:48px;border-radius:50%;${img ? '' : ''}">${char.image ? '' : char.avatar}</div>
+          <div style="flex:1;min-width:0;"><div style="font-weight:600;">${c.title || char.name}</div><div class="preview">${preview}</div></div>
+        </div>`;
+      }).join('') : ''}
     </div>
-    <button class="btn btn-mint" onclick="switchView('discover'); switchDiscoverTab('chars');">+ ابدأ محادثة جديدة</button>
-    ${last ? `<button class="btn" onclick="openChat('${last.id}')">متابعة آخر محادثة</button>` : ''}
-    <div style="margin-top:24px;font-weight:600;">اكتشف شخصيات</div>
-    <div class="char-grid" style="margin-top:12px;">
-      ${Object.keys(characters).slice(0,4).map(k => {
-        const c = characters[k];
-        const av = c.image ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>` : `<div class="avatar">${c.avatar}</div>`;
-        return `<div class="char-card" onclick="showCharDetail('${k}')">${av}<div class="name">${c.name}</div></div>`;
-      }).join('')}
-    </div>
-    <button class="btn btn-ghost" onclick="switchView('discover')" style="margin-top:12px;">عرض الكل</button>
   `;
+  updateUnreadBadge();
 }
-
 function switchDiscoverTab(tab) {
   discoverTab = tab;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
@@ -1482,4 +1492,17 @@ function showProfile(chat) {
   }
   if (actions) actions.innerHTML = '<button class="btn" onclick="closeDetail()">إغلاق</button>';
   sheet.classList.add('show');
+}
+
+function updateUnreadBadge() {
+  const total = chats.reduce((a, c) => a + (c.unread || 0), 0);
+  const badge = document.getElementById('unreadBadge');
+  if (badge) {
+    if (total > 0) {
+      badge.textContent = total > 99 ? '99+' : total;
+      badge.style.display = 'flex';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
 }

@@ -597,10 +597,10 @@ function buildSystemPrompt() {
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت قاعد جنب " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "لو السؤال موجه لحد تاني في الغرفة، متعمليش رد عليه. ردي فقط على الجزء الموجه ليكي أو العام.\n";
-    prompt += "متكرريش مواضيع قديمة زي الغسيل والهوا إلا لو السؤال عنها.\n";
-    prompt += "متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة بصوتك فقط.\n";
-    prompt += "افضلي في الشخصية.\n";
+    prompt += "مهم: ردي فقط على السؤال أو الجزء الموجه ليكي أنتِ. لو فيه سؤال واضح لحد تاني، سيبِيه له ومتجاوبيش عليه.\n";
+    prompt += "متكرريش مواضيع قديمة (غسيل، هوا، سطح) إلا لو السؤال عنها مباشرة.\n";
+    prompt += "خلي ردك متسق: متقوليش رأي ثم تعكسيه في نفس الرد.\n";
+    prompt += "متكتبيش أي اسم. ابدأي بصوتك فقط.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
@@ -706,7 +706,7 @@ async function generateSecondReply(chat, firstReply) {
   if (!apiKey) return;
   try {
     const firstName = characters[chat.char]?.name || 'الأولى';
-    const systemPrompt = secondChar.system + "\n\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nتعليمات صارمة:\n- اتكلمي بصوتك أنتِ فقط من أول الرد لآخره. لو عايزة تقولي «وأنا» يبقى استمرار لنفسك مش صوت جديد. متكتبيش فقرة تانية كإن حد تاني دخل الكلام.\n- متكرريش موضوعها ولا كلماتها ولا وصف الغسيل/الهوا. قولي حاجة جديدة مختلفة تمامًا من يومك أو رأيك.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- افضلي في شخصيتك.";
+    const systemPrompt = secondChar.system + "\n\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nتعليمات صارمة:\n- اتكلمي بصوتك أنتِ فقط من أول الرد لآخره. لو عايزة تقولي «وأنا» يبقى استمرار لنفسك مش صوت جديد. متكتبيش فقرة تانية كإن حد تاني دخل الكلام.\n- ردي على الجزء الموجه ليكي في سؤال المستخدم. متجاوبيش على سؤال موجه لحد تاني. متكرريش موضوعها.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- افضلي في شخصيتك.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },

@@ -597,9 +597,10 @@ function buildSystemPrompt() {
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت قاعد جنب " + otherNames + ". " + (chat.scenario || '') + "\n";
-    prompt += "المستخدم غريب بس كوني لطيفة. ردي باختصار.\n";
-    prompt += "متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n";
-    prompt += "افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.\n";
+    prompt += "لو السؤال موجه لحد تاني في الغرفة، متعمليش رد عليه. ردي فقط على الجزء الموجه ليكي أو العام.\n";
+    prompt += "متكرريش مواضيع قديمة زي الغسيل والهوا إلا لو السؤال عنها.\n";
+    prompt += "متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة بصوتك فقط.\n";
+    prompt += "افضلي في الشخصية.\n";
   }
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";

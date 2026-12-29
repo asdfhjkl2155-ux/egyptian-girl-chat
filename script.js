@@ -1217,13 +1217,39 @@ try {
 console.log('نور - منصة v130');
 // UX: open chats list clearly
 function openChatsList() {
-  switchView('chats');
-  setTimeout(() => {
-    if (sidebar) {
-      sidebar.classList.add('show');
-      renderChatList();
+  currentChatId = null;
+  localStorage.removeItem('currentChatId');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const chatsView = document.getElementById('view-chats');
+  if (chatsView) chatsView.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.nav-btn[data-view="chats"]')?.classList.add('active');
+  const nameEl = document.getElementById('charName');
+  if (nameEl) nameEl.textContent = 'المحادثات';
+  const statusEl = document.getElementById('charStatus');
+  if (statusEl) statusEl.textContent = 'اختر محادثة';
+  const sb = document.getElementById('sidebar');
+  if (sb) {
+    sb.classList.add('show');
+    sb.style.transform = 'translateX(0)';
+    renderChatList();
+  }
+  const chatEl = document.getElementById('chat');
+  if (chatEl) {
+    let html = '<div style="padding:12px;"><div style="font-size:12px;color:#76D8C3;margin-bottom:8px;">قائمة المحادثات v175</div><h3 style="margin-bottom:12px;">المحادثات</h3>';
+    if (!chats || !chats.length) {
+      html += '<p style="color:var(--text-dim);">لا توجد محادثات بعد. ابدأ واحدة من «لك».</p>';
+    } else {
+      chats.forEach(c => {
+        const char = characters[c.char] || {};
+        const last = c.messages?.[c.messages.length-1];
+        const preview = last ? (last.content||'').slice(0,50) : 'محادثة جديدة';
+        html += '<div onclick="openChat(\''+c.id+'\')" style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-card);border-radius:14px;margin-bottom:8px;cursor:pointer;"><div style="width:44px;height:44px;border-radius:50%;background:#252842;display:flex;align-items:center;justify-content:center;">'+(char.avatar||'💬')+'</div><div style="flex:1;min-width:0;"><div style="font-weight:600;">'+(c.title||char.name||'محادثة')+'</div><div style="font-size:13px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+preview+'</div></div></div>';
+      });
     }
-  }, 50);
+    html += '</div>';
+    chatEl.innerHTML = html;
+  }
 }
 
 // ===== New Platform UX =====
@@ -1741,3 +1767,35 @@ function toggleHomeView() {
   lockBtn.onclick = tryUnlock;
   lockInput.onkeydown = (e) => { if (e.key === 'Enter') tryUnlock(); };
 })();
+
+// Final override to guarantee list visibility
+window.openChatsList = function() {
+  currentChatId = null;
+  localStorage.removeItem('currentChatId');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const chatsView = document.getElementById('view-chats');
+  if (chatsView) chatsView.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const chatsBtn = document.querySelector('.nav-btn[data-view="chats"]');
+  if (chatsBtn) chatsBtn.classList.add('active');
+  const nameEl = document.getElementById('charName');
+  if (nameEl) nameEl.textContent = 'المحادثات';
+  const chatEl = document.getElementById('chat');
+  if (chatEl) {
+    let html = '<div style="padding:16px;"><div style="color:#76D8C3;font-size:13px;margin-bottom:10px;">v175 - قائمة المحادثات</div>';
+    if (!window.chats || !chats.length) {
+      html += '<p>لا توجد محادثات. ابدأ من بطاقة في «لك».</p>';
+    } else {
+      chats.forEach(function(c) {
+        var char = (characters && characters[c.char]) || {};
+        var last = c.messages && c.messages[c.messages.length-1];
+        var preview = last ? (last.content || '').slice(0,40) : 'جديدة';
+        html += '<div onclick="openChat(\'' + c.id + '\')" style="padding:14px;background:#252842;border-radius:12px;margin-bottom:10px;cursor:pointer;"><b>' + (c.title || char.name || 'محادثة') + '</b><br><span style="font-size:13px;color:#b0b0c0;">' + preview + '</span></div>';
+      });
+    }
+    html += '</div>';
+    chatEl.innerHTML = html;
+  }
+  var sb = document.getElementById('sidebar');
+  if (sb) { sb.classList.add('show'); sb.style.transform = 'translateX(0)'; }
+};

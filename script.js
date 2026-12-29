@@ -1173,7 +1173,7 @@ function initSend() {
 }
 
 document.body.classList.toggle('light', !isDark);
-if (Notification.permission === 'default') {
+if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
   Notification.requestPermission();
 }
 initSend();
@@ -1647,3 +1647,29 @@ function forceBindNav() {
 document.addEventListener('DOMContentLoaded', forceBindNav);
 setTimeout(forceBindNav, 500);
 setTimeout(forceBindNav, 1500);
+
+let homeGridMode = true;
+function toggleHomeView() {
+  homeGridMode = !homeGridMode;
+  const el = document.getElementById('homeContent');
+  if (!el) return;
+  if (homeGridMode) {
+    renderHome();
+    showToast('عرض الشبكة');
+  } else {
+    // Simple vertical feed style
+    const keys = Object.keys(characters).slice(0, 4);
+    let html = '<div style="padding:12px;">';
+    keys.forEach(k => {
+      const c = characters[k] || {};
+      const img = c.image ? 'background-image:url('+c.image+')' : '';
+      html += '<div style="background:var(--bg-card);border-radius:16px;margin-bottom:16px;overflow:hidden;cursor:pointer;" onclick="showCharDetail(\''+k+'\')">';
+      html += '<div style="height:220px;'+img+';background-size:cover;background-position:center;"></div>';
+      html += '<div style="padding:12px;"><div style="font-weight:600;font-size:17px;">'+c.name+'</div><div style="color:var(--text-dim);font-size:14px;margin-top:4px;">'+(c.bio||'')+'</div><button class="btn btn-mint" style="margin-top:10px;" onclick="event.stopPropagation();showCharDetail(\''+k+'\')">ابدأ محادثة</button></div>';
+      html += '</div>';
+    });
+    html += '</div>';
+    el.innerHTML = html;
+    showToast('عرض الموجز');
+  }
+}

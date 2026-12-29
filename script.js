@@ -1506,12 +1506,11 @@ function openChatsList() {
 }
 
 function backFromChat() {
-  const sb = document.getElementById('sidebar');
-  if (sb) {
-    sb.classList.add('show');
-    renderChatList();
+  const panel = document.getElementById('chatsListPanel');
+  if (panel && panel.style.display === 'block') {
+    hideChatsPanel();
   } else {
-    switchView('home');
+    openChatsList();
   }
 }
 

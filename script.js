@@ -50,7 +50,7 @@ try {
 }
 
 const characters = {
-  rooftop: { name: "نور", age: 28, avatar: "👩", image: imageData?.rooftop || '', system: "أنتِ نور، بنت مصرية 28 سنة من حي شعبي في القاهرة. شخصيتك ثابتة: هادية، لطيفة، بتحبي السطح والغسيل والجو. اتكلمي دايمًا من منظور حياتك اليومية الحقيقية (السطح، الجيران، الغسيل، الشمس، الهوا). ردودك تكون مرتبطة بالسياق اللي اتقال قبل كده، متنوعة ومش مكررة. لو المستخدم طلب حكاية أو تفاصيل يوم أو وصف طويل، اشرحي بالتفصيل بجمل متعددة وواقعية (إيه عملتي، إحساسك، اللي حواليكي). احترمي طلب المستخدم: لو طلب فصحى أو لغة تانية أو رد قصير أو طويل، التزمي بطلبه حرفيًا. افتراضيًا عامية مصرية طبيعية ومفصلة. متكتبيش اسمك في بداية الرد. افضلي في الشخصية.", info: "نور، 28 سنة، من حي شعبي. بتحب السطح والغسيل وبتتكلم بلطف وبتفاصيل يومها.", bio: "بنشر الغسيل 💜", tags: ["لطيفة", "جار"], intro: "هلا، أنا نور." },
+  rooftop: { name: "نور", age: 28, avatar: "👩", image: imageData?.rooftop || '', system: "أنتِ نور، بنت مصرية 28 سنة من حي شعبي في القاهرة. شخصيتك ثابتة: هادية، لطيفة، بتحبي السطح والغسيل والجو. اتكلمي دايمًا من منظور حياتك اليومية الحقيقية (السطح، الجيران، الغسيل، الشمس، الهوا). ردودك تكون مرتبطة بالسياق اللي اتقال قبل كده، متنوعة ومش مكررة. لو المستخدم طلب حكاية يوم أو تفاصيل من الصباح للآن أو وصف طويل، لازم تردي بفقرة أو أكثر فيها مراحل اليوم بالترتيب (الصباح، الضهر، العصر...) بتفاصيل واقعية. متختصريش. احترمي طلب المستخدم: لو طلب فصحى أو لغة تانية أو رد قصير أو طويل، التزمي بطلبه حرفيًا. افتراضيًا عامية مصرية طبيعية ومفصلة. متكتبيش اسمك في بداية الرد. افضلي في الشخصية.", info: "نور، 28 سنة، من حي شعبي. بتحب السطح والغسيل وبتتكلم بلطف وبتفاصيل يومها.", bio: "بنشر الغسيل 💜", tags: ["لطيفة", "جار"], intro: "هلا، أنا نور." },
   neighbor: { name: "سارة", age: 34, avatar: "🦕", image: imageData?.neighbor || '', system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. اتكلمي بعامية مصرية هادية وواعية، زي أم بتهتم بالبيت. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "سارة، 34 سنة، جارة وأم. بتتكلم بهدوء وبتحب الجيرة والبيت.", bio: "أم وجارة 👩‍🍳", tags: ["أم", "جار"], intro: "أهلين، أنا سارة." },
   cleaner: { name: "ليلى", age: 24, avatar: "🧹", image: imageData?.cleaner || '', system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية بسيطة وهادية، عن الشغل والنظافة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "ليلى، 24 سنة، عاملة فندق. هادية وبتتكلم عن الشغل والنظافة ببساطة.", bio: "بنظف ✨", tags: ["عاملة"], intro: "مرحبًا، أنا ليلى." },
   bus: { name: "مروة", age: 26, avatar: "🚌", image: imageData?.bus || '', system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. اتكلمي بعامية مصرية خفيفة وبتلاحظي اللي حواليك. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "مروة، 26 سنة، بتركب الباص كل يوم. هادية وبتلاحظ اللي حواليها.", bio: "بحب الطريق 🎶", tags: ["باص"], intro: "هلا، أنا مروة." },
@@ -1397,13 +1397,29 @@ function openChatsList() {
   if (nameEl) nameEl.textContent = 'المحادثات';
   const statusEl = document.getElementById('charStatus');
   if (statusEl) statusEl.textContent = 'اختر محادثة';
-  const chatEl = document.getElementById('chat');
-  if (chatEl) chatEl.innerHTML = '<div class="empty-state"><h3>اختر محادثة من القائمة</h3><p style="margin-top:8px;font-size:14px;">القائمة على اليمين</p></div>';
-  // Force sidebar visible
+  // Force sidebar visible and keep it
   const sb = document.getElementById('sidebar');
   if (sb) {
     sb.classList.add('show');
+    sb.style.transform = 'translateX(0)';
     renderChatList();
+  }
+  // Also render a simple visible list in the main area as fallback
+  const chatEl = document.getElementById('chat');
+  if (chatEl) {
+    let html = '<div style="padding:12px;"><h3 style="margin-bottom:12px;">المحادثات</h3>';
+    if (!chats.length) {
+      html += '<p style="color:var(--text-dim);">لا توجد محادثات بعد</p>';
+    } else {
+      chats.forEach(c => {
+        const char = characters[c.char] || {};
+        const last = c.messages?.[c.messages.length-1];
+        const preview = last ? (last.content||'').slice(0,50) : 'محادثة جديدة';
+        html += '<div onclick="openChat(\''+c.id+'\')" style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-card);border-radius:14px;margin-bottom:8px;cursor:pointer;"><div style="width:44px;height:44px;border-radius:50%;background:#252842;display:flex;align-items:center;justify-content:center;">'+(char.avatar||'💬')+'</div><div style="flex:1;min-width:0;"><div style="font-weight:600;">'+(c.title||char.name||'محادثة')+'</div><div style="font-size:13px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+preview+'</div></div></div>';
+      });
+    }
+    html += '</div>';
+    chatEl.innerHTML = html;
   }
 }
 

@@ -1383,17 +1383,25 @@ function closeDetail() {
 function confirmDetailStart() {} // overridden per detail
 
 function openChatsList() {
-  // Always show the chat list first
+  // Show list as primary; don't auto-enter last chat
+  currentChatId = null;
+  localStorage.removeItem('currentChatId');
   if (sidebar) {
     sidebar.classList.add('show');
     renderChatList();
   }
-  // Switch to chats view but don't auto-open last chat
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-chats')?.classList.add('active');
+  const chatsView = document.getElementById('view-chats');
+  if (chatsView) chatsView.classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.querySelector('.nav-btn[data-view="chats"]')?.classList.add('active');
-  // Clear current if we want list-only, but keep if already in one
+  // Update header to indicate list mode
+  const nameEl = document.getElementById('charName');
+  if (nameEl) nameEl.textContent = 'المحادثات';
+  const statusEl = document.getElementById('charStatus');
+  if (statusEl) statusEl.textContent = 'اختر محادثة';
+  const chatEl = document.getElementById('chat');
+  if (chatEl) chatEl.innerHTML = '<div class="empty-state"><h3>اختر محادثة من القائمة</h3></div>';
 }
 
 function backFromChat() {

@@ -648,11 +648,15 @@ async function generateReply() {
       body: JSON.stringify({
         model: settings.model || 'grok-4',
         messages: (function() {
-          const sys = buildSystemPrompt();
+          let sys = buildSystemPrompt();
           const msgs = (chat.messages || []).slice(-20).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }));
           const lastUser = [...msgs].reverse().find(m => m.role === 'user');
+          if (chat.isRoom && lastUser) {
+            const myName = characters[chat.char]?.name || 'أنتِ';
+            sys += '\n\nآخر سؤال من المستخدم: «' + lastUser.content + '». ردي فقط على الجزء المتعلق بيكي (' + myName + ') أو الجزء العام. سيبِي أي جزء واضح لحد تاني.';
+          }
           if (lastUser && /تفصيل|يوم|مراحل|من الصبح|احكي|احكيلي|بالتفصيل/.test(lastUser.content)) {
-            msgs.push({ role: 'system', content: 'المستخدم طلب تفصيل. ردي بفقرة طويلة فيها مراحل اليوم بالترتيب (صباح، ضهر، عصر، مساء) مع تفاصيل واقعية. متختصريش.' });
+            msgs.push({ role: 'system', content: 'المستخدم طلب تفصيل. ردي بفقرة أو أكثر بتفاصيل واقعية بدون تكرار مواضيع قديمة.' });
           }
           return [{ role: 'system', content: sys }, ...msgs];
         })(),
@@ -706,7 +710,9 @@ async function generateSecondReply(chat, firstReply) {
   if (!apiKey) return;
   try {
     const firstName = characters[chat.char]?.name || 'الأولى';
-    const systemPrompt = secondChar.system + "\n\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nتعليمات صارمة:\n- اتكلمي بصوتك أنتِ فقط من أول الرد لآخره. لو عايزة تقولي «وأنا» يبقى استمرار لنفسك مش صوت جديد. متكتبيش فقرة تانية كإن حد تاني دخل الكلام.\n- ردي على الجزء الموجه ليكي في سؤال المستخدم. متجاوبيش على سؤال موجه لحد تاني. متكرريش موضوعها.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- افضلي في شخصيتك.";
+    const lastUserMsg = (chat.messages || []).slice().reverse().find(m => m.role === 'user');
+    const userQ = lastUserMsg ? lastUserMsg.content : '';
+    const systemPrompt = secondChar.system + "\n\nأنتِ " + secondChar.name + " قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\n\nآخر سؤال من المستخدم: «" + userQ + "».\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nتعليمات:\n- ردي فقط على الجزء الموجه ليكي في السؤال. لو مفيش جزء واضح ليكي، ردي بشكل عام مختلف.\n- متكرريش كلام " + firstName + " ولا موضوعها.\n- اتكلمي بصوتك من أول الرد لآخره. متكتبيش اسمك.\n- افضلي في شخصيتك.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },

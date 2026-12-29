@@ -1761,8 +1761,8 @@ function toggleHomeView() {
     keys.forEach(k => {
       const c = characters[k] || {};
       const img = c.image ? 'background-image:url('+c.image+')' : '';
-      html += '<div style="background:var(--bg-card);border-radius:16px;margin-bottom:16px;overflow:hidden;cursor:pointer;" onclick="showCharDetail(\''+k+'\')">';
-      html += c.image ? '<div style="width:100%;aspect-ratio:3/4;overflow:hidden;"><img src="'+c.image+'" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" alt="'+c.name+'"></div>' : '<div style="height:200px;background:linear-gradient(135deg,#A789ED,#76D8C3);display:flex;align-items:center;justify-content:center;font-size:48px;">'+(c.avatar||'👩')+'</div>';
+      html += '<div style="background:var(--bg-card);border-radius:16px;margin:0 auto 16px;overflow:hidden;cursor:pointer;max-width:340px;" onclick="showCharDetail(\''+k+'\')">';
+      html += c.image ? '<div style="width:100%;max-height:280px;aspect-ratio:3/4;overflow:hidden;"><img src="'+c.image+'" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;" alt="'+c.name+'"></div>' : '<div style="height:180px;background:linear-gradient(135deg,#A789ED,#76D8C3);display:flex;align-items:center;justify-content:center;font-size:48px;">'+(c.avatar||'👩')+'</div>';
       html += '<div style="padding:12px;"><div style="font-weight:600;font-size:17px;">'+c.name+'</div><div style="color:var(--text-dim);font-size:14px;margin-top:4px;">'+(c.bio||'')+'</div><button class="btn btn-mint" style="margin-top:10px;" onclick="event.stopPropagation();showCharDetail(\''+k+'\')">ابدأ محادثة</button></div>';
       html += '</div>';
     });
@@ -1826,7 +1826,18 @@ function toggleHomeView() {
 
 // Final override to guarantee list visibility
 
-function hideChatsPanel() { var inputArea = document.querySelector('.input-area'); var qr = document.getElementById('quickReplies'); if (inputArea) inputArea.style.display = ''; if (qr) qr.style.display = '';
+function hideChatsPanel() { 
+  var inputArea = document.querySelector('.input-area'); 
+  var qr = document.getElementById('quickReplies'); 
+  if (inputArea) inputArea.style.display = ''; 
+  if (qr) qr.style.display = '';
+  // Restore header title if a chat is open
+  if (currentChatId) {
+    updateHeader();
+  } else {
+    var nameEl = document.getElementById('charName');
+    if (nameEl) nameEl.textContent = 'المحادثات';
+  }
   var panel = document.getElementById('chatsListPanel');
   var chatEl = document.getElementById('chat');
   if (panel) panel.style.display = 'none';

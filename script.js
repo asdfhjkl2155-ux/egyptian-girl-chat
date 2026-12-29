@@ -623,11 +623,6 @@ function cleanReply(reply, name) {
     reply = reply.replace(pattern2, '\n');
   }
   reply = reply.replace(/^[\s\n]+/, '');
-  // Reduce multi-speaker feel: drop trailing paragraph that starts like a new speaker
-  const parts = reply.split(/\n\n+/);
-  if (parts.length > 1 && /^(وأنا|وانا|وأنا كمان|وأنا أحب)/.test(parts[parts.length-1].trim())) {
-    reply = parts.slice(0, -1).join('\n\n');
-  }
   return reply.trim();
 }
 
@@ -710,7 +705,7 @@ async function generateSecondReply(chat, firstReply) {
   if (!apiKey) return;
   try {
     const firstName = characters[chat.char]?.name || 'الأولى';
-    const systemPrompt = secondChar.system + "\n\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nتعليمات صارمة:\n- اتكلمي بصوتك أنتِ فقط. متكتبيش كلام يوحي إن فيه حد تاني بيتكلم جوا ردك (متستخدميش «وأنا كمان» أو «وأنا أحلى حاجة» كإنك بتكملين على حد).\n- متكرريش موضوعها أو كلماتها. قولي حاجة مختلفة من يومك.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- افضلي في شخصيتك.";
+    const systemPrompt = secondChar.system + "\n\nأنت قاعد جنب " + firstName + ". " + (chat.scenario || '') + "\n\n" + firstName + " قالت للتو: \"" + (firstReply || '') + "\"\n\nتعليمات صارمة:\n- اتكلمي بصوتك أنتِ فقط من أول الرد لآخره. لو عايزة تقولي «وأنا» يبقى استمرار لنفسك مش صوت جديد. متكتبيش فقرة تانية كإن حد تاني دخل الكلام.\n- متكرريش موضوعها أو كلماتها. قولي حاجة مختلفة من يومك.\n- متكتبيش أي اسم في الرد. ابدأي الكلام مباشرة.\n- افضلي في شخصيتك.";
     const res = await fetch(proxyUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },

@@ -328,7 +328,7 @@ function deleteChat(id) {
   if (currentChatId === id) currentChatId = null;
   saveAll();
   renderChatList();
-  if (!currentChatId) showEmptyState();
+  if (!currentChatId) { showEmptyState(); var ia = document.querySelector('.input-area'); var q = document.getElementById('quickReplies'); if (ia) ia.style.display = 'none'; if (q) q.style.display = 'none'; }
   showToast('تم الحذف');
 }
 
@@ -1832,11 +1832,23 @@ function hideChatsPanel() {
   if (inputArea) inputArea.style.display = ''; 
   if (qr) qr.style.display = '';
   // Restore header title if a chat is open
+  if (!currentChatId && window._prevChatId) {
+    currentChatId = window._prevChatId;
+    window._prevChatId = null;
+  }
   if (currentChatId) {
     updateHeader();
+    var inputArea = document.querySelector('.input-area');
+    var qr = document.getElementById('quickReplies');
+    if (inputArea) inputArea.style.display = '';
+    if (qr) qr.style.display = '';
   } else {
     var nameEl = document.getElementById('charName');
     if (nameEl) nameEl.textContent = 'المحادثات';
+    var inputArea = document.querySelector('.input-area');
+    var qr = document.getElementById('quickReplies');
+    if (inputArea) inputArea.style.display = 'none';
+    if (qr) qr.style.display = 'none';
   }
   var panel = document.getElementById('chatsListPanel');
   var chatEl = document.getElementById('chat');
@@ -1845,8 +1857,8 @@ function hideChatsPanel() {
 }
 
 window.openChatsList = function() {
+  window._prevChatId = currentChatId;
   currentChatId = null;
-  localStorage.removeItem('currentChatId');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const chatsView = document.getElementById('view-chats');
   if (chatsView) chatsView.classList.add('active');
@@ -1877,8 +1889,8 @@ window.openChatsList = function() {
 
 // Ultimate chats list using dedicated panel
 window.openChatsList = function() {
+  window._prevChatId = currentChatId;
   currentChatId = null;
-  localStorage.removeItem('currentChatId');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   var chatsView = document.getElementById('view-chats');
   if (chatsView) chatsView.classList.add('active');

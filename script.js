@@ -591,7 +591,7 @@ function startCall() {
 function buildSystemPrompt() {
   const chat = getCurrentChat();
   const char = characters[chat?.char || selectedChar] || characters.rooftop;
-  let prompt = char.system + "\n\n";
+  let prompt = char.system + "\n\nردّي دايمًا بعامية مصرية طبيعية ومناسبة للسياق. متستخدميش فصحى. اتكلمي زي بنت مصرية حقيقية. متكتبيش أي اسم في بداية الرد.\n\n";
   if (chat?.isRoom && chat.roomChars) {
     const otherNames = chat.roomChars.filter(c => c !== chat.char).map(c => characters[c]?.name).filter(Boolean).join(' و ');
     prompt += "أنت قاعد جنب " + otherNames + ". " + (chat.scenario || '') + "\n";

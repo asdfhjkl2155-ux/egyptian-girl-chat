@@ -13,7 +13,7 @@
   <style>/* build check: console or data-build */</style>
   <link rel="stylesheet" href="style.css?v=172">
 </head>
-<body data-build="v197">
+<body data-build="v198">
 
   <!-- Password Lock -->
   <div id="lockScreen" style="display:flex;position:fixed;inset:0;background:#16182B;z-index:500;align-items:center;justify-content:center;flex-direction:column;padding:24px;">
@@ -75,9 +75,9 @@
         </div>
         <button class="btn btn-ghost" style="width:auto;" onclick="showChatMenu()">⋮</button>
       </div>
-      <div id="chatsListPanel" style="display:none;position:absolute;top:60px;right:0;width:min(340px,90%);height:calc(100% - 140px);overflow-y:auto;padding:12px;background:#1e2138;z-index:50;border-left:1px solid rgba(167,137,237,0.3);">
-        <div style="color:#76D8C3;font-size:13px;margin-bottom:8px;">قائمة المحادثات</div>
-        <div id="chatsListInner"></div>
+      <div id="chatsListPanel" style="display:none;position:absolute;top:60px;right:0;width:min(340px,90%);height:calc(100% - 140px);background:#1e2138;z-index:50;border-left:1px solid rgba(167,137,237,0.3);display:none;flex-direction:column;">
+        <div id="chatsListHeader" style="flex-shrink:0;padding:12px;border-bottom:1px solid rgba(167,137,237,0.3);background:#1e2138;position:sticky;top:0;z-index:2;"></div>
+        <div id="chatsListInner" style="flex:1;overflow-y:auto;padding:8px 12px;"></div>
       </div>
       <div class="chat-container" id="chat"></div>
       <div id="quickReplies" class="quick-replies"></div>
@@ -136,7 +136,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="images.js?v=172"></script>
-  <script src="script.js?v=197"></script>
+  <script src="script.js?v=198"></script>
 
 <script>
 // Independent safety net - runs even if main script has issues

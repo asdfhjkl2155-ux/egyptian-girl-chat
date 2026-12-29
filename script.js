@@ -1904,7 +1904,11 @@ window.openChatsList = function() {
   if (panel && inner) {
     panel.style.display = 'block'; var inputArea = document.querySelector('.input-area'); var qr = document.getElementById('quickReplies'); if (inputArea) inputArea.style.display = 'none'; if (qr) qr.style.display = 'none';
     if (chatEl) chatEl.style.display = 'none';
-    var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.1);"><b style="font-size:17px;">المحادثات</b><button onclick="hideChatsPanel()" style="background:#A789ED;border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;">✕</button></div>';
+    var headerEl = document.getElementById('chatsListHeader');
+    if (headerEl) {
+      headerEl.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><b style="font-size:17px;">المحادثات</b><button onclick="hideChatsPanel()" style="background:#A789ED;border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;">✕</button></div>';
+    }
+    var html = '';
     if (!chats || !chats.length) {
       html += '<p style="color:#b0b0c0;">لا توجد محادثات بعد.</p>';
     } else {

@@ -1383,9 +1383,17 @@ function closeDetail() {
 function confirmDetailStart() {} // overridden per detail
 
 function openChatsList() {
-  switchView('chats');
-  if (sidebar) sidebar.classList.add('show');
-  renderChatList();
+  // Always show the chat list first
+  if (sidebar) {
+    sidebar.classList.add('show');
+    renderChatList();
+  }
+  // Switch to chats view but don't auto-open last chat
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-chats')?.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.nav-btn[data-view="chats"]')?.classList.add('active');
+  // Clear current if we want list-only, but keep if already in one
 }
 
 function backFromChat() {
@@ -1405,9 +1413,17 @@ function renderProfile() {
   const el = document.getElementById('profileContent');
   if (!el) return;
   const total = chats.reduce((a,c) => a + (c.messages?.length||0), 0);
+  const userName = localStorage.getItem('userName') || 'محمد';
   el.innerHTML = `
+    <div class="card" style="text-align:center;padding:20px;">
+      <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--mint));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:32px;">👤</div>
+      <div style="font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span id="userNameDisplay">${userName}</span>
+        <button class="btn btn-ghost" style="width:auto;padding:6px 10px;font-size:14px;" onclick="editUserName()">✏️</button>
+      </div>
+    </div>
     <div class="card">
-      <div style="font-weight:600;margin-bottom:8px;">البيانات</div>
+      <div style="font-weight:600;margin-bottom:8px;">البيانات المحلية</div>
       <div>المحادثات: <strong>${chats.length}</strong></div>
       <div>الرسائل: <strong>${total}</strong></div>
       <div style="margin-top:8px;font-size:13px;color:var(--text-dim);">كل البيانات محفوظة محلياً على جهازك فقط (localStorage). لا يوجد مزامنة سحابية.</div>
@@ -1504,5 +1520,35 @@ function updateUnreadBadge() {
     } else {
       badge.style.display = 'none';
     }
+  }
+}
+
+function showChatMenu() {
+  const menu = document.createElement('div');
+  menu.id = 'chatMenu';
+  menu.style.cssText = 'position:fixed;top:60px;left:12px;background:var(--bg-elev);border-radius:12px;padding:8px 0;z-index:250;box-shadow:0 4px 20px rgba(0,0,0,0.4);min-width:180px;';
+  menu.innerHTML = `
+    <div style="padding:12px 16px;cursor:pointer;" onclick="alert('دردشة جماعية - قيد التطوير'); document.getElementById('chatMenu')?.remove();">👥 دردشة جماعية</div>
+    <div style="padding:12px 16px;cursor:pointer;color:var(--danger);" onclick="if(confirm('مسح تاريخ هذه المحادثة؟')) { clearCurrentHistory(); document.getElementById('chatMenu')?.remove(); }">🗑️ مسح التاريخ</div>
+    <div style="padding:12px 16px;cursor:pointer;" onclick="document.getElementById('chatMenu')?.remove();">إغلاق</div>
+  `;
+  document.body.appendChild(menu);
+  setTimeout(() => {
+    const closer = (e) => { if (!menu.contains(e.target)) { menu.remove(); document.removeEventListener('click', closer); } };
+    document.addEventListener('click', closer);
+  }, 100);
+}
+function clearCurrentHistory() {
+  const chat = getCurrentChat();
+  if (chat) { chat.messages = []; saveAll(); renderMessages(); showToast('تم مسح التاريخ'); }
+}
+
+function editUserName() {
+  const current = localStorage.getItem('userName') || 'محمد';
+  const name = prompt('غير اسمك:', current);
+  if (name && name.trim()) {
+    localStorage.setItem('userName', name.trim());
+    renderProfile();
+    showToast('تم تغيير الاسم');
   }
 }

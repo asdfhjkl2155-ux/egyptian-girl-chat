@@ -21,6 +21,7 @@ try {
 }
 
 let currentChatId = localStorage.getItem('currentChatId') || null;
+let previousView = 'home';
 let settings = {};
 try {
   settings = JSON.parse(localStorage.getItem('settings') || '{}');
@@ -1227,10 +1228,9 @@ function openChatsList() {
 
 // ===== New Platform UX =====
 let discoverTab = 'chars';
-let previousView = 'home';
 
 function switchView(view) {
-  previousView = document.querySelector('.view.active')?.id?.replace('view-','') || 'home';
+  try { previousView = document.querySelector('.view.active')?.id?.replace('view-','') || 'home'; } catch(e) { previousView = 'home'; }
   // Close sidebar so nav is never blocked
   const sb = document.getElementById('sidebar');
   if (sb) sb.classList.remove('show');

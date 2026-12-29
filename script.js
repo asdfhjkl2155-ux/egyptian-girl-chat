@@ -1762,7 +1762,7 @@ function toggleHomeView() {
       const c = characters[k] || {};
       const img = c.image ? 'background-image:url('+c.image+')' : '';
       html += '<div style="background:var(--bg-card);border-radius:16px;margin-bottom:16px;overflow:hidden;cursor:pointer;" onclick="showCharDetail(\''+k+'\')">';
-      html += c.image ? '<img src="'+c.image+'" style="width:100%;height:320px;object-fit:cover;object-position:center 25%;display:block;" alt="'+c.name+'">' : '<div style="height:200px;background:linear-gradient(135deg,#A789ED,#76D8C3);display:flex;align-items:center;justify-content:center;font-size:48px;">'+(c.avatar||'👩')+'</div>';
+      html += c.image ? '<div style="width:100%;aspect-ratio:3/4;overflow:hidden;"><img src="'+c.image+'" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" alt="'+c.name+'"></div>' : '<div style="height:200px;background:linear-gradient(135deg,#A789ED,#76D8C3);display:flex;align-items:center;justify-content:center;font-size:48px;">'+(c.avatar||'👩')+'</div>';
       html += '<div style="padding:12px;"><div style="font-weight:600;font-size:17px;">'+c.name+'</div><div style="color:var(--text-dim);font-size:14px;margin-top:4px;">'+(c.bio||'')+'</div><button class="btn btn-mint" style="margin-top:10px;" onclick="event.stopPropagation();showCharDetail(\''+k+'\')">ابدأ محادثة</button></div>';
       html += '</div>';
     });
@@ -1826,7 +1826,7 @@ function toggleHomeView() {
 
 // Final override to guarantee list visibility
 
-function hideChatsPanel() {
+function hideChatsPanel() { var inputArea = document.querySelector('.input-area'); var qr = document.getElementById('quickReplies'); if (inputArea) inputArea.style.display = ''; if (qr) qr.style.display = '';
   var panel = document.getElementById('chatsListPanel');
   var chatEl = document.getElementById('chat');
   if (panel) panel.style.display = 'none';
@@ -1880,7 +1880,7 @@ window.openChatsList = function() {
   var inner = document.getElementById('chatsListInner');
   var chatEl = document.getElementById('chat');
   if (panel && inner) {
-    panel.style.display = 'block';
+    panel.style.display = 'block'; var inputArea = document.querySelector('.input-area'); var qr = document.getElementById('quickReplies'); if (inputArea) inputArea.style.display = 'none'; if (qr) qr.style.display = 'none';
     if (chatEl) chatEl.style.display = 'none';
     var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.1);"><b style="font-size:17px;">المحادثات</b><button onclick="hideChatsPanel()" style="background:#A789ED;border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;">✕</button></div>';
     if (!chats || !chats.length) {
@@ -1890,7 +1890,13 @@ window.openChatsList = function() {
         var char = (typeof characters !== 'undefined' && characters[c.char]) || {};
         var last = c.messages && c.messages[c.messages.length-1];
         var preview = last ? (last.content || '').slice(0,40) : 'جديدة';
-        var av = char.image ? '<img src="'+char.image+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%;">' : '<div style="width:44px;height:44px;border-radius:50%;background:#252842;display:flex;align-items:center;justify-content:center;">'+(char.avatar||'💬')+'</div>';
+        var av;
+        if (c.isRoom) {
+          var room = rooms.find(r => r.name === c.title || r.name === c.customName) || {};
+          av = '<div style="width:44px;height:44px;border-radius:50%;background:#252842;display:flex;align-items:center;justify-content:center;font-size:22px;">'+(room.icon||'🏠')+'</div>';
+        } else {
+          av = char.image ? '<img src="'+char.image+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%;">' : '<div style="width:44px;height:44px;border-radius:50%;background:#252842;display:flex;align-items:center;justify-content:center;">'+(char.avatar||'💬')+'</div>';
+        }
         html += '<div onclick="openChat(\'' + c.id + '\');hideChatsPanel();" style="display:flex;align-items:center;gap:12px;padding:12px;background:#252842;border-radius:12px;margin-bottom:10px;cursor:pointer;">'+av+'<div style="flex:1;min-width:0;"><b>' + (c.title || char.name || 'محادثة') + '</b><br><span style="font-size:13px;color:#b0b0c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;">' + preview + '</span></div></div>';
       });
     }

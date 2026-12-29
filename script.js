@@ -1250,7 +1250,6 @@ function switchView(view) {
 function renderHome() {
   const el = document.getElementById('homeContent');
   if (!el) { console.error('homeContent missing'); return; }
-  try {
   const recent = chats.slice(0, 4);
   const featured = Object.keys(characters).slice(0, 6);
   el.innerHTML = `

@@ -1673,3 +1673,58 @@ function toggleHomeView() {
     showToast('عرض الموجز');
   }
 }
+
+// Password lock - user sets their own password, no hardcoded value
+(function() {
+  const lockScreen = document.getElementById('lockScreen');
+  const lockInput = document.getElementById('lockInput');
+  const lockBtn = document.getElementById('lockBtn');
+  const lockMsg = document.getElementById('lockMsg');
+  if (!lockScreen) return;
+
+  function hash(s) {
+    // Simple hash for local use only
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i) | 0;
+    return h.toString(36);
+  }
+
+  function showLock(isSetup) {
+    lockScreen.style.display = 'flex';
+    lockMsg.textContent = isSetup ? 'عيّن كلمة مرور جديدة' : 'أدخل كلمة المرور';
+    lockBtn.textContent = isSetup ? 'حفظ' : 'دخول';
+    lockInput.value = '';
+    lockInput.focus();
+  }
+
+  function hideLock() {
+    lockScreen.style.display = 'none';
+  }
+
+  const stored = localStorage.getItem('noorLock');
+  if (!stored) {
+    showLock(true);
+  } else {
+    showLock(false);
+  }
+
+  function tryUnlock() {
+    const val = lockInput.value.trim();
+    if (!val) return;
+    const storedHash = localStorage.getItem('noorLock');
+    if (!storedHash) {
+      // Setup
+      localStorage.setItem('noorLock', hash(val));
+      hideLock();
+      showToast('تم تعيين كلمة المرور');
+    } else if (hash(val) === storedHash) {
+      hideLock();
+    } else {
+      lockMsg.textContent = 'كلمة المرور غير صحيحة';
+      lockInput.value = '';
+    }
+  }
+
+  lockBtn.onclick = tryUnlock;
+  lockInput.onkeydown = (e) => { if (e.key === 'Enter') tryUnlock(); };
+})();

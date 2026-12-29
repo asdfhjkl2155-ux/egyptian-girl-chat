@@ -515,7 +515,7 @@ function addMessage(text, role, speaker) {
   if (speaker) msg.speaker = speaker;
   if (replyTo) { msg.replyTo = replyTo; replyTo = null; updateReplyBar(); }
   chat.messages.push(msg);
-  if (chat.messages.length === 1) chat.title = text.slice(0, 30);
+  // keep original title (character or room name); preview comes from last message
   if (role === 'bot' && document.hidden && !chat.muted) {
     chat.unread = (chat.unread || 0) + 1;
     if (Notification.permission === 'granted') {
@@ -604,7 +604,7 @@ function buildSystemPrompt() {
   prompt += "اتكلمي بعامية مصرية طبيعية.\n";
   prompt += "استخدمي *شرح* للحركات والأفعال.\n";
   prompt += "حطي إيموجي مناسب.\n";
-  prompt += "خلي الرد قصير (جملة أو اتنين).\n";
+  prompt += "ردي بطول مناسب للطلب. لو طلب تفصيل أو حكاية يوم، ردي بفقرة أو أكثر.\n";
   const heat = (charSettings[chat?.char] && charSettings[chat.char].heat) || settings.heat || 80;
   if (heat < 50) prompt += "كوني محتشمة.\n";
   else if (heat < 75) prompt += "كوني لطيفة.\n";
@@ -623,7 +623,7 @@ function cleanReply(reply, name) {
     reply = reply.replace(pattern2, '\n');
   }
   reply = reply.replace(/^[\s\n]+/, '');
-  return name + ': ' + reply.trim();
+  return reply.trim();
 }
 
 async function generateReply() {
@@ -1224,7 +1224,7 @@ try {
   switchView('home');
   if (typeof renderDiscover === 'function') renderDiscover();
 } catch(e) { console.error('Old init error', e); }
-console.log('نور - منصة v130');
+console.log('نور build:', document.body.dataset.build || 'unknown');
 // UX: open chats list clearly
 function openChatsList() {
   currentChatId = null;

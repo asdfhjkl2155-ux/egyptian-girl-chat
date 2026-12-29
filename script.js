@@ -1799,3 +1799,36 @@ window.openChatsList = function() {
   var sb = document.getElementById('sidebar');
   if (sb) { sb.classList.add('show'); sb.style.transform = 'translateX(0)'; }
 };
+
+// Ultimate chats list using dedicated panel
+window.openChatsList = function() {
+  currentChatId = null;
+  localStorage.removeItem('currentChatId');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  var chatsView = document.getElementById('view-chats');
+  if (chatsView) chatsView.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  var chatsBtn = document.querySelector('.nav-btn[data-view="chats"]');
+  if (chatsBtn) chatsBtn.classList.add('active');
+  var nameEl = document.getElementById('charName');
+  if (nameEl) nameEl.textContent = 'المحادثات';
+  var panel = document.getElementById('chatsListPanel');
+  var inner = document.getElementById('chatsListInner');
+  var chatEl = document.getElementById('chat');
+  if (panel && inner) {
+    panel.style.display = 'block';
+    if (chatEl) chatEl.style.display = 'none';
+    var html = '';
+    if (!chats || !chats.length) {
+      html = '<p style="color:#b0b0c0;">لا توجد محادثات بعد.</p>';
+    } else {
+      chats.forEach(function(c) {
+        var char = (typeof characters !== 'undefined' && characters[c.char]) || {};
+        var last = c.messages && c.messages[c.messages.length-1];
+        var preview = last ? (last.content || '').slice(0,40) : 'جديدة';
+        html += '<div onclick="openChat(\'' + c.id + '\');document.getElementById(\'chatsListPanel\').style.display=\'none\';document.getElementById(\'chat\').style.display=\'block\';" style="padding:14px;background:#252842;border-radius:12px;margin-bottom:10px;cursor:pointer;"><b>' + (c.title || char.name || 'محادثة') + '</b><br><span style="font-size:13px;color:#b0b0c0;">' + preview + '</span></div>';
+      });
+    }
+    inner.innerHTML = html;
+  }
+};

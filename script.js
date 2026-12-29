@@ -682,8 +682,20 @@ async function generateReply() {
       }
       addMessage(reply, 'bot', speaker);
       if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
-        if (statusEl) statusEl.textContent = 'بتكتب...';
-        setTimeout(() => generateSecondReply(chat, reply), 3000);
+        const lastUser = (chat.messages || []).slice().reverse().find(m => m.role === 'user');
+        const q = (lastUser?.content || '').toLowerCase();
+        const secondName = (characters[chat.roomChars[1]]?.name || '').toLowerCase();
+        const firstName = (characters[chat.char]?.name || '').toLowerCase();
+        // Reply second only if question seems general or directed at her, not solely at the first
+        const mentionsSecond = secondName && q.includes(secondName);
+        const mentionsFirstOnly = firstName && q.includes(firstName) && !mentionsSecond;
+        const seemsDirectedOnlyAtFirst = mentionsFirstOnly && /عن|ايه|إيه|قولي|احكي|تحب|بتحب/.test(q);
+        if (!seemsDirectedOnlyAtFirst) {
+          if (statusEl) statusEl.textContent = 'بتكتب...';
+          setTimeout(() => generateSecondReply(chat, reply), 3000);
+        } else {
+          if (statusEl) statusEl.textContent = 'غرفة';
+        }
       } else {
         if (statusEl) statusEl.textContent = chat?.isRoom ? 'غرفة' : 'متصل';
       }

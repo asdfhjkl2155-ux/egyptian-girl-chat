@@ -637,6 +637,20 @@ async function generateReply() {
   isGenerating = true;
   const statusEl = document.getElementById('charStatus');
   if (statusEl) statusEl.textContent = 'بتكتب...';
+  // If room question is directed only at the second character, skip first reply
+  if (chat.isRoom && chat.roomChars && chat.roomChars.length > 1) {
+    const lastUser = (chat.messages || []).slice().reverse().find(m => m.role === 'user');
+    const q = lastUser?.content || '';
+    const secondName = characters[chat.roomChars[1]]?.name || '';
+    const firstName = characters[chat.char]?.name || '';
+    const directedOnlyAtSecond = secondName && q.includes(secondName) && !q.includes(firstName) && /وحدك|لوحدك|عن|ايه|إيه|قولي|احكي|تحب|بتحب|ليه|لماذا/.test(q);
+    if (directedOnlyAtSecond) {
+      if (statusEl) statusEl.textContent = 'بتكتب...';
+      setTimeout(() => generateSecondReply(chat, ''), 500);
+      isGenerating = false;
+      return;
+    }
+  }
   const loading = document.createElement('div');
   loading.className = 'typing-indicator';
   loading.innerHTML = '<span></span><span></span><span></span>';

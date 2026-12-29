@@ -1249,7 +1249,8 @@ function switchView(view) {
 
 function renderHome() {
   const el = document.getElementById('homeContent');
-  if (!el) return;
+  if (!el) { console.error('homeContent missing'); return; }
+  try {
   const recent = chats.slice(0, 4);
   const featured = Object.keys(characters).slice(0, 6);
   el.innerHTML = `
@@ -1592,3 +1593,58 @@ setTimeout(() => {
     renderHome();
   }
 }, 300);
+
+// Final safe renderHome override
+const _origRenderHome = renderHome;
+renderHome = function() {
+  const el = document.getElementById('homeContent');
+  if (!el) return;
+  try {
+    const recent = (chats || []).slice(0, 4);
+    const keys = Object.keys(characters || {}).slice(0, 6);
+    let html = '<div style="padding:12px;">';
+    html += '<div style="font-weight:600;margin-bottom:12px;font-size:17px;">توصيات لك</div>';
+    html += '<div class="char-grid">';
+    keys.forEach(k => {
+      const c = characters[k] || {};
+      const av = c.image ? '<div class="avatar" style="background-image:url('+c.image+')"></div>' : '<div class="avatar">'+(c.avatar||'👩')+'</div>';
+      html += '<div class="char-card" onclick="showCharDetail(\''+k+'\')">'+av+'<div class="name">'+(c.name||k)+'</div><div class="char-bio">'+(c.bio||'')+'</div><span class="live-badge">Live</span></div>';
+    });
+    html += '</div>';
+    if (recent.length) {
+      html += '<div style="font-weight:600;margin:20px 0 10px;">متابعة</div>';
+      recent.forEach(c => {
+        const char = characters[c.char] || characters.rooftop || {};
+        const last = c.messages?.[c.messages.length-1];
+        const preview = last ? (last.content||'').slice(0,40) : 'محادثة جديدة';
+        html += '<div onclick="openChat(\''+c.id+'\')" style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-card);border-radius:14px;margin-bottom:8px;cursor:pointer;"><div style="width:48px;height:48px;border-radius:50%;background:#252842;display:flex;align-items:center;justify-content:center;">'+(char.avatar||'👩')+'</div><div style="flex:1;"><div style="font-weight:600;">'+(c.title||char.name)+'</div><div style="font-size:13px;color:#b0b0c0;">'+preview+'</div></div></div>';
+      });
+    }
+    html += '</div>';
+    el.innerHTML = html;
+    if (typeof updateUnreadBadge === 'function') updateUnreadBadge();
+  } catch (err) {
+    el.innerHTML = '<div class="empty-state"><h3>خطأ في تحميل الصفحة</h3><p>'+err.message+'</p><button class="btn" onclick="location.reload()">إعادة تحميل</button></div>';
+    console.error('renderHome error', err);
+  }
+};
+
+// Ensure nav works
+function forceBindNav() {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const view = btn.dataset.view;
+    btn.onclick = function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      console.log('Nav clicked:', view);
+      if (view === 'chats') {
+        if (typeof openChatsList === 'function') openChatsList();
+      } else if (typeof switchView === 'function') {
+        switchView(view);
+      }
+    };
+  });
+}
+document.addEventListener('DOMContentLoaded', forceBindNav);
+setTimeout(forceBindNav, 500);
+setTimeout(forceBindNav, 1500);

@@ -1596,9 +1596,9 @@ if (document.readyState === 'loading') {
 }
 
 function showProfile(chat) {
-  const sheet = document.getElementById('detailSheet');
-  const content = document.getElementById('detailContent');
-  const actions = document.getElementById('detailActions');
+  const sheet = document.getElementById('detailModal');
+  const content = document.getElementById('detailBody');
+  const actions = document.querySelector('#detailModal .modal-actions');
   if (!sheet || !content) return;
   if (chat.isRoom) {
     const room = rooms.find(r => r.name === chat.title) || {};
@@ -1762,7 +1762,7 @@ function toggleHomeView() {
       const c = characters[k] || {};
       const img = c.image ? 'background-image:url('+c.image+')' : '';
       html += '<div style="background:var(--bg-card);border-radius:16px;margin-bottom:16px;overflow:hidden;cursor:pointer;" onclick="showCharDetail(\''+k+'\')">';
-      html += '<div style="height:280px;'+img+';background-size:cover;background-position:center 20%;background-repeat:no-repeat;"></div>';
+      html += c.image ? '<img src="'+c.image+'" style="width:100%;height:320px;object-fit:cover;object-position:center 25%;display:block;" alt="'+c.name+'">' : '<div style="height:200px;background:linear-gradient(135deg,#A789ED,#76D8C3);display:flex;align-items:center;justify-content:center;font-size:48px;">'+(c.avatar||'👩')+'</div>';
       html += '<div style="padding:12px;"><div style="font-weight:600;font-size:17px;">'+c.name+'</div><div style="color:var(--text-dim);font-size:14px;margin-top:4px;">'+(c.bio||'')+'</div><button class="btn btn-mint" style="margin-top:10px;" onclick="event.stopPropagation();showCharDetail(\''+k+'\')">ابدأ محادثة</button></div>';
       html += '</div>';
     });
@@ -1890,7 +1890,8 @@ window.openChatsList = function() {
         var char = (typeof characters !== 'undefined' && characters[c.char]) || {};
         var last = c.messages && c.messages[c.messages.length-1];
         var preview = last ? (last.content || '').slice(0,40) : 'جديدة';
-        html += '<div onclick="openChat(\'' + c.id + '\');hideChatsPanel();" style="padding:14px;background:#252842;border-radius:12px;margin-bottom:10px;cursor:pointer;"><b>' + (c.title || char.name || 'محادثة') + '</b><br><span style="font-size:13px;color:#b0b0c0;">' + preview + '</span></div>';
+        var av = char.image ? '<img src="'+char.image+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%;">' : '<div style="width:44px;height:44px;border-radius:50%;background:#252842;display:flex;align-items:center;justify-content:center;">'+(char.avatar||'💬')+'</div>';
+        html += '<div onclick="openChat(\'' + c.id + '\');hideChatsPanel();" style="display:flex;align-items:center;gap:12px;padding:12px;background:#252842;border-radius:12px;margin-bottom:10px;cursor:pointer;">'+av+'<div style="flex:1;min-width:0;"><b>' + (c.title || char.name || 'محادثة') + '</b><br><span style="font-size:13px;color:#b0b0c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;">' + preview + '</span></div></div>';
       });
     }
     inner.innerHTML = html;

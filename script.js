@@ -1570,3 +1570,25 @@ function editUserName() {
     showToast('تم تغيير الاسم');
   }
 }
+
+// Robust nav binding
+function bindNav() {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const view = btn.dataset.view;
+      if (view === 'chats') openChatsList();
+      else switchView(view);
+    };
+  });
+}
+document.addEventListener('DOMContentLoaded', bindNav);
+if (document.readyState !== 'loading') bindNav();
+
+// Ensure home renders
+setTimeout(() => {
+  if (document.getElementById('view-home')?.classList.contains('active')) {
+    renderHome();
+  }
+}, 300);

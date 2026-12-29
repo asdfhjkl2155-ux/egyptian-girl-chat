@@ -623,6 +623,11 @@ function cleanReply(reply, name) {
     reply = reply.replace(pattern2, '\n');
   }
   reply = reply.replace(/^[\s\n]+/, '');
+  // Reduce multi-speaker feel: drop trailing paragraph that starts like a new speaker
+  const parts = reply.split(/\n\n+/);
+  if (parts.length > 1 && /^(وأنا|وانا|وأنا كمان|وأنا أحب)/.test(parts[parts.length-1].trim())) {
+    reply = parts.slice(0, -1).join('\n\n');
+  }
   return reply.trim();
 }
 
@@ -1852,13 +1857,16 @@ window.openChatsList = function() {
   }
 };
 
-// Fix old chat titles that were set from greeting text
+// Fix old chat titles aggressively
 (function migrateTitles() {
   let changed = false;
+  const knownNames = new Set(Object.values(characters).map(c => c.name));
+  const knownRooms = new Set(rooms.map(r => r.name));
   chats.forEach(c => {
-    if (!c.title || c.title.length < 3 || /هلا|أنا|أهلا|دي /.test(c.title)) {
-      if (c.isRoom && c.customName) {
-        c.title = c.customName;
+    const isKnown = knownNames.has(c.title) || knownRooms.has(c.title);
+    if (!isKnown) {
+      if (c.isRoom) {
+        c.title = c.customName || 'غرفة';
         changed = true;
       } else if (c.char && characters[c.char]) {
         c.title = characters[c.char].name;
@@ -1866,5 +1874,8 @@ window.openChatsList = function() {
       }
     }
   });
-  if (changed) saveAll();
+  if (changed) {
+    saveAll();
+    console.log('Titles migrated');
+  }
 })();

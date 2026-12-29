@@ -7,12 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="نور">
-  <link rel="manifest" href="manifest.json?v=155">
+  <link rel="manifest" href="manifest.json?v=156">
   <link rel="apple-touch-icon" href="https://i.imgur.com/HpUKZpm.jpg">
   <title>نور</title>
-  <link rel="stylesheet" href="style.css?v=155">
+  <link rel="stylesheet" href="style.css?v=156">
 </head>
 <body>
+  <!-- Sidebar for chat list -->
   <div class="sidebar" id="sidebar">
     <div class="header" style="justify-content:space-between;">
       <div class="header-info"><h1>المحادثات</h1></div>
@@ -23,41 +24,39 @@
   </div>
 
   <div class="main">
-    <!-- Home -->
+    <!-- Home / لك -->
     <div id="view-home" class="view active">
-      <div id="homeContent">
-        <div style="padding:20px;text-align:center;">
-          <div style="font-size:40px;margin-bottom:8px;">💬✨</div>
-          <h1 style="font-size:24px;margin-bottom:8px;">نور</h1>
-          <p style="color:#b0b0c0;margin-bottom:16px;">منصة محادثات مصرية</p>
-          <button onclick="location.reload()" style="padding:12px 24px;background:#76D8C3;border:none;border-radius:10px;color:#16182B;font-weight:600;">تحديث</button>
-        </div>
+      <div class="header">
+        <div class="header-info"><h1>لك</h1><p>توصيات لك</p></div>
+        <button class="btn btn-ghost" style="width:auto;" onclick="toggleHomeView()" title="تبديل العرض">☰</button>
       </div>
+      <div id="homeContent"></div>
     </div>
 
-    <!-- Discover (characters + rooms tabs) -->
+    <!-- Discover / استكشف -->
     <div id="view-discover" class="view">
-      <div class="header"><div class="header-info"><h1>اكتشف</h1><p id="onlineCount">شخصيات وغرف</p></div></div>
+      <div class="header"><div class="header-info"><h1>استكشف</h1><p id="onlineCount">شخصيات وغرف</p></div></div>
       <div class="tabs">
         <button class="tab active" data-tab="chars" onclick="switchDiscoverTab('chars')">الشخصيات</button>
         <button class="tab" data-tab="rooms" onclick="switchDiscoverTab('rooms')">الغرف</button>
       </div>
       <div style="padding:0 16px;flex:1;overflow-y:auto;">
-        <input class="search-input" id="discoverSearch" placeholder="ابحث..." oninput="onDiscoverSearch(this.value)">
+        <input class="search-input" id="discoverSearch" placeholder="ابحث حسب الاسم..." oninput="onDiscoverSearch(this.value)">
         <div id="discoverGrid" class="char-grid"></div>
         <div id="roomsGrid" class="room-grid" style="display:none;"></div>
       </div>
     </div>
 
-    <!-- Chats (conversation view) -->
+    <!-- Chats view -->
     <div id="view-chats" class="view">
       <div class="header">
-        <button class="btn btn-ghost" style="width:auto;padding:8px 12px;" onclick="backFromChat()" title="قائمة المحادثات">☰</button>
-        <div class="avatar" id="avatar" style="width:40px;height:40px;font-size:18px;">👩</div>
+        <button class="btn btn-ghost" style="width:auto;padding:8px 12px;" onclick="backFromChat()" title="رجوع">←</button>
+        <div class="avatar" id="avatar" style="width:40px;height:40px;">👩</div>
         <div class="header-info" style="flex:1;">
           <h1 id="charName">اختر شخصية</h1>
           <p id="charStatus">متصل</p>
         </div>
+        <button class="btn btn-ghost" style="width:auto;" onclick="showChatMenu()">⋮</button>
       </div>
       <div class="chat-container" id="chat"></div>
       <div id="quickReplies" class="quick-replies"></div>
@@ -67,21 +66,22 @@
       </div>
     </div>
 
-    <!-- Account -->
+    <!-- Profile / الملف الشخصي -->
     <div id="view-profile" class="view">
-      <div class="header"><div class="header-info"><h1>حسابي</h1><p>التفضيلات والبيانات</p></div></div>
+      <div class="header"><div class="header-info"><h1>الملف الشخصي</h1><p>إعداداتك</p></div></div>
       <div class="profile-content" id="profileContent"></div>
     </div>
   </div>
 
+  <!-- Bottom Nav -->
   <div class="bottom-nav">
-    <button class="nav-btn active" data-view="home" onclick="switchView('home')"><span>🏠</span><span>الرئيسية</span></button>
-    <button class="nav-btn" data-view="discover" onclick="switchView('discover')"><span>🔍</span><span>اكتشف</span></button>
-    <button class="nav-btn" data-view="chats" onclick="openChatsList()"><span>💬</span><span>المحادثات</span></button>
-    <button class="nav-btn" data-view="profile" onclick="switchView('profile')"><span>👤</span><span>حسابي</span></button>
+    <button class="nav-btn active" data-view="home" onclick="switchView('home')"><span>🏠</span><span>لك</span></button>
+    <button class="nav-btn" data-view="discover" onclick="switchView('discover')"><span>🔍</span><span>استكشف</span></button>
+    <button class="nav-btn" data-view="chats" onclick="openChatsList()"><span>💬</span><span>المحادثات</span><span class="badge" id="unreadBadge" style="display:none;">0</span></button>
+    <button class="nav-btn" data-view="profile" onclick="switchView('profile')"><span>👤</span><span>الملف</span></button>
   </div>
 
-  <!-- Char / Room detail modal -->
+  <!-- Modals remain similar -->
   <div class="modal" id="detailModal">
     <div class="modal-content">
       <div id="detailBody" class="detail-sheet"></div>
@@ -92,7 +92,6 @@
     </div>
   </div>
 
-  <!-- Settings modal (keys hidden by default) -->
   <div class="modal" id="settingsModal">
     <div class="modal-content">
       <h2>الإعدادات</h2>
@@ -115,7 +114,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="images.js?v=155"></script>
-  <script src="script.js?v=155"></script>
+  <script src="images.js?v=156"></script>
+  <script src="script.js?v=156"></script>
 </body>
 </html>

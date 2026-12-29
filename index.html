@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="style.css?v=164">
 </head>
 <body>
-  <div id="verBadge">v165</div>
+  <div id="verBadge">v166</div>
   <!-- Sidebar for chat list -->
   <div class="sidebar" id="sidebar">
     <div class="header" style="justify-content:space-between;">
@@ -123,5 +123,48 @@
 
   <script src="images.js?v=164"></script>
   <script src="script.js?v=164"></script>
+
+<script>
+// Independent safety net - runs even if main script has issues
+(function() {
+  function showError(msg) {
+    const el = document.getElementById('homeContent');
+    if (el && el.textContent.includes('جاري التحميل')) {
+      el.innerHTML = '<div class="empty-state"><h3>تعذر التحميل</h3><p>' + (msg || 'حاول إعادة التحميل') + '</p><button class="btn" onclick="location.reload()">إعادة تحميل</button></div>';
+    }
+  }
+  function forceNav() {
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.onclick = function(e) {
+        e.preventDefault();
+        const view = btn.dataset.view;
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        const target = document.getElementById('view-' + view);
+        if (target) target.classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (view === 'home' && typeof renderHome === 'function') renderHome();
+        if (view === 'discover' && typeof renderDiscover === 'function') renderDiscover();
+        if (view === 'profile' && typeof renderProfile === 'function') renderProfile();
+        if (view === 'chats' && typeof openChatsList === 'function') openChatsList();
+      };
+    });
+  }
+  // Run after a short delay to let main script finish or fail
+  setTimeout(function() {
+    forceNav();
+    const el = document.getElementById('homeContent');
+    if (el && el.textContent.includes('جاري التحميل')) {
+      if (typeof renderHome === 'function') {
+        try { renderHome(); } catch(e) { showError(e.message); }
+      } else {
+        showError('السكريبت لم يكتمل');
+      }
+    }
+  }, 800);
+  setTimeout(forceNav, 2000);
+})();
+</script>
+
 </body>
 </html>

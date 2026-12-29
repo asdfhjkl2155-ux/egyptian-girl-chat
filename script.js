@@ -1231,8 +1231,12 @@ let previousView = 'home';
 
 function switchView(view) {
   previousView = document.querySelector('.view.active')?.id?.replace('view-','') || 'home';
+  // Close sidebar so nav is never blocked
+  const sb = document.getElementById('sidebar');
+  if (sb) sb.classList.remove('show');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-' + view)?.classList.add('active');
+  const target = document.getElementById('view-' + view);
+  if (target) target.classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.querySelector(`.nav-btn[data-view="${view}"]`)?.classList.add('active');
   if (view === 'home') renderHome();
@@ -1241,7 +1245,6 @@ function switchView(view) {
     else { renderDiscover(); renderRoomsGrid(); }
   }
   if (view === 'profile') renderProfile();
-  if (view === 'chats' && sidebar) sidebar.classList.remove('show');
 }
 
 function renderHome() {

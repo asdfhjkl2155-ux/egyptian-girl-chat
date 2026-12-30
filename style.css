@@ -215,3 +215,8 @@ body { display: flex; flex-direction: column; }
   background: #c0392b !important; color: #fff !important; border: none;
 }
 .btn-danger:hover { background: #a93226 !important; }
+
+.char-card:focus, .room-card:focus {
+  outline: 2px solid #A789ED;
+  outline-offset: 2px;
+}

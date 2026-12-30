@@ -1417,6 +1417,10 @@ function renderDiscover(filter = '') {
     count++;
     const card = document.createElement('div');
     card.className = 'char-card';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', c.name + ' - عرض التفاصيل');
+    card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showCharDetail(key); } };
     const av = c.image ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>` : `<div class="avatar">${c.avatar}</div>`;
     card.innerHTML = `${av}<div class="name">${c.name}</div><div class="char-bio">${c.age || ''} سنة</div>`;
     card.onclick = () => showCharDetail(key);
@@ -1438,6 +1442,10 @@ function renderRoomsGrid(filter = '') {
     count++;
     const card = document.createElement('div');
     card.className = 'room-card';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', (rooms[i]?.name || 'غرفة') + ' - عرض التفاصيل');
+    card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showRoomDetail(i); } };
     card.innerHTML = `<div class="avatar">${r.icon || '🏠'}</div><div class="name">${r.name}</div><div class="char-bio">${r.intro}</div>`;
     card.onclick = () => showRoomDetail(i);
     grid.appendChild(card);

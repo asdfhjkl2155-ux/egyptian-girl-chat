@@ -1451,7 +1451,10 @@ function renderRoomsGrid(filter = '') {
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', (rooms[i]?.name || 'غرفة') + ' - عرض التفاصيل');
     card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window._detailOpener = card; showRoomDetail(i); } };
-    card.innerHTML = `<div class="avatar">${r.icon || '🏠'}</div><div class="name">${r.name}</div><div class="char-bio">${r.intro}</div>`;
+    const imgHtml = r.image 
+      ? `<div class="avatar" style="background-image:url(${r.image});background-size:cover;background-position:center;" onerror="this.style.backgroundImage='';this.textContent='${r.icon || '☀️'}'">${r.icon || '☀️'}</div>`
+      : `<div class="avatar">${r.icon || '🏠'}</div>`;
+    card.innerHTML = imgHtml + `<div class="name">${r.name}</div><div class="char-bio">${r.intro}</div>`;
     card.onclick = () => { window._detailOpener = card; showRoomDetail(i); };
     grid.appendChild(card);
   });
@@ -1499,7 +1502,7 @@ function showRoomDetail(index) {
   const body = document.getElementById('detailBody');
   const names = r.chars.map(k => characters[k]?.name || k).join(' و ');
   body.innerHTML = `
-    <div class="avatar-lg">${r.icon || "🏠"}</div>
+    <div class="avatar-lg" style="${r.image ? 'background-image:url('+r.image+');background-size:cover;background-position:center;' : ''}">${r.image ? '' : (r.icon || "🏠")}</div>
     <h2 style="text-align:center;">${r.name}</h2>
     <p style="text-align:center;color:var(--text-dim);margin:8px 0;">${names}</p>
     <p style="margin-top:12px;line-height:1.6;">${r.intro}</p>

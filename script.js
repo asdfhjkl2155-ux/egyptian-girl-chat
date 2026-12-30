@@ -1914,11 +1914,14 @@ function toggleHomeView() {
   showLock(!stored);
 
   function tryUnlock() {
-    const val = lockInput.value.trim();
-    if (!val) return;
+    const val = (lockInput.value || '').trim();
+    if (!val) {
+      lockMsg.textContent = 'أدخل كلمة المرور';
+      lockMsg.style.color = '#ff8a80';
+      return;
+    }
     const storedHash = localStorage.getItem('noorLock');
     if (!storedHash) {
-      // Setup
       localStorage.setItem('noorLock', hash(val));
       hideLock();
       showToast('تم تعيين كلمة المرور');
@@ -1926,12 +1929,23 @@ function toggleHomeView() {
       hideLock();
     } else {
       lockMsg.textContent = 'كلمة المرور غير صحيحة';
+      lockMsg.style.color = '#ff8a80';
       lockInput.value = '';
+      lockInput.focus();
     }
   }
 
-  lockBtn.onclick = tryUnlock;
-  lockInput.onkeydown = (e) => { if (e.key === 'Enter') tryUnlock(); };
+  function attachLock() {
+    if (lockBtn) {
+      lockBtn.onclick = tryUnlock;
+      lockBtn.addEventListener('click', tryUnlock);
+    }
+    if (lockInput) {
+      lockInput.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); } };
+    }
+  }
+  attachLock();
+  setTimeout(attachLock, 300);
 })();
 
 // Final override to guarantee list visibility

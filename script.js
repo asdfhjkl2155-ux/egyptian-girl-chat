@@ -1383,20 +1383,22 @@ function switchDiscoverTab(tab) {
 }
 
 function onDiscoverSearch(q) {
+  const clearBtn = document.getElementById('clearSearchBtn');
+  if (clearBtn) clearBtn.style.display = q.trim() ? 'block' : 'none';
   const online = document.getElementById('onlineCount');
   if (discoverTab === 'chars') {
     renderDiscover(q);
     if (online) {
       const total = Object.keys(characters).length;
       const shown = document.querySelectorAll('#discoverGrid .char-card').length;
-      online.textContent = q.trim() ? (shown + ' نتيجة من ' + total + ' شخصية') : (total + ' شخصية');
+      online.textContent = q.trim() ? ('عدد النتائج: ' + shown + ' من ' + total + ' شخصية') : (total + ' شخصية');
     }
   } else {
     renderRoomsGrid(q);
     if (online) {
       const total = rooms.length;
       const shown = document.querySelectorAll('#roomsGrid .room-card').length;
-      online.textContent = q.trim() ? (shown + ' نتيجة من ' + total + ' غرف') : (total + ' غرف');
+      online.textContent = q.trim() ? ('عدد النتائج: ' + shown + ' من ' + total + ' غرف') : (total + ' غرف');
     }
   }
 }
@@ -1986,3 +1988,12 @@ window.openChatsList = function() {
     console.log('Titles migrated');
   }
 })();
+
+function clearDiscoverSearch() {
+  const search = document.getElementById('discoverSearch');
+  if (search) {
+    search.value = '';
+    onDiscoverSearch('');
+    search.focus();
+  }
+}

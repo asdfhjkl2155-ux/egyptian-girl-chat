@@ -1420,10 +1420,10 @@ function renderDiscover(filter = '') {
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', c.name + ' - عرض التفاصيل');
-    card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showCharDetail(key); } };
+    card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window._detailOpener = card; showCharDetail(key); } };
     const av = c.image ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>` : `<div class="avatar">${c.avatar}</div>`;
     card.innerHTML = `${av}<div class="name">${c.name}</div><div class="char-bio">${c.age || ''} سنة</div>`;
-    card.onclick = () => showCharDetail(key);
+    card.onclick = () => { window._detailOpener = card; showCharDetail(key); };
     grid.appendChild(card);
   });
   if (count === 0) grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>لا نتائج</h3><p>جرب كلمة تانية أو امسح البحث</p></div>';
@@ -1445,9 +1445,9 @@ function renderRoomsGrid(filter = '') {
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', (rooms[i]?.name || 'غرفة') + ' - عرض التفاصيل');
-    card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showRoomDetail(i); } };
+    card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window._detailOpener = card; showRoomDetail(i); } };
     card.innerHTML = `<div class="avatar">${r.icon || '🏠'}</div><div class="name">${r.name}</div><div class="char-bio">${r.intro}</div>`;
-    card.onclick = () => showRoomDetail(i);
+    card.onclick = () => { window._detailOpener = card; showRoomDetail(i); };
     grid.appendChild(card);
   });
   if (count === 0) grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>لا نتائج</h3><p>جرب كلمة تانية أو امسح البحث</p></div>';
@@ -1524,7 +1524,20 @@ function showRoomDetail(index) {
 
 function closeDetail() {
   document.getElementById('detailModal').classList.remove('show');
-  // stay in current view (Discover) to preserve tab and search
+  if (window._detailOpener && typeof window._detailOpener.focus === 'function') {
+    setTimeout(() => {
+      window._detailOpener.focus();
+      window._detailOpener.style.outline = '2px solid #A789ED';
+      window._detailOpener.style.outlineOffset = '2px';
+      setTimeout(() => {
+        if (window._detailOpener) {
+          window._detailOpener.style.outline = '';
+          window._detailOpener.style.outlineOffset = '';
+        }
+      }, 1600);
+    }, 30);
+  }
+  window._detailOpener = null;
 }
 
 function confirmDetailStart() {} // overridden per detail

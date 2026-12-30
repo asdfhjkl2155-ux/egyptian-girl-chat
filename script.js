@@ -1474,7 +1474,15 @@ function showCharDetail(key) {
     <p style="margin-top:12px;line-height:1.7;color:var(--text-dim);">${c.info || 'شخصية مصرية بتتكلم بعامية طبيعية.'}</p>
     <div style="margin-top:10px;font-size:13px;color:var(--text-muted);">أسلوب الكلام: عامية مصرية، لطيفة وطبيعية.</div>
   `;
-  document.getElementById('detailStartBtn').onclick = () => { startNewChat(); closeDetail(); };
+  let startBtn = document.getElementById('detailStartBtn');
+  if (!startBtn) {
+    const actions = document.querySelector('#detailModal .modal-actions');
+    if (actions) {
+      actions.innerHTML = '<button class="btn btn-mint" id="detailStartBtn">ابدأ</button><button class="btn btn-ghost" onclick="closeDetail()">إلغاء</button>';
+      startBtn = document.getElementById('detailStartBtn');
+    }
+  }
+  if (startBtn) startBtn.onclick = () => { startNewChat(); closeDetail(); };
   document.getElementById('detailModal').classList.add('show');
   // opener already set by card handler
   setTimeout(() => {
@@ -1508,7 +1516,15 @@ function showRoomDetail(index) {
     <p style="margin-top:12px;line-height:1.6;">${r.intro}</p>
     <p style="margin-top:8px;font-size:14px;color:var(--text-dim);">اضغط ابدأ للدخول في المحادثة.</p>
   `;
-  document.getElementById('detailStartBtn').onclick = () => { openRoom(index); closeDetail(); };
+  let startBtn = document.getElementById('detailStartBtn');
+  if (!startBtn) {
+    const actions = document.querySelector('#detailModal .modal-actions');
+    if (actions) {
+      actions.innerHTML = '<button class="btn btn-mint" id="detailStartBtn">ابدأ</button><button class="btn btn-ghost" onclick="closeDetail()">إلغاء</button>';
+      startBtn = document.getElementById('detailStartBtn');
+    }
+  }
+  if (startBtn) startBtn.onclick = () => { openRoom(index); closeDetail(); };
   document.getElementById('detailModal').classList.add('show');
   // opener already set by card handler
   setTimeout(() => {

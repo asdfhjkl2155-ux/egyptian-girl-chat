@@ -2075,14 +2075,16 @@ function clearDiscoverSearch() {
 
 function ensureCardVisible(card) {
   if (!card) return;
-  const rect = card.getBoundingClientRect();
+  const scroller = card.closest('[style*="overflow-y:auto"]') || card.parentElement?.parentElement || document.querySelector('#view-discover > div:last-child');
+  if (!scroller) return;
+  const cardRect = card.getBoundingClientRect();
+  const scrollRect = scroller.getBoundingClientRect();
   const nav = document.querySelector('.bottom-nav');
   const navH = nav ? nav.offsetHeight : 70;
-  const header = document.querySelector('.header');
-  const headerH = header ? header.offsetHeight : 60;
-  if (rect.bottom > window.innerHeight - navH - 10) {
-    window.scrollBy({ top: rect.bottom - (window.innerHeight - navH - 20), behavior: 'smooth' });
-  } else if (rect.top < headerH + 10) {
-    window.scrollBy({ top: rect.top - headerH - 20, behavior: 'smooth' });
+  const margin = 24;
+  if (cardRect.bottom > scrollRect.bottom - margin) {
+    scroller.scrollBy({ top: cardRect.bottom - scrollRect.bottom + margin + 10, behavior: 'smooth' });
+  } else if (cardRect.top < scrollRect.top + margin) {
+    scroller.scrollBy({ top: cardRect.top - scrollRect.top - margin, behavior: 'smooth' });
   }
 }

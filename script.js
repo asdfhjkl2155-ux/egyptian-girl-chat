@@ -2081,9 +2081,9 @@ function ensureCardVisible(card) {
   const scrollRect = scroller.getBoundingClientRect();
   const nav = document.querySelector('.bottom-nav');
   const navH = nav ? nav.offsetHeight : 70;
-  const margin = 24;
+  const margin = 48;
   if (cardRect.bottom > scrollRect.bottom - margin) {
-    scroller.scrollBy({ top: cardRect.bottom - scrollRect.bottom + margin + 10, behavior: 'smooth' });
+    scroller.scrollBy({ top: cardRect.bottom - scrollRect.bottom + margin + 20, behavior: 'smooth' });
   } else if (cardRect.top < scrollRect.top + margin) {
     scroller.scrollBy({ top: cardRect.top - scrollRect.top - margin, behavior: 'smooth' });
   }

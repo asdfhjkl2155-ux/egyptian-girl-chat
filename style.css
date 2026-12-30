@@ -223,5 +223,5 @@ body { display: flex; flex-direction: column; }
 
 .char-card, .room-card {
   scroll-margin-top: 90px;
-  scroll-margin-bottom: 110px;
+  scroll-margin-bottom: 140px;
 }

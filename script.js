@@ -1472,7 +1472,9 @@ function showCharDetail(key) {
   setTimeout(() => {
     const modal = document.getElementById('detailModal');
     const focusable = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
-    if (focusable.length) focusable[0].focus();
+    const cancelBtn = modal.querySelector('button.btn-ghost') || focusable[focusable.length-1];
+    if (cancelBtn) cancelBtn.focus();
+    else if (focusable.length) focusable[0].focus();
     modal.onkeydown = (e) => {
       if (e.key === 'Escape') { e.preventDefault(); closeDetail(); return; }
       if (e.key === 'Tab') {
@@ -1504,7 +1506,9 @@ function showRoomDetail(index) {
   setTimeout(() => {
     const modal = document.getElementById('detailModal');
     const focusable = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
-    if (focusable.length) focusable[0].focus();
+    const cancelBtn = modal.querySelector('button.btn-ghost') || focusable[focusable.length-1];
+    if (cancelBtn) cancelBtn.focus();
+    else if (focusable.length) focusable[0].focus();
     modal.onkeydown = (e) => {
       if (e.key === 'Escape') { e.preventDefault(); closeDetail(); return; }
       if (e.key === 'Tab') {

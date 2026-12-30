@@ -1371,6 +1371,8 @@ function switchDiscoverTab(tab) {
   // Clear search on tab switch so results stay consistent
   const search = document.getElementById('discoverSearch');
   if (search) search.value = '';
+  const clearBtn = document.getElementById('clearSearchBtn');
+  if (clearBtn) clearBtn.style.display = 'none';
   if (tab === 'chars') {
     renderDiscover();
     const online = document.getElementById('onlineCount');

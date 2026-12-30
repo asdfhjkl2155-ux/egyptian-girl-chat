@@ -1507,7 +1507,7 @@ function openChatsList() {
 
 function backFromChat() {
   const panel = document.getElementById('chatsListPanel');
-  if (panel && panel.style.display === 'block') {
+  if (panel && (panel.style.display === 'block' || panel.style.display === 'flex')) {
     hideChatsPanel();
   } else {
     openChatsList();
@@ -1899,10 +1899,10 @@ window.openChatsList = function() {
   var nameEl = document.getElementById('charName');
   if (nameEl) nameEl.textContent = 'المحادثات';
   var panel = document.getElementById('chatsListPanel');
-  var inner = document.getElementById('chatsListInner');
+  var inner = document.getElementById('chatsListInner'); if (inner) inner.style.maxHeight = 'calc(100% - 60px)';
   var chatEl = document.getElementById('chat');
   if (panel && inner) {
-    panel.style.display = 'block'; var inputArea = document.querySelector('.input-area'); var qr = document.getElementById('quickReplies'); if (inputArea) inputArea.style.display = 'none'; if (qr) qr.style.display = 'none';
+    panel.style.display = 'flex'; panel.style.flexDirection = 'column'; var inputArea = document.querySelector('.input-area'); var qr = document.getElementById('quickReplies'); if (inputArea) inputArea.style.display = 'none'; if (qr) qr.style.display = 'none';
     if (chatEl) chatEl.style.display = 'none';
     var headerEl = document.getElementById('chatsListHeader');
     if (headerEl) {

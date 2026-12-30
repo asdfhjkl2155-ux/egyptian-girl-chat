@@ -220,3 +220,8 @@ body { display: flex; flex-direction: column; }
   outline: 2px solid #A789ED;
   outline-offset: 2px;
 }
+
+.char-card, .room-card {
+  scroll-margin-top: 80px;
+  scroll-margin-bottom: 90px;
+}

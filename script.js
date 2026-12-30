@@ -1420,6 +1420,7 @@ function renderDiscover(filter = '') {
     card.className = 'char-card';
     card.dataset.cardKey = key;
     card.tabIndex = 0;
+    card.onfocus = () => ensureCardVisible(card);
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', c.name + ' - عرض التفاصيل');
     card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window._detailOpener = card; showCharDetail(key); } };
@@ -1446,6 +1447,7 @@ function renderRoomsGrid(filter = '') {
     card.className = 'room-card';
     card.dataset.cardKey = 'room-' + i;
     card.tabIndex = 0;
+    card.onfocus = () => ensureCardVisible(card);
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', (rooms[i]?.name || 'غرفة') + ' - عرض التفاصيل');
     card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window._detailOpener = card; showRoomDetail(i); } };
@@ -2068,5 +2070,19 @@ function clearDiscoverSearch() {
     search.value = '';
     onDiscoverSearch('');
     search.focus();
+  }
+}
+
+function ensureCardVisible(card) {
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  const nav = document.querySelector('.bottom-nav');
+  const navH = nav ? nav.offsetHeight : 70;
+  const header = document.querySelector('.header');
+  const headerH = header ? header.offsetHeight : 60;
+  if (rect.bottom > window.innerHeight - navH - 10) {
+    window.scrollBy({ top: rect.bottom - (window.innerHeight - navH - 20), behavior: 'smooth' });
+  } else if (rect.top < headerH + 10) {
+    window.scrollBy({ top: rect.top - headerH - 20, behavior: 'smooth' });
   }
 }

@@ -1383,8 +1383,22 @@ function switchDiscoverTab(tab) {
 }
 
 function onDiscoverSearch(q) {
-  if (discoverTab === 'chars') renderDiscover(q);
-  else renderRoomsGrid(q);
+  const online = document.getElementById('onlineCount');
+  if (discoverTab === 'chars') {
+    renderDiscover(q);
+    if (online) {
+      const total = Object.keys(characters).length;
+      const shown = document.querySelectorAll('#discoverGrid .char-card').length;
+      online.textContent = q.trim() ? (shown + ' نتيجة من ' + total + ' شخصية') : (total + ' شخصية');
+    }
+  } else {
+    renderRoomsGrid(q);
+    if (online) {
+      const total = rooms.length;
+      const shown = document.querySelectorAll('#roomsGrid .room-card').length;
+      online.textContent = q.trim() ? (shown + ' نتيجة من ' + total + ' غرف') : (total + ' غرف');
+    }
+  }
 }
 
 function renderDiscover(filter = '') {

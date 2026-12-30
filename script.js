@@ -1713,7 +1713,19 @@ renderHome = function() {
         const char = characters[c.char] || characters.rooftop || {};
         const last = c.messages?.[c.messages.length-1];
         const preview = last ? (last.content||'').slice(0,40) : 'محادثة جديدة';
-        html += '<div onclick="openChat(\''+c.id+'\')" style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-card);border-radius:14px;margin-bottom:8px;cursor:pointer;"><div style="width:48px;height:48px;border-radius:50%;background:#252842;display:flex;align-items:center;justify-content:center;">'+(char.avatar||'👩')+'</div><div style="flex:1;"><div style="font-weight:600;">'+(c.title||char.name)+'</div><div style="font-size:13px;color:#b0b0c0;">'+preview+'</div></div></div>';
+        var thumb;
+        if (c.isRoom) {
+          var room = rooms.find(r => r.name === c.title || r.name === c.customName) || {};
+          thumb = '<div style="width:48px;height:48px;border-radius:50%;background:#252842;display:flex;align-items:center;justify-content:center;font-size:22px;">'+(room.icon||'🏠')+'</div>';
+        } else {
+          thumb = char.image 
+            ? '<img src="'+char.image+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 20%;" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'">'
+            : '';
+          if (!char.image) {
+            thumb = '<div style="width:48px;height:48px;border-radius:50%;background:#252842;display:flex;align-items:center;justify-content:center;">'+(char.avatar||'💬')+'</div>';
+          }
+        }
+        html += '<div onclick="openChat(\''+c.id+'\')" style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-card);border-radius:14px;margin-bottom:8px;cursor:pointer;">'+thumb+'<div style="flex:1;"><div style="font-weight:600;">'+(c.title||char.name)+'</div><div style="font-size:13px;color:#b0b0c0;">'+preview+'</div></div></div>';
       });
     }
     html += '</div>';

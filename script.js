@@ -1543,15 +1543,23 @@ function renderProfile() {
       <div style="margin-top:8px;font-size:13px;">آخر نسخة احتياطية: ${localStorage.getItem('lastBackup') || 'لم يتم'}</div>
     </div>
     <button class="btn" onclick="openSettings()">⚙ الإعدادات (المفاتيح مخفية)</button>
-    <button class="btn" onclick="backupData()">💾 نسخة احتياطية</button>
-    <p class="account-note">تحفظ كل المحادثات والإعدادات (بدون المفاتيح) في ملف على جهازك.</p>
-    <button class="btn" onclick="restoreData()">📥 استرجاع</button>
-    <p class="account-note">تستبدل المحادثات الحالية بمحتوى ملف النسخة. المفاتيح لا تتأثر.</p>
-    <button class="btn btn-ghost" onclick="exportAllChats()">📄 تصدير</button>
-    <p class="account-note">تصدّر المحادثات كملف نصي للقراءة فقط.</p>
-    <hr style="margin:20px 0;border-color:rgba(255,255,255,0.1);">
-    <button class="btn btn-danger" onclick="if(confirm('مسح كل المحادثات؟ هذا نهائي ولا يمكن التراجع عنه إلا من نسخة احتياطية.')) clearAllChats()">مسح كل المحادثات</button>
-    <p class="account-note">المسح يحذف كل المحادثات من الجهاز. المفاتيح تبقى. لا يمكن التراجع إلا من نسخة احتياطية.</p>
+    <div style="margin:16px 0 8px;">
+      <p style="font-size:14px;color:#e0e0e0;margin-bottom:6px;line-height:1.4;">النسخة الاحتياطية تحفظ كل المحادثات والإعدادات (بدون المفاتيح) في ملف على جهازك.</p>
+      <button class="btn" onclick="backupData()">💾 نسخة احتياطية</button>
+    </div>
+    <div style="margin:16px 0 8px;">
+      <p style="font-size:14px;color:#f0c674;margin-bottom:6px;line-height:1.4;"><strong>تنبيه:</strong> الاسترجاع يستبدل المحادثات الحالية بالكامل بمحتوى ملف النسخة. المفاتيح لا تتأثر. تأكد من وجود نسخة حديثة قبل الاسترجاع.</p>
+      <button class="btn" onclick="restoreData()">📥 استرجاع</button>
+    </div>
+    <div style="margin:16px 0 8px;">
+      <p style="font-size:14px;color:#e0e0e0;margin-bottom:6px;line-height:1.4;">التصدير ينشئ ملف نصي للقراءة فقط، ولا يغيّر البيانات المحفوظة.</p>
+      <button class="btn btn-ghost" onclick="exportAllChats()">📄 تصدير</button>
+    </div>
+    <hr style="margin:24px 0;border-color:rgba(255,255,255,0.15);">
+    <div style="margin:16px 0 8px;">
+      <p style="font-size:14px;color:#ff8a80;margin-bottom:6px;line-height:1.4;"><strong>تحذير:</strong> المسح يحذف كل المحادثات من الجهاز نهائياً. المفاتيح تبقى. لا يمكن التراجع إلا من نسخة احتياطية سابقة.</p>
+      <button class="btn btn-danger" onclick="if(confirm('مسح كل المحادثات؟ هذا نهائي ولا يمكن التراجع عنه إلا من نسخة احتياطية.')) clearAllChats()">مسح كل المحادثات</button>
+    </div>
   `;
 }
 

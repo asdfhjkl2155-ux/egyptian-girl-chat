@@ -1452,7 +1452,7 @@ function renderRoomsGrid(filter = '') {
     card.setAttribute('aria-label', (rooms[i]?.name || 'غرفة') + ' - عرض التفاصيل');
     card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window._detailOpener = card; showRoomDetail(i); } };
     const imgHtml = r.image 
-      ? `<div class="avatar" style="background-image:url(${r.image});background-size:cover;background-position:center;" onerror="this.style.backgroundImage='';this.textContent='${r.icon || '☀️'}'">${r.icon || '☀️'}</div>`
+      ? `<div class="avatar" style="position:relative;overflow:hidden;"><img src="${r.image}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" onerror="this.style.display='none';this.parentElement.textContent='${r.icon || '☀️'}'" alt=""><span style="display:none;">${r.icon || '☀️'}</span></div>`
       : `<div class="avatar">${r.icon || '🏠'}</div>`;
     card.innerHTML = imgHtml + `<div class="name">${r.name}</div><div class="char-bio">${r.intro}</div>`;
     card.onclick = () => { window._detailOpener = card; showRoomDetail(i); };

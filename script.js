@@ -69,9 +69,9 @@ const quickReplies = ['هلا', 'إيه الأخبار؟', 'إزيك', 'تمام
 const reactions = ['❤️','😂','😮','😢','👍','👎'];
 const rooms = [
   { name: "غرفة السطح", icon: "☀️", image: "images/room-rooftop.jpg", images: [], bg: "", chars: ["rooftop", "neighbor"], online: 5, members: 785, intro: "نور وسارة على السطح بينشروا الغسيل ويتكلموا.", scenario: "أنتِ نور وأنتِ سارة، قاعدتين على السطح. اتكلموا مع بعض ومع المستخدم بعامية مصرية طبيعية. كل واحدة ترد بصوتها." },
-  { name: "غرفة الباص", icon: "🚌", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "مروة وهدى في الباص.", scenario: "أنتِ مروة وأنتِ هدى في الباص. اتكلموا بهدوء. كل واحدة ترد بصوتها." },
-  { name: "غرفة الفندق", icon: "🏨", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "ليلى وياسمين في الفندق.", scenario: "أنتِ ليلى وأنتِ ياسمين في الفندق. اتكلموا عن الشغل. كل واحدة ترد بصوتها." },
-  { name: "غرفة الجيران", icon: "🚪", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "سارة ونور في البيت.", scenario: "أنتِ سارة وأنتِ نور (البيت). اتكلموا عن الجيرة. كل واحدة ترد بصوتها." }
+  { name: "غرفة الباص", icon: "🚌", image: "images/room-bus.jpg", images: [], bg: "", chars: ["bus", "teacher"], online: 8, members: 1200, intro: "مروة وهدى في الباص.", scenario: "أنتِ مروة وأنتِ هدى في الباص. اتكلموا بهدوء. كل واحدة ترد بصوتها." },
+  { name: "غرفة الفندق", icon: "🏨", image: "images/room-hotel.jpg", images: [], bg: "", chars: ["cleaner", "nurse"], online: 3, members: 450, intro: "ليلى وياسمين في الفندق.", scenario: "أنتِ ليلى وأنتِ ياسمين في الفندق. اتكلموا عن الشغل. كل واحدة ترد بصوتها." },
+  { name: "غرفة الجيران", icon: "🚪", image: "images/room-neighbors.jpg", images: [], bg: "", chars: ["neighbor", "maid"], online: 4, members: 620, intro: "سارة ونور في البيت.", scenario: "أنتِ سارة وأنتِ نور (البيت). اتكلموا عن الجيرة. كل واحدة ترد بصوتها." }
 ];
 
 const scenarios = [

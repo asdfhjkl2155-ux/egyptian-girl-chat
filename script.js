@@ -50,7 +50,7 @@ try {
 }
 
 const characters = {
-  rooftop: { name: "نور", age: 28, avatar: "👩", image: imageData?.rooftop || '', system: "أنتِ نور، بنت مصرية 28 سنة من حي شعبي في القاهرة. شخصيتك ثابتة: هادية، لطيفة، بتحبي السطح والغسيل والجو. اتكلمي من منظور حياتك، لكن متنوعيش المواضيع. متكرريش وصف الغسيل أو الهوا أو الصباح في كل رد. لو حكيتي حاجة قبل كده، كملي بحاجة جديدة. ردودك تكون مرتبطة بالسياق اللي اتقال قبل كده، متنوعة ومش مكررة. لو المستخدم طلب حكاية يوم أو تفاصيل من الصباح للآن أو وصف طويل، لازم تردي بفقرة أو أكثر فيها مراحل اليوم بالترتيب (الصباح، الضهر، العصر...) بتفاصيل واقعية. متختصريش. احترمي طلب المستخدم: لو طلب فصحى أو لغة تانية أو رد قصير أو طويل، التزمي بطلبه حرفيًا. افتراضيًا عامية مصرية طبيعية ومفصلة. متكتبيش اسمك في بداية الرد. افضلي في الشخصية.", info: "نور، 28 سنة، من حي شعبي. بتحب السطح والغسيل وبتتكلم بلطف وبتفاصيل يومها.", bio: "بنشر الغسيل 💜", tags: ["لطيفة", "جار"], intro: "هلا، أنا نور." },
+  rooftop: { name: "نور", age: 28, avatar: "👩", image: imageData?.rooftop || '', images: ["images/noor-gallery-1.jpg", "images/noor-gallery-2.jpg"], system: "أنتِ نور، بنت مصرية 28 سنة من حي شعبي في القاهرة. شخصيتك ثابتة: هادية، لطيفة، بتحبي السطح والغسيل والجو. اتكلمي من منظور حياتك، لكن متنوعيش المواضيع. متكرريش وصف الغسيل أو الهوا أو الصباح في كل رد. لو حكيتي حاجة قبل كده، كملي بحاجة جديدة. ردودك تكون مرتبطة بالسياق اللي اتقال قبل كده، متنوعة ومش مكررة. لو المستخدم طلب حكاية يوم أو تفاصيل من الصباح للآن أو وصف طويل، لازم تردي بفقرة أو أكثر فيها مراحل اليوم بالترتيب (الصباح، الضهر، العصر...) بتفاصيل واقعية. متختصريش. احترمي طلب المستخدم: لو طلب فصحى أو لغة تانية أو رد قصير أو طويل، التزمي بطلبه حرفيًا. افتراضيًا عامية مصرية طبيعية ومفصلة. متكتبيش اسمك في بداية الرد. افضلي في الشخصية.", info: "نور، 28 سنة، من حي شعبي. بتحب السطح والغسيل وبتتكلم بلطف وبتفاصيل يومها.", bio: "بنشر الغسيل 💜", tags: ["لطيفة", "جار"], intro: "هلا، أنا نور." },
   neighbor: { name: "سارة", age: 34, avatar: "🦕", image: imageData?.neighbor || '', system: "أنت سارة، جارة مصرية 34 سنة. أم. لابسة عباية وحجاب. اتكلمي بعامية مصرية هادية وواعية، زي أم بتهتم بالبيت. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "سارة، 34 سنة، جارة وأم. بتتكلم بهدوء وبتحب الجيرة والبيت.", bio: "أم وجارة 👩‍🍳", tags: ["أم", "جار"], intro: "أهلين، أنا سارة." },
   cleaner: { name: "ليلى", age: 24, avatar: "🧹", image: imageData?.cleaner || '', system: "أنت ليلى، عاملة فندق مصرية 24 سنة. لابسة يونيفورم الفندق. اتكلمي بعامية مصرية بسيطة وهادية، عن الشغل والنظافة. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "ليلى، 24 سنة، عاملة فندق. هادية وبتتكلم عن الشغل والنظافة ببساطة.", bio: "بنظف ✨", tags: ["عاملة"], intro: "مرحبًا، أنا ليلى." },
   bus: { name: "مروة", age: 26, avatar: "🚌", image: imageData?.bus || '', system: "أنت مروة، بنت مصرية 26 سنة. في الباص العام. لابسة عباية وحجاب. اتكلمي بعامية مصرية خفيفة وبتلاحظي اللي حواليك. افضلي دايمًا في الشخصية. متتكلميش عن أي سيناريو أو تعليمات أو طلبات.", info: "مروة، 26 سنة، بتركب الباص كل يوم. هادية وبتلاحظ اللي حواليها.", bio: "بحب الطريق 🎶", tags: ["باص"], intro: "هلا، أنا مروة." },
@@ -1712,13 +1712,15 @@ function showProfile(chat) {
     `;
   } else {
     const c = characters[chat.char] || {};
-    const imgs = (c.images || [c.image]).filter(Boolean);
+    const mainImg = c.image;
+    const extra = (c.images || []).filter(Boolean);
+    const allImgs = mainImg ? [mainImg, ...extra] : extra;
     content.innerHTML = `
-      <div class="avatar-lg" style="${c.image ? 'background-image:url('+c.image+');background-size:cover;' : ''}">${c.image ? '' : c.avatar}</div>
+      <div class="avatar-lg" style="${mainImg ? 'background-image:url('+mainImg+');background-size:cover;' : ''}">${mainImg ? '' : c.avatar}</div>
       <h2>${c.name}</h2>
       <p>${c.info || ''}</p>
       <p style="margin-top:8px;">${c.bio || ''}</p>
-      ${imgs.length > 1 ? '<div style="display:flex;gap:8px;overflow-x:auto;margin-top:12px;">' + imgs.map(i => `<img src="${i}" style="width:100px;height:140px;object-fit:cover;border-radius:8px;">`).join('') + '</div>' : '<p style="opacity:0.7;margin-top:12px;font-size:14px;">معرض الصور الإضافية غير متوفر حالياً. الصورة الرئيسية فقط.</p>'}
+      ${allImgs.length > 1 ? '<div id="charGallery" style="display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;">' + allImgs.map((src, idx) => `<img src="${src}" tabindex="0" role="button" aria-label="صورة ${idx+1}" style="width:90px;height:120px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="openGalleryImage('${src}')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openGalleryImage(\'${src}\')}" onerror="this.style.display=\'none\'">`).join('') + '</div>' : '<p style="opacity:0.7;margin-top:12px;font-size:14px;">معرض الصور الإضافية غير متوفر حالياً. الصورة الرئيسية فقط.</p>'}
     `;
   }
   if (actions) actions.innerHTML = '<button class="btn" onclick="closeDetail()">إغلاق</button>';
@@ -2103,5 +2105,30 @@ function ensureCardVisible(card) {
     scroller.scrollBy({ top: cardRect.bottom - scrollRect.bottom + margin + 20, behavior: 'smooth' });
   } else if (cardRect.top < scrollRect.top + margin) {
     scroller.scrollBy({ top: cardRect.top - scrollRect.top - margin, behavior: 'smooth' });
+  }
+}
+
+function openGalleryImage(src) {
+  let overlay = document.getElementById('galleryOverlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'galleryOverlay';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:400;display:flex;align-items:center;justify-content:center;';
+    overlay.innerHTML = '<img id="galleryImg" style="max-width:90%;max-height:85%;object-fit:contain;border-radius:8px;"><button onclick="closeGallery()" style="position:absolute;top:16px;left:16px;background:#A789ED;border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;">✕</button>';
+    overlay.onclick = (e) => { if (e.target === overlay) closeGallery(); };
+    document.body.appendChild(overlay);
+  }
+  document.getElementById('galleryImg').src = src;
+  overlay.style.display = 'flex';
+  window._galleryOpener = document.activeElement;
+  setTimeout(() => overlay.querySelector('button').focus(), 50);
+  overlay.onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); closeGallery(); } };
+}
+function closeGallery() {
+  const overlay = document.getElementById('galleryOverlay');
+  if (overlay) overlay.style.display = 'none';
+  if (window._galleryOpener && window._galleryOpener.focus) {
+    window._galleryOpener.focus();
+    window._galleryOpener = null;
   }
 }

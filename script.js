@@ -136,6 +136,7 @@ function renderDiscover(filter = '') {
     if (q && !c.name.toLowerCase().includes(q) && !(c.bio||'').toLowerCase().includes(q) && !(c.tags||[]).some(t=>t.includes(q))) return;
     const card = document.createElement('div');
     card.className = 'char-card';
+    card.dataset.cardKey = key;
     const avatarHtml = c.image 
       ? `<div class="avatar" style="background-image:url(${c.image});background-size:cover;"></div>`
       : `<div class="avatar">${c.avatar}</div>`;
@@ -1417,6 +1418,7 @@ function renderDiscover(filter = '') {
     count++;
     const card = document.createElement('div');
     card.className = 'char-card';
+    card.dataset.cardKey = key;
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', c.name + ' - عرض التفاصيل');
@@ -1442,6 +1444,7 @@ function renderRoomsGrid(filter = '') {
     count++;
     const card = document.createElement('div');
     card.className = 'room-card';
+    card.dataset.cardKey = 'room-' + i;
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', (rooms[i]?.name || 'غرفة') + ' - عرض التفاصيل');
@@ -1468,7 +1471,7 @@ function showCharDetail(key) {
   `;
   document.getElementById('detailStartBtn').onclick = () => { startNewChat(); closeDetail(); };
   document.getElementById('detailModal').classList.add('show');
-  window._detailOpener = document.activeElement;
+  // opener already set by card handler
   setTimeout(() => {
     const modal = document.getElementById('detailModal');
     const focusable = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
@@ -1502,7 +1505,7 @@ function showRoomDetail(index) {
   `;
   document.getElementById('detailStartBtn').onclick = () => { openRoom(index); closeDetail(); };
   document.getElementById('detailModal').classList.add('show');
-  window._detailOpener = document.activeElement;
+  // opener already set by card handler
   setTimeout(() => {
     const modal = document.getElementById('detailModal');
     const focusable = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
@@ -1524,20 +1527,31 @@ function showRoomDetail(index) {
 
 function closeDetail() {
   document.getElementById('detailModal').classList.remove('show');
-  if (window._detailOpener && typeof window._detailOpener.focus === 'function') {
-    setTimeout(() => {
-      window._detailOpener.focus();
-      window._detailOpener.style.outline = '2px solid #A789ED';
-      window._detailOpener.style.outlineOffset = '2px';
-      setTimeout(() => {
-        if (window._detailOpener) {
-          window._detailOpener.style.outline = '';
-          window._detailOpener.style.outlineOffset = '';
-        }
-      }, 1600);
-    }, 30);
-  }
+  const opener = window._detailOpener;
   window._detailOpener = null;
+  if (opener && opener.isConnected && typeof opener.focus === 'function') {
+    setTimeout(() => {
+      opener.focus();
+      opener.style.outline = '2px solid #A789ED';
+      opener.style.outlineOffset = '2px';
+      setTimeout(() => {
+        opener.style.outline = '';
+        opener.style.outlineOffset = '';
+      }, 1600);
+    }, 50);
+  } else if (opener && opener.dataset && opener.dataset.cardKey) {
+    // Card was re-rendered; find the new one
+    const key = opener.dataset.cardKey;
+    setTimeout(() => {
+      const fresh = document.querySelector('[data-card-key="' + key + '"]');
+      if (fresh && fresh.focus) {
+        fresh.focus();
+        fresh.style.outline = '2px solid #A789ED';
+        fresh.style.outlineOffset = '2px';
+        setTimeout(() => { fresh.style.outline = ''; fresh.style.outlineOffset = ''; }, 1600);
+      }
+    }, 50);
+  }
 }
 
 function confirmDetailStart() {} // overridden per detail

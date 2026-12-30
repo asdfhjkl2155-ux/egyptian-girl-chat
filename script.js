@@ -1468,6 +1468,22 @@ function showCharDetail(key) {
   `;
   document.getElementById('detailStartBtn').onclick = () => { startNewChat(); closeDetail(); };
   document.getElementById('detailModal').classList.add('show');
+  window._detailOpener = document.activeElement;
+  setTimeout(() => {
+    const modal = document.getElementById('detailModal');
+    const focusable = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
+    if (focusable.length) focusable[0].focus();
+    modal.onkeydown = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); closeDetail(); return; }
+      if (e.key === 'Tab') {
+        const f = Array.from(focusable).filter(el => el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length-1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+  }, 50);
 }
 
 function showRoomDetail(index) {
@@ -1484,6 +1500,22 @@ function showRoomDetail(index) {
   `;
   document.getElementById('detailStartBtn').onclick = () => { openRoom(index); closeDetail(); };
   document.getElementById('detailModal').classList.add('show');
+  window._detailOpener = document.activeElement;
+  setTimeout(() => {
+    const modal = document.getElementById('detailModal');
+    const focusable = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
+    if (focusable.length) focusable[0].focus();
+    modal.onkeydown = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); closeDetail(); return; }
+      if (e.key === 'Tab') {
+        const f = Array.from(focusable).filter(el => el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length-1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+  }, 50);
 }
 
 function closeDetail() {
